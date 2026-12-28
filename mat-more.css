@@ -1,0 +1,846 @@
+/* Scoped Samsung Material previews. Dimensions in the detail pane are Android units. */
+.stage .more-mat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  --mm-fog: color-mix(in srgb, var(--paper) 79%, transparent);
+  --mm-ink: color-mix(in srgb, var(--text) 66%, var(--paper));
+  --mm-raised: 0 3px 14px var(--shade);
+  --mm-tint: color-mix(in srgb, var(--accent) 13%, var(--paper));
+  --mm-acc: var(--active-ink);
+  --mm-motion: cubic-bezier(0.22, 0.25, 0, 1);
+}
+.more-mat button {
+  font-weight: 550;
+}
+.more-mat button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.more-mat output,
+.more-mat small {
+  color: var(--mm-ink);
+  font-size: 12px;
+}
+.more-mat .mm-key {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex: none;
+}
+.more-mat .mm-key:not(:disabled):hover {
+  color: var(--mm-acc);
+  background: var(--mm-tint);
+}
+.more-mat .mm-options {
+  display: flex;
+  padding: 3px;
+  border-radius: 35px;
+  gap: 2px;
+  width: min(100%, 284px);
+  background: var(--paper);
+}
+.more-mat .mm-options button {
+  font-weight: 550;
+  font-size: 12px;
+  color: var(--mm-ink);
+  border-radius: 22px;
+  flex: 1;
+  white-space: nowrap;
+  min-height: 31px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.more-mat .mm-options button[aria-pressed='true'] {
+  background: var(--mm-tint);
+  color: var(--mm-acc);
+}
+.more-mat .mm-options button:hover {
+  color: var(--mm-acc);
+}
+.more-mat .mm-window,
+.more-mat .mm-scene,
+.more-mat .mm-surface {
+  width: 100%;
+  height: 141px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.try .more-mat :is(.mm-window, .mm-scene, .mm-surface) {
+  height: 153px;
+}
+.more-mat .mm-scroller {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  overflow-anchor: none;
+  cursor: grab;
+}
+.more-mat .mm-scroller:active {
+  cursor: grabbing;
+}
+.more-mat .mm-scroller:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 22px;
+}
+.more-mat .mm-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 39px;
+  font-size: 13px;
+  font-weight: 520;
+  padding-inline: 15px;
+  background: var(--paper);
+}
+.more-mat .mm-line + .mm-line {
+  border-top: 1px solid var(--back);
+}
+.more-mat .mm-line .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--mm-acc);
+}
+.more-mat .mm-line small {
+  margin-left: auto;
+}
+.more-mat .mm-hero {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: 88px;
+  background: var(--back);
+  gap: 3px;
+}
+.more-mat .mm-hero b {
+  font-size: 22px;
+}
+.more-mat .mm-single b {
+  font-size: 25px;
+}
+.more-mat .mm-single small {
+  display: none;
+}
+.more-mat .mm-strip {
+  height: 41px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 8px;
+  position: sticky;
+  top: 0;
+  background: var(--back);
+}
+.more-mat .mm-strip b {
+  flex: 1;
+  font-size: 16px;
+}
+.more-mat .mm-strip .icon {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 50%;
+}
+.more-mat .mm-strip.mm-lift {
+  background: transparent;
+}
+.more-mat .mm-strip.mm-lift .icon,
+.more-mat .mm-float,
+.more-mat .mm-go,
+.more-mat .mm-foot,
+.more-mat .mm-scene:not([data-style='0']) :is(.mm-head > button, .mm-head > span, .mm-head > strong) {
+  background: var(--mm-fog);
+  box-shadow: var(--mm-raised);
+  backdrop-filter: blur(14px);
+  border-radius: 30px;
+}
+.more-mat :is(.mm-stack, .mm-offer, .mm-pager) {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  padding: 16px;
+  border-radius: 26px;
+  gap: 8px;
+  position: relative;
+}
+.more-mat .mm-stack div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.more-mat .mm-stack .icon {
+  color: var(--mm-acc);
+}
+.more-mat :is(.mm-stack button, .mm-acts button, .mm-redo) {
+  padding: 8px 20px;
+  color: var(--mm-acc);
+  background: var(--mm-tint);
+  border-radius: 23px;
+  font-size: 13px;
+}
+.more-mat .mm-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.more-mat .mm-offer {
+  gap: 3px;
+  padding: 11px 12px;
+}
+.more-mat .mm-offer .mm-key {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+.more-mat .mm-offer .mm-key .icon {
+  width: 18px;
+}
+.more-mat .mm-offer-icon {
+  color: var(--mm-acc);
+  height: 25px;
+}
+.more-mat .mm-offer strong {
+  font-size: 15px;
+}
+.more-mat .mm-acts {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.more-mat .mm-acts button:first-child {
+  background: var(--ghost);
+  color: var(--mm-ink);
+}
+.more-mat .mm-pager {
+  height: 142px;
+  background: var(--mm-tint);
+  box-shadow: var(--mm-raised);
+  touch-action: pan-y;
+  cursor: grab;
+  outline-offset: 2px;
+  gap: 4px;
+  padding: 15px 8px 6px;
+}
+.more-mat .mm-pager.mm-white {
+  background: var(--paper);
+}
+.more-mat .mm-pager:active {
+  cursor: grabbing;
+}
+.more-mat .mm-pager > div:first-child {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+.more-mat .mm-pager .icon {
+  color: var(--mm-acc);
+  width: 28px;
+  height: 28px;
+}
+.more-mat .mm-dots {
+  display: flex;
+  align-items: center;
+}
+.more-mat .mm-dots button {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+.more-mat .mm-dots button:after {
+  content: '';
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--mm-ink);
+  opacity: 0.4;
+}
+.more-mat .mm-dots button[aria-pressed='true']:after {
+  opacity: 1;
+  width: 7px;
+  height: 7px;
+  background: var(--mm-acc);
+}
+.more-mat .mm-lake {
+  position: absolute;
+  inset: 0;
+  background: center / cover url('assets/lake.jpg');
+  transition: opacity 0.2s ease;
+}
+.more-mat .mm-head {
+  position: absolute;
+  inset: 8px 9px auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mm-acc);
+}
+.more-mat .mm-head span {
+  margin-left: auto;
+  padding-inline: 1px;
+  display: flex;
+}
+.more-mat .mm-head strong {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding-inline: 11px;
+  animation: mm-show 0.15s;
+}
+@keyframes mm-show {
+  from {
+    opacity: 0;
+  }
+}
+.more-mat .mm-head .icon {
+  height: 19px;
+  width: 19px;
+}
+.more-mat .mm-scene[data-style='0'] .mm-lake {
+  opacity: 0.05;
+}
+.more-mat .mm-scene[data-style='0'] {
+  background: var(--paper);
+}
+.more-mat .mm-scene output {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  font-size: 12px;
+  background: var(--mm-fog);
+  padding: 5px 11px;
+  border-radius: 15px;
+  color: var(--text);
+  backdrop-filter: blur(10px);
+}
+.more-mat .mm-pickbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 14px;
+  height: 38px;
+  font-weight: 600;
+}
+.more-mat .mm-pickbar button {
+  color: var(--mm-acc);
+  font-size: 13px;
+  height: 100%;
+}
+.more-mat .mm-pickbar.mm-selecting {
+  background: var(--paper);
+  box-shadow: var(--mm-raised);
+  border-radius: 25px;
+}
+.more-mat .mm-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.more-mat .mm-grid button {
+  height: 61px;
+  background: url('assets/lake.jpg') center/220%;
+  border-radius: 12px;
+  position: relative;
+}
+.more-mat .mm-grid button:nth-child(2n) {
+  background-size: 320%;
+}
+.more-mat .mm-grid .icon {
+  color: transparent;
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  width: 17px;
+  height: 17px;
+  background: #0003;
+  border: 1.5px solid white;
+  border-radius: 50%;
+  padding: 1px;
+}
+.more-mat .mm-grid button[aria-pressed='true'] .icon {
+  background: var(--accent);
+  stroke-width: 3;
+  color: var(--button-ink);
+  border-color: var(--accent);
+}
+.more-mat .mm-feed .mm-scroller {
+  padding-block: 6px calc(var(--mm-offset, 24px) + 12px);
+  mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+}
+.more-mat .mm-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mm-acc);
+  padding: 7px 12px;
+  pointer-events: none;
+  transition:
+    opacity var(--mm-speed) linear,
+    scale 0.22s var(--mm-motion);
+}
+.more-mat .mm-float .icon {
+  width: 17px;
+  height: 17px;
+}
+.more-mat .mm-scroller + .mm-float {
+  right: 8px;
+  top: 8px;
+}
+.more-mat .mm-float:last-child {
+  bottom: 10px;
+  left: 50%;
+  translate: -50% 0;
+}
+.more-mat .mm-faded .mm-float {
+  opacity: 0;
+  scale: 0.94;
+}
+.more-mat .mm-go {
+  position: absolute;
+  bottom: calc(var(--mm-offset) + 12px);
+  right: 10px;
+  color: var(--mm-acc);
+  transition: bottom 0.22s var(--mm-motion) !important;
+}
+.more-mat .mm-go .icon {
+  transform: rotate(90deg);
+}
+.more-mat .mm-foot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px;
+  bottom: 5px;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  color: var(--mm-acc);
+  height: var(--mm-offset);
+  transition: height 0.22s var(--mm-motion) !important;
+}
+.more-mat .mm-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.more-mat .mm-band button {
+  color: var(--mm-acc);
+  font-size: 12px;
+  height: 30px;
+}
+.more-mat .mm-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--paper);
+  border-radius: 36px;
+  box-shadow: var(--mm-raised);
+  width: 100%;
+  max-width: 310px;
+  padding: 4px;
+}
+.more-mat .mm-nav button {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  color: var(--mm-ink);
+  height: 48px;
+  border-radius: 30px;
+}
+.more-mat .mm-nav span {
+  position: relative;
+  display: block;
+}
+.more-mat .mm-nav b {
+  font-size: 10px;
+}
+.more-mat .mm-nav .icon {
+  width: 23px;
+  height: 23px;
+}
+.more-mat .mm-nav button[aria-pressed='true'] {
+  color: var(--mm-acc);
+  background: var(--mm-tint);
+}
+.more-mat .mm-nav.mm-flat,
+.more-mat .mm-nav[data-mode='2'] {
+  box-shadow: none;
+  border-radius: 0;
+}
+.more-mat .mm-nav.mm-flat b {
+  font-size: 12px;
+}
+.more-mat .mm-nav[data-mode='1'] b,
+.more-mat .mm-nav[data-mode='2'] span {
+  display: none;
+}
+.more-mat .mm-nav[data-mode='1'] {
+  max-width: 208px;
+}
+.more-mat .mm-nav[data-mode='2'] b {
+  font-size: clamp(15px, 5cqw, 18px);
+}
+.more-mat .mm-nav i,
+.more-mat .mm-subnav i {
+  font-style: normal;
+  font-size: 10px;
+  color: white;
+  position: absolute;
+  left: 70%;
+  top: -5px;
+  background: #e33c32;
+  border-radius: 12px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  line-height: 16px;
+}
+.more-mat .mm-nav i:empty,
+.more-mat .mm-subnav i:empty {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  padding: 0;
+  top: 0;
+  left: 93%;
+}
+.stage.demo-mat-overflow .more-mat {
+  height: 194px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.demo-mat-overflow .more-mat .mm-nav {
+  align-self: center;
+}
+.more-mat .mm-pop {
+  width: 122px;
+  position: absolute;
+  bottom: 61px;
+  right: 6px;
+  display: grid;
+  padding: 5px 9px;
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: var(--mm-raised);
+  transform-origin: 90% 100%;
+}
+.more-mat .mm-pop button {
+  text-align: left;
+  padding: 8px 15px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.more-mat .mm-pop button:hover {
+  color: var(--mm-acc);
+  background: var(--mm-tint);
+}
+.more-mat .mm-pop button:last-child {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.more-mat .mm-tabs,
+.more-mat .mm-subnav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.more-mat .mm-tabs button {
+  height: 45px;
+  flex: 1 0 auto;
+  padding-inline: 10px;
+  display: grid;
+  justify-items: center;
+  position: relative;
+  color: var(--mm-ink);
+  font-size: 15px;
+}
+.more-mat .mm-tabs button:after {
+  content: '';
+  height: 3px;
+  width: 90%;
+  border-radius: 10px;
+}
+.more-mat .mm-tabs button[aria-pressed='true'] {
+  color: var(--mm-acc);
+}
+.more-mat .mm-tabs button[aria-pressed='true']:after {
+  background: currentColor;
+}
+.more-mat .mm-tabs button .icon {
+  display: none;
+}
+.more-mat .mm-tabs[data-tab='1'] button {
+  flex-basis: 33.33%;
+  padding: 0;
+}
+.more-mat .mm-tabs[data-tab='2'] button {
+  flex-basis: 42%;
+}
+.more-mat .mm-tabs[data-tab='3'] {
+  padding: 4px;
+  border-radius: 30px;
+  background: var(--paper);
+  box-shadow: var(--mm-raised);
+}
+.more-mat .mm-tabs[data-tab='3'] button {
+  border-radius: 24px;
+  font-size: 10px;
+  align-content: center;
+  gap: 1px;
+}
+.more-mat .mm-tabs[data-tab='3'] button .icon {
+  display: block;
+}
+.more-mat .mm-tabs[data-tab='3'] button:after {
+  display: none;
+}
+.more-mat .mm-tabs[data-tab='3'] button[aria-pressed='true'] {
+  background: var(--mm-tint);
+}
+.more-mat .mm-tab-demo {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.more-mat .mm-subnav {
+  background: var(--paper);
+  border-radius: 30px;
+  padding: 4px;
+}
+.more-mat .mm-subnav button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  flex: 1;
+  min-height: 50px;
+  gap: 1px;
+  color: var(--mm-ink);
+}
+.more-mat .mm-subnav b {
+  position: relative;
+}
+.more-mat .mm-subnav i:empty {
+  left: 105%;
+}
+.more-mat .mm-subnav i:not(:empty) {
+  left: 105%;
+  width: 17px;
+  height: 17px;
+  font-size: 11px;
+}
+.more-mat .mm-subnav button:first-child i,
+.more-mat .mm-subnav:not([data-depth='2']) i,
+.more-mat .mm-subnav[data-depth='0'] small {
+  display: none;
+}
+.more-mat .mm-subnav small {
+  font-size: 10px;
+}
+.more-mat .mm-subnav[data-depth='0'] button {
+  min-height: 40px;
+}
+.more-mat .mm-subnav button:before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: 0;
+  background: var(--mm-tint);
+  border-radius: 28px;
+  transition:
+    transform 0.35s var(--mm-motion),
+    opacity 0.1s;
+}
+.more-mat .mm-subnav button[aria-pressed='true']:before {
+  opacity: 1;
+}
+.more-mat .mm-subnav button[aria-pressed='true'] {
+  color: var(--mm-acc);
+}
+.more-mat .mm-subnav button:active:before {
+  transform: scale(0.95);
+  opacity: 1;
+  transition-duration: 0.25s, 0.1s;
+}
+.more-mat .mm-subnav small {
+  position: relative;
+}
+.more-mat .mm-toast {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px 7px 18px;
+  min-height: 46px;
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: var(--mm-raised);
+}
+.more-mat .mm-toast button {
+  height: 32px;
+  padding-inline: 16px;
+  border-radius: 20px;
+  color: var(--mm-acc);
+  background: var(--mm-tint);
+  font-size: 13px;
+}
+.more-mat .mm-drawer {
+  height: 146px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--paper);
+  --rail-width: 42px;
+}
+.more-mat .mm-drawer.mm-open {
+  --rail-width: 58%;
+}
+.more-mat .mm-drawer aside {
+  display: grid;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rail-width);
+  padding: 5px;
+  z-index: 1;
+  transition: width 0.28s var(--mm-motion);
+  overflow: hidden;
+  background: var(--ghost);
+}
+.more-mat .mm-drawer[data-pane='0'].mm-open aside {
+  background: var(--mm-fog);
+  box-shadow: 0 8px 23px var(--shade);
+  backdrop-filter: blur(14px);
+  border-radius: 0 20px 20px 0;
+}
+.more-mat .mm-drawer aside button {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 7px;
+  border-radius: 20px;
+  height: 32px;
+  width: 100%;
+}
+.more-mat .mm-drawer aside button[aria-pressed='true'] {
+  color: var(--mm-acc);
+  background: var(--mm-tint);
+}
+.more-mat .mm-drawer aside .icon {
+  width: 18px;
+  height: 18px;
+}
+.more-mat .mm-drawer section {
+  height: 100%;
+  padding: 11px 10px;
+  margin-left: 42px;
+  transition: margin-left 0.28s var(--mm-motion);
+}
+.more-mat .mm-drawer[data-pane='1'] section {
+  margin-left: var(--rail-width);
+}
+.more-mat .mm-drawer section div {
+  height: 74px;
+  border-radius: 13px;
+  margin-block: 8px;
+  background: url('assets/lake.jpg') center/cover;
+}
+.more-mat .mm-drawer section span {
+  display: block;
+  width: 65%;
+  height: 6px;
+  background: var(--track);
+  border-radius: 8px;
+}
+.more-mat .mm-surface b,
+.more-mat .mm-surface button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: 50%;
+  translate: -50% 0;
+  gap: 6px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+.more-mat .mm-surface button {
+  top: 8px;
+  background: var(--paper);
+  padding: 6px 13px;
+  font-size: 12px;
+}
+.more-mat .mm-surface b {
+  bottom: 25px;
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+  backdrop-filter: blur(var(--tier-blur));
+  padding: 12px 24px;
+  box-shadow: 0 var(--tier-z) calc(var(--tier-z) * 2) #0004;
+  transition:
+    box-shadow 0.22s,
+    backdrop-filter 0.22s;
+}
+.more-mat .mm-surface.mm-off b {
+  background: color-mix(in srgb, var(--paper) var(--tier-a), transparent);
+}
+.more-mat .mm-surface[style*='--tier-z: 0px'] b {
+  text-shadow: 0 1px 4px var(--paper);
+}
+.more-mat .mm-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 35px;
+  box-shadow: var(--mm-raised);
+  background: var(--paper);
+  padding: 6px;
+}
+.more-mat .mm-divider button {
+  flex: 1 1 auto;
+  height: 52px;
+  min-width: min(90px, 32%);
+  position: relative;
+  border-radius: 30px;
+  font-size: clamp(14px, 5cqw, 17px);
+  color: var(--mm-acc);
+}
+.more-mat .mm-divider button:active {
+  background: var(--mm-tint);
+}
+.more-mat .mm-divider button + button:before {
+  content: '';
+  height: 16px;
+  position: absolute;
+  width: 1px;
+  left: 0;
+  top: 18px;
+  background: var(--track);
+}

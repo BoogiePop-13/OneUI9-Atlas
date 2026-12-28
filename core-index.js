@@ -5,6 +5,12 @@ const coreRepos = {
   com: 'fun7772ei/OneCompose',
   updated: 'DaDevMikey/oneui-design-updated',
   skill: 'Nessuno6/oneui-design-skill',
+  tk: 'Revilo-Dev/OneUI9-Toolkit',
+  flutter: 'wenkaifan0720/flutter_design_systems',
+  showcase: 'jonrazta89/one-ui-9-showcase',
+  nav: 'rustamsafarovrs/oneui-nav-transitions',
+  one9: 'jaewondeveloper/One9',
+  galaxy: 'lavazlife/one-ui-kit-galaxy',
 };
 const coreLabels = {
   ax: 'SESL9 AndroidX',
@@ -12,6 +18,12 @@ const coreLabels = {
   com: 'OneCompose',
   updated: 'Design Updated 9.5',
   skill: 'Design Skill 9',
+  tk: 'OneUI9-Toolkit',
+  flutter: 'one_design_ui',
+  showcase: 'One UI 9 Showcase',
+  nav: 'Nav Transitions',
+  one9: 'One9 · SESL8',
+  galaxy: 'Kit Galaxy',
 };
 const coreEntries = [
   {
@@ -634,10 +646,30 @@ const coreEntries = [
   },
 ];
 
-for (const [lib, demos] of Object.entries({ updated: updatedDemos, skill: skillDemos })) {
+// A module owns its preview styles. Its library owns source attribution and filtering.
+const demoModules = [
+  ['updated', 'updated', updatedDemos, 'supp-updated'],
+  ['skill', 'skill', skillDemos, 'supp-skill'],
+  ['ax', 'ax', axMore],
+  ['ax', 'axextra', axextraMore],
+  ['mat', 'mat', matMore],
+  ['mat', 'base', baseMore],
+  ['com', 'com', comMore],
+  ['updated', 'updated', updatedMore],
+  ['updated', 'views', viewsMore],
+  ['skill', 'skill', skillMore],
+  ['tk', 'tk', tkMore],
+  ['flutter', 'flutter', flutterMore],
+  ['flutter', 'dart', dartMore],
+  ['showcase', 'showcase', showcaseMore],
+  ['nav', 'nav', navMore],
+  ['one9', 'one9', one9More],
+  ['galaxy', 'galaxy', galaxyMore],
+];
+for (const [lib, moduleName, demos, style = 'more-' + moduleName] of demoModules) {
   for (const { mount, ...entry } of demos) {
-    coreEntries.push({ ...entry, lib });
-    coreDemos[entry.id] = mount;
+    coreEntries.push({ ...entry, lib, moduleName, style });
+    if (!entry.native) coreDemos[entry.id] = mount;
   }
 }
 
@@ -658,7 +690,13 @@ for (const { lib, file, symbol, refs = [], ...entry } of coreEntries) {
   };
   project.files[entry.id] = [entry.name, key];
   if (entry.topic) project.files[entry.topic] ??= [entry.name, key];
-  catalog.push({ ...entry, lib, origin: sesl ? 'SESL9' : coreLabels[lib], refs: [key, ...refs] });
-  const classes = lib === 'updated' || lib === 'skill' ? 'supp-demo supp-' + lib : 'spec';
+  const origin =
+    entry.moduleName === 'base'
+      ? 'Material 基础'
+      : entry.moduleName === 'views'
+        ? 'Design Updated 9.5 · View'
+        : coreLabels[lib];
+  catalog.push({ ...entry, lib, origin, refs: [key, ...refs] });
+  const classes = entry.style ? 'supp-demo ' + entry.style : 'spec';
   panels[entry.id] = () => `<div class="${classes}"></div>`;
 }

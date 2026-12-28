@@ -1,0 +1,274 @@
+/* A shared frame keeps each implementation's own styles, controls and deep link. */
+.card-info .variant-meta {
+  min-width: 0;
+  flex: 1;
+  padding: 13px 0 14px;
+}
+.card-info .variant-meta > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+}
+.card-info .variant-meta > a h2 {
+  overflow-wrap: anywhere;
+}
+.card-info .single-origin {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.variant-picker,
+.coverage-type {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-radius: 12px;
+  color: var(--secondary);
+  gap: 7px;
+  cursor: pointer;
+}
+.variant-picker {
+  min-width: 0;
+  min-height: 32px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 3px 0 -4px;
+}
+.variant-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.variant-count {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 600;
+  background: var(--tint);
+  color: var(--active-ink);
+}
+.variant-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+  min-width: 0;
+  font: inherit;
+}
+.variant-picker .icon,
+.coverage-type .icon {
+  width: 15px;
+  height: 15px;
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+.variant-picker:focus-within,
+.coverage-type:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.variant-picker:hover {
+  color: var(--active-ink);
+}
+.try .variant-picker {
+  background: var(--soft);
+  margin: 0 0 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 22px;
+  color: var(--ink);
+}
+.try .variant-count {
+  background: var(--page);
+}
+.try .variant-picker .icon {
+  margin-left: auto;
+}
+.try,
+.info {
+  min-width: 0;
+}
+.modal-content .param button {
+  max-width: 70%;
+}
+.modal-content .param code,
+.token-grid code,
+.refs a,
+.source-block a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.token-source {
+  font-size: 13px;
+  margin: 0 0 6px;
+  color: var(--active-ink);
+}
+.native-sample {
+  background: var(--soft);
+  text-align: center;
+}
+.native-sample > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90%;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.native-sample span {
+  color: var(--active-ink);
+  font-weight: 550;
+}
+.native-sample strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+.native-sample small {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.native-sample .icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.7;
+  color: var(--active-ink);
+}
+.core-filter {
+  gap: 12px;
+  min-width: 0;
+}
+.core-filter .platforms {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  border-radius: 24px;
+  max-width: 100%;
+}
+.core-filter .platforms button {
+  flex: 1 1 auto;
+  padding-inline: clamp(10px, 1vw, 17px);
+}
+.coverage-row {
+  display: flex;
+  align-items: center;
+  gap: 9px 15px;
+  flex-wrap: wrap;
+  width: 100%;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.coverage-row .external {
+  color: var(--active-ink);
+  min-height: 34px;
+  gap: 5px;
+  margin-left: auto;
+}
+.coverage-type select {
+  padding: 4px 31px 4px 13px;
+  appearance: none;
+  min-height: 35px;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--page);
+  outline: none;
+}
+.coverage-type .icon {
+  position: absolute;
+  right: 10px;
+}
+.core-filter .platforms button[aria-pressed='true'] {
+  font-weight: 650;
+}
+.core-filter .platforms {
+  position: relative;
+}
+.card.has-variants .stage {
+  min-height: 220px;
+}
+.card.has-variants .card-info .variant-meta > a {
+  padding: 0;
+}
+.core-filter .platforms:focus-within {
+  scrollbar-color: var(--muted) transparent;
+}
+@media (min-width: 1121px) {
+  .core-filter .platforms {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: 100%;
+    border-radius: 24px;
+  }
+  .core-filter .platforms button {
+    padding: 0;
+    font-size: clamp(12px, 1.03vw, 14px);
+  }
+}
+@media (max-width: 840px) {
+  .shell main:is([data-page='core'], [data-page='home']) .total:not(:empty)::after {
+    content: ' 项收录';
+  }
+}
+.card .stage:has(.supp-demo) {
+  cursor: default;
+}
+@media (max-width: 1120px) {
+  .core-filter .platforms {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .core-filter .platforms button {
+    padding: 0;
+    font-size: 13px;
+  }
+}
+@media (max-width: 690px) {
+  .core-filter .platforms {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: 14px;
+  }
+  .core-filter .platforms button {
+    padding-inline: 14px;
+    flex: none;
+  }
+  .coverage-row {
+    gap: 5px 9px;
+  }
+  .coverage-row span {
+    order: 3;
+    width: 100%;
+    font-size: 12px;
+  }
+  .card-info .variant-meta {
+    padding: 11px 0 12px;
+  }
+  .card-info .variant-picker {
+    min-height: 36px;
+  }
+  .try .variant-picker {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

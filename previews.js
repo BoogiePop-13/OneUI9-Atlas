@@ -109,6 +109,7 @@ const panels = {
 };
 
 function preview(entry) {
+  if (entry.native) return nativePreview(entry);
   return `<div class="stage demo-${entry.id}" data-demo="${entry.id}" role="group" aria-label="${entry.name}交互示例">
     ${panels[entry.id]()}</div>`;
 }
@@ -444,11 +445,32 @@ function setupHeader(box) {
   });
 }
 
+function mountPreview(element) {
+  if (!element.isConnected || element.dataset.mounted) return;
+  const stage = element.parentElement;
+  element.dataset.mounted = 'true';
+  coreDemos[stage.dataset.demo](element);
+}
+
+const previewObserver =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (records, observer) => {
+          for (const { target, isIntersecting } of records) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            mountPreview(target);
+          }
+        },
+        { rootMargin: '500px 0px' },
+      )
+    : null;
+
 function setupPreviews(root) {
   for (const element of root.querySelectorAll('.stage > :is(.spec, .supp-demo)')) {
-    const stage = element.parentElement;
-    stage.classList.add('core-demo');
-    coreDemos[stage.dataset.demo](element);
+    element.parentElement.classList.add('core-demo');
+    if (root === gallery && previewObserver) previewObserver.observe(element);
+    else mountPreview(element);
   }
   root.querySelectorAll('.scroll-demo input').forEach(displayDates);
   root.querySelectorAll('.collapse-area').forEach(setupHeader);

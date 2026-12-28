@@ -1,0 +1,364 @@
+/* One9 keeps the View control tree but replaces its colour roles. */
+.stage:has(> .more-one9) {
+  --back: #f3f3f5;
+  --paper: #fcfcff;
+  --text: #010102;
+  --track: #e4e4e7;
+  --n9-tab: #fcfcfff5;
+  --n9-selected: #0000001a;
+  --n9-back: #fcfcfc;
+  --n9-push: #0000001a;
+}
+[data-theme='dark'] .stage:has(> .more-one9) {
+  --back: #010102;
+  --paper: #17171a;
+  --text: #fcfcff;
+  --track: #3a3a3d;
+  --n9-tab: #3a3a3df5;
+  --n9-selected: #ffffff1a;
+  --n9-back: #2e2e2e;
+  --n9-push: #fff3;
+}
+.stage .more-one9:not(.more-views) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 15px;
+}
+.more-one9 .n9-tools,
+.more-one9 .n9-bar,
+.more-one9 .n9-top,
+.more-one9 .n9-top span,
+.more-one9 .n9-top button,
+.n9-press > div,
+.n9-chrome > div,
+.n9-chrome > div > span,
+.n9-palette > div,
+.n9-press button,
+.more-one9 .n9-list div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.more-one9 .n9-tools {
+  width: 100%;
+  padding: 3px;
+  gap: 2px;
+  background: var(--track);
+  border-radius: 22px;
+}
+.more-one9 .n9-tools button {
+  flex: 1;
+  min-height: 33px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+.more-one9 .n9-tools button[aria-pressed='true'] {
+  color: var(--active-ink);
+  background: var(--paper);
+  font-weight: 600;
+}
+.stage:has(> .more-one9:is(.n9-header, .n9-fade)) {
+  padding: 0;
+}
+.stage .more-one9:is(.n9-header, .n9-fade) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 8px 8px;
+}
+.more-one9 .n9-window {
+  position: absolute;
+  inset: 0 0 48px;
+  overflow: hidden;
+}
+.more-one9 .n9-scroll {
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  padding: 0 10px;
+}
+.more-one9 .n9-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.more-one9 .n9-list {
+  border-radius: 20px;
+  background: var(--paper);
+  transform: translateY(var(--n9-shift, 0));
+  margin-bottom: 64px;
+}
+.more-one9 .n9-list div {
+  height: 46px;
+  padding-left: 16px;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.more-one9 .n9-list .icon {
+  color: var(--active-ink);
+  width: 19px;
+}
+.more-one9 .n9-window strong {
+  font-size: 24px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  opacity: var(--n9-big);
+}
+.more-one9 .n9-window > .n9-fade,
+.n9-header .n9-window::after {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  opacity: var(--n9-opacity);
+  height: 72px;
+  background: linear-gradient(
+    var(--back),
+    color-mix(in srgb, var(--back) 85%, transparent),
+    color-mix(in srgb, var(--back) 50%, transparent),
+    transparent
+  );
+}
+.more-one9.n9-fade .n9-window > .n9-fade {
+  height: 96px;
+  background: linear-gradient(var(--back), color-mix(in srgb, var(--back) 60%, transparent) 45%, transparent);
+}
+.n9-header .n9-window::after {
+  content: '';
+  inset: auto 0 0;
+  height: 28px;
+  opacity: 1;
+  background: linear-gradient(
+    to top,
+    var(--back),
+    color-mix(in srgb, var(--back) 85%, transparent),
+    color-mix(in srgb, var(--back) 45%, transparent),
+    transparent
+  );
+}
+.more-one9 .n9-top {
+  position: absolute;
+  inset: 4px 12px auto;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.more-one9 .n9-top b {
+  flex: 1;
+  font-size: 17px;
+  white-space: nowrap;
+  opacity: var(--n9-title);
+}
+.more-one9 .n9-top span {
+  position: relative;
+  pointer-events: auto;
+}
+.more-one9 .n9-top span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  background: var(--n9-back);
+  box-shadow: 0 6px 14px #0002;
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.more-one9.n9-floating .n9-top span::before {
+  opacity: 1;
+}
+.more-one9 .n9-top button,
+.more-one9.n9-press button {
+  position: relative;
+  min-width: 48px;
+  height: 48px;
+  border-radius: 30px;
+  transition: background-color 0.35s cubic-bezier(0.17, 0.17, 0.67, 1);
+}
+.more-one9 .n9-top button:active,
+.more-one9.n9-press button:active {
+  transition: background-color 0.1s linear;
+  background: var(--n9-push);
+}
+.more-one9.n9-press > div,
+.more-one9.n9-chrome > div {
+  gap: 18px;
+}
+.more-one9.n9-press button {
+  background: var(--paper);
+  box-shadow: 0 5px 16px #0001;
+}
+.more-one9.n9-press button + button {
+  padding-inline: 22px;
+}
+.more-one9.n9-chrome > div {
+  height: 64px;
+  justify-content: space-between;
+  width: 90%;
+}
+.more-one9.n9-chrome > div > span {
+  border-radius: 40px;
+  background: var(--n9-back);
+  height: var(--n9-size);
+  width: var(--n9-size);
+  box-shadow: 0 6px 16px #0002;
+}
+.more-one9.n9-chrome > div > span:last-child {
+  width: 96px;
+  gap: 18px;
+}
+.stage:has(> .more-one9:is(.n9-bottom-tabs, .n9-floating-tab)) {
+  background:
+    linear-gradient(#0715273b, #07152799),
+    url('assets/lake.jpg') center/cover;
+}
+.stage .more-one9:is(.n9-floating-tab, .n9-bottom-tabs) {
+  width: min(94%, 430px);
+  align-self: end;
+  margin-bottom: 10px;
+  gap: 22px;
+}
+.more-one9:is(.n9-floating-tab, .n9-bottom-tabs) output {
+  height: 44px;
+  line-height: 44px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 2px #0003;
+}
+.more-one9.n9-bottom-tabs output button {
+  margin: 0 4px;
+  color: var(--text);
+  background: var(--paper);
+  padding: 10px;
+  border-radius: 12px;
+}
+.more-one9.n9-floating-tab .n9-tools {
+  width: min(230px, 100%);
+}
+.more-one9 .n9-bar {
+  position: relative;
+  max-width: 100%;
+  border-radius: 36px;
+  height: 56px;
+  padding: 4px;
+  background: var(--n9-tab);
+  box-shadow: 0 4px 16px #0002;
+}
+.more-one9.n9-bottom-tabs .n9-bar {
+  width: 100%;
+  padding: 0;
+}
+.more-one9 .n9-bar::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  border-radius: 30px;
+  background: var(--n9-selected);
+  width: calc((100% - 8px) / var(--n9-count));
+  transform: translateX(var(--n9-x));
+  transition: transform 0.3s cubic-bezier(0.22, 0.25, 0, 1);
+}
+.more-one9.n9-bottom-tabs .n9-bar::before {
+  left: 0;
+  width: 25%;
+  border: 4px solid transparent;
+  inset-block: 0;
+  background-clip: padding-box;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.35s cubic-bezier(0.2, 0.25, 0, 1);
+}
+.more-one9.n9-bottom-tabs .n9-bar:has([aria-pressed='true']:active)::before {
+  scale: 0.95;
+  transition-duration: 0.3s, 0.25s;
+}
+.more-one9 .n9-bar button {
+  position: relative;
+  width: var(--n9-item);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex-shrink: 1;
+  height: 48px;
+  font-size: 10px;
+  opacity: 0.72;
+  border-radius: 28px;
+}
+.more-one9.n9-bottom-tabs .n9-bar button {
+  flex: 1;
+}
+.more-one9 .n9-bar button[aria-pressed='true'] {
+  opacity: 1;
+  font-weight: 600;
+}
+.more-one9 .n9-bar .icon {
+  height: 24px;
+  width: 24px;
+}
+.more-one9.n9-palette select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 16px;
+  border: 1px solid var(--track);
+  background: var(--paper);
+  color: inherit;
+  font-size: 13px;
+}
+.more-one9.n9-palette > div {
+  width: 100%;
+  gap: 10px;
+}
+.more-one9.n9-palette button {
+  padding: 8px;
+  border-radius: 16px;
+  flex: 1;
+  border: 1px solid var(--track);
+  background: var(--paper);
+  font-size: 13px;
+}
+.more-one9.n9-palette button:last-child {
+  background: #17171a;
+  color: #fcfcff;
+}
+.more-one9.n9-palette button:first-child {
+  background: #fcfcff;
+  color: #010102;
+}
+.more-one9.n9-palette span {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #8883;
+  margin-bottom: 6px;
+}
+.more-one9.n9-palette small {
+  display: block;
+  font-size: 12px;
+}
+.more-one9.n9-radius > button {
+  width: 80%;
+  height: 85px;
+  background: var(--paper);
+  transition:
+    border-radius 0.3s,
+    box-shadow 0.3s;
+}
+.more-one9.n9-button > button {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--button-ink);
+  font-size: 15px;
+}
+.more-one9.n9-button > button.n9-small {
+  border-radius: 16px;
+}

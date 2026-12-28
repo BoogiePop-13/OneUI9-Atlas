@@ -1,0 +1,811 @@
+/* The compact Web previews share AndroidX visual roles, not global widget styles. */
+.stage .more-ax,
+.more-ax .ax-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  --ax-color: var(--accent);
+  --ax-light: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  --ax-faint: color-mix(in srgb, var(--text) 58%, var(--paper));
+  font-variant-numeric: tabular-nums;
+}
+.stage .more-ax {
+  min-width: 0;
+  max-width: min(88cqw, 338px);
+}
+.stage.demo-ax-tabs {
+  grid-template-columns: minmax(0, 1fr);
+}
+.more-ax .ax-body {
+  width: 100%;
+  min-width: 0;
+}
+.stage .more-ax button {
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 34px;
+  color: var(--active-ink);
+  border-radius: 18px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.more-ax :is(button, input):disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.more-ax .icon {
+  width: 19px;
+  height: 19px;
+}
+.stage .more-ax button:is(.ax-main, .ax-soft, .ax-icon) {
+  min-height: 38px;
+  min-width: 38px;
+  padding-inline: 14px;
+}
+.stage .more-ax .ax-main {
+  background: var(--accent);
+  color: var(--button-ink);
+}
+.stage .more-ax .ax-soft {
+  background: var(--paper);
+}
+.stage .more-ax .ax-soft[aria-pressed='true'] {
+  background: var(--ax-light);
+}
+.stage .more-ax .ax-dialog .ax-soft {
+  background: var(--ghost);
+}
+.stage .more-ax.ax-plain button:is(.ax-main, .ax-soft) {
+  background: none;
+  color: var(--active-ink);
+}
+.stage .more-ax.ax-plain button.ax-soft[aria-pressed='true'] {
+  text-decoration: underline;
+}
+.stage .more-ax.ax-small button:is(.ax-main, .ax-soft) {
+  border-radius: 16px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.stage .more-ax button.ax-icon {
+  padding: 0;
+  color: var(--text);
+}
+.more-ax .ax-bar,
+.more-ax .ax-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: 100%;
+  min-width: 0;
+}
+.more-ax .ax-list,
+.more-ax .ax-dialog,
+.more-ax .ax-menu,
+.more-ax .ax-separate,
+.more-ax .ax-toolbar,
+.more-ax .ax-entry {
+  width: 100%;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.more-ax .ax-list,
+.more-ax .ax-menu {
+  padding: 3px 0;
+}
+.more-ax small,
+.more-ax output,
+.more-ax p {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: 0;
+}
+.more-ax .ax-caption {
+  align-self: flex-start;
+  margin-left: 15px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.stage .more-ax button.ax-row {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 0;
+  justify-content: flex-start;
+  padding: 8px 17px;
+  gap: 10px;
+  text-align: left;
+  color: var(--text);
+  position: relative;
+}
+.stage .more-ax button.ax-row:focus-visible {
+  outline-offset: -3px;
+}
+.more-ax .ax-row > span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.more-ax .ax-row small {
+  margin-top: 1px;
+  color: var(--active-ink);
+  font-weight: 450;
+}
+.more-ax .ax-row + .ax-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  background: var(--line);
+  height: 1px;
+}
+.more-ax .ax-row .icon {
+  color: var(--active-ink);
+}
+.more-ax .ax-slider {
+  flex: none;
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border-radius: 12px;
+  background: var(--ax-faint);
+  transition: background-color 0.3s var(--ease);
+  touch-action: none;
+}
+.more-ax .ax-slider::after {
+  content: '';
+  display: block;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.22, 0.25, 0, 1);
+}
+.more-ax [aria-checked='true'] .ax-slider {
+  background: var(--accent);
+}
+.more-ax [aria-checked='true'] .ax-slider::after {
+  transform: translateX(12px);
+}
+.more-ax .ax-check,
+.more-ax .ax-radio {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ax-faint);
+}
+.more-ax .ax-radio {
+  border-radius: 50%;
+}
+.more-ax .ax-row .ax-check .icon {
+  width: 14px;
+  height: 14px;
+  color: white;
+  stroke-width: 3;
+}
+.more-ax .ax-row:not([aria-pressed='true']) :is(.ax-check .icon),
+.more-ax .ax-tick:not([aria-pressed='true']) .icon {
+  visibility: hidden;
+}
+.more-ax [aria-pressed='true'] .ax-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.more-ax [aria-pressed='true'] .ax-radio {
+  border: 2px solid var(--accent);
+}
+.more-ax [aria-pressed='true'] .ax-radio::before {
+  content: '';
+  height: 9px;
+  width: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.more-ax select,
+.stage .more-ax input[type='text'] {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  font: inherit;
+  padding: 6px 12px;
+  background: var(--paper);
+  cursor: pointer;
+  min-height: 36px;
+}
+.stage .more-ax :is(input[type='text'], select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.stage .more-ax input[type='text'] {
+  cursor: text;
+  caret-color: var(--accent);
+}
+.stage .more-ax .ax-entry input[type='text'] {
+  padding-inline: 6px;
+  border: 0;
+  background: none;
+}
+.more-ax .ax-entry {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px 4px 14px;
+  border-radius: 26px;
+}
+.more-ax .ax-entry > .icon {
+  color: var(--secondary);
+}
+.more-ax .ax-suggestions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+.more-ax .ax-suggestions output {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.more-ax .ax-suggestions button {
+  background: var(--paper);
+  color: var(--text);
+}
+.more-ax .ax-bottom {
+  flex-direction: column-reverse;
+}
+.more-ax .ax-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 15px 17px 12px;
+  width: min(100%, 300px);
+  border-radius: 26px;
+}
+.more-ax .ax-dialog b {
+  font-size: 16px;
+}
+.more-ax .ax-dialog .ax-bar {
+  width: 100%;
+  gap: 0;
+}
+.more-ax .ax-dialog .ax-bar > button {
+  flex: 1;
+  padding-inline: 3px;
+}
+.more-ax .ax-dialog .ax-bar:has(output) {
+  justify-content: space-between;
+}
+.stage .more-ax .ax-dialog .ax-row {
+  min-height: 32px;
+  padding: 4px 2px;
+}
+.stage .more-ax .ax-suggestion {
+  gap: 11px;
+  padding: 18px;
+}
+.stage .more-ax .ax-suggestion .ax-bar {
+  gap: 8px;
+}
+.more-ax .ax-menu {
+  border-radius: 26px;
+  max-width: 230px;
+  background: var(--glass);
+  box-shadow: 0 3px 18px var(--shade);
+  backdrop-filter: blur(16px);
+}
+.more-ax .ax-menu hr {
+  border: 0;
+  height: 2px;
+  margin: 2px 12px;
+  background: radial-gradient(circle at center, var(--ax-faint) 0.75px, transparent 1px) repeat-x center / 4.5px
+    2px;
+}
+.stage .more-ax .ax-menu .ax-row {
+  min-height: 44px;
+}
+.more-ax .ax-menu .ax-row + .ax-row::before {
+  display: none;
+}
+.more-ax .ax-tick[aria-pressed='true'] span {
+  color: var(--active-ink);
+}
+.more-ax .ax-stars {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  font-size: clamp(24px, 11cqw, 36px);
+  letter-spacing: 0.05em;
+}
+.more-ax .ax-stars span {
+  background: linear-gradient(90deg, #eda02b var(--ax-fill), var(--track) 0);
+  background-clip: text;
+  color: transparent;
+}
+.more-ax .ax-stars input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.more-ax .ax-stars:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  border-radius: 10px;
+}
+.stage .more-ax input[type='range'] {
+  --line: 4px;
+  --thumb: 14px;
+  --value: var(--ax-fill, 55%);
+}
+.more-ax .ax-track {
+  width: 90%;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.more-ax .ax-track input[type='range'] {
+  --line: 3px;
+  --thumb: 13px;
+  z-index: 1;
+}
+.more-ax .ax-track input[type='range']:active {
+  --line: 13px;
+}
+.more-ax .ax-wide .ax-track input[type='range'] {
+  --line: 14px;
+  --thumb: 20px;
+}
+.more-ax .ax-wide .ax-track input[type='range']:active {
+  --line: 22px;
+}
+.more-ax .ax-track input[type='range']::-webkit-slider-runnable-track {
+  background: var(--ax-band);
+  transition: height 0.14s;
+}
+.more-ax .ax-track input[type='range']::-webkit-slider-thumb {
+  background: var(--ax-knob);
+  border: 2px solid var(--paper);
+  transition: margin-top 0.14s;
+}
+.more-ax .ax-track input[type='range']::-moz-range-track {
+  background: var(--ax-band);
+  transition: height 0.14s;
+}
+.more-ax .ax-track input[type='range']::-moz-range-thumb {
+  background: var(--ax-knob);
+  border: 2px solid var(--paper);
+  width: var(--thumb);
+  height: var(--thumb);
+}
+.more-ax .ax-track:has(input:active)::after,
+.more-ax .ax-split .ax-track::before {
+  position: absolute;
+  left: clamp(7px, var(--ax-fill), calc(100% - 7px));
+  translate: -50% 0;
+  content: '';
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--ax-knob) 18%, transparent);
+  border-radius: 50%;
+}
+.more-ax .ax-split .ax-track::before {
+  left: 50%;
+  background: var(--ax-faint);
+  width: 3px;
+  height: 15px;
+}
+.more-ax .ax-level .ax-track::before {
+  position: absolute;
+  inset: 0 9px;
+  content: '';
+  background: radial-gradient(circle, var(--ax-faint) 5px, transparent 6px) center / 20% 12px repeat-x;
+  pointer-events: none;
+}
+.more-ax .ax-level .ax-track input[type='range'] {
+  --line: 8px;
+  --thumb: 18px;
+}
+.more-ax .ax-upright {
+  width: 145px;
+  height: 126px;
+  position: relative;
+}
+.more-ax .ax-upright .ax-track {
+  width: 123px;
+  transform: rotate(-90deg);
+}
+.more-ax .ax-upright input {
+  touch-action: none;
+}
+.more-ax .ax-upright output {
+  position: absolute;
+  right: 0;
+}
+.more-ax .ax-progress-demo {
+  display: grid;
+  width: 96%;
+  place-items: center;
+  align-self: center;
+  height: 80px;
+}
+.more-ax .ax-dialog .ax-progress-demo {
+  height: 64px;
+}
+.more-ax .ax-progress-demo i {
+  width: 94%;
+  height: 5px;
+  border-radius: 80px;
+  background: linear-gradient(90deg, var(--ax-color) var(--ax-fill), var(--track) 0);
+}
+.more-ax .ax-progress-demo :is(.ax-prog-1, .ax-prog-3) {
+  background: linear-gradient(
+    90deg,
+    #844fe8,
+    #0099fb,
+    var(--accent) var(--ax-fill),
+    var(--track) var(--ax-fill)
+  );
+}
+.more-ax .ax-progress-demo :is(.ax-prog-2, .ax-prog-3, .ax-prog-11) {
+  width: var(--ax-size, 60px);
+  height: var(--ax-size, 60px);
+  border-radius: 50%;
+  background: conic-gradient(var(--ax-color) var(--ax-fill), var(--track) 0);
+  mask: radial-gradient(transparent 49%, #000 51%);
+}
+.demo-ax-progress .more-ax .ax-bar {
+  width: 100%;
+}
+.more-ax .ax-progress-demo .ax-prog-3 {
+  background: conic-gradient(#844fe8, #0099fb, var(--accent) var(--ax-fill), var(--track) 0);
+}
+.more-ax .ax-progress-demo :is(.ax-prog-4, .ax-prog-6) {
+  width: 80px;
+  transform: rotate(-90deg);
+}
+.more-ax .ax-progress-demo :is(.ax-prog-5, .ax-prog-6) {
+  height: 14px;
+}
+.more-ax .ax-progress-demo .ax-prog-8 {
+  background: linear-gradient(
+    90deg,
+    var(--accent) min(70%, var(--ax-fill)),
+    var(--track) 0 70%,
+    #de5331 70% var(--ax-fill),
+    #de533138 0
+  );
+}
+.more-ax .ax-progress-demo .ax-prog-9 {
+  mask: linear-gradient(90deg, #000 48%, transparent 48% 52%, #000 52%);
+}
+.more-ax .ax-progress-demo .ax-prog-10 {
+  mask: repeating-linear-gradient(90deg, #000 0 18%, transparent 18% 20%);
+}
+.more-ax .ax-progress-demo .ax-prog-11 {
+  background: conic-gradient(transparent 5%, var(--accent));
+  animation: ax-loading 0.95s linear infinite;
+}
+@keyframes ax-loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-ax .ax-progress-demo .ax-prog-11 {
+    animation: none;
+  }
+}
+
+.more-ax .ax-pager {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  border-radius: 20px;
+  background: var(--paper);
+  width: 82%;
+  min-height: 100px;
+  font-weight: 600;
+  padding: 12px;
+}
+.more-ax .ax-pager .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--active-ink);
+}
+.stage .more-ax .ax-dot {
+  padding: 0;
+  min-width: 19px;
+}
+.more-ax .ax-dot i,
+.more-ax .ax-new {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: var(--ax-faint);
+}
+.more-ax .ax-tiny .ax-dot i,
+.more-ax.ax-tiny .ax-dot i {
+  width: 5px;
+  height: 5px;
+}
+.more-ax .ax-dot[aria-pressed='true'] i {
+  background: var(--accent);
+}
+.more-ax .ax-new {
+  background: #fa761e;
+}
+.more-ax .ax-photo,
+.more-ax .ax-blur {
+  position: relative;
+  isolation: isolate;
+  height: 125px;
+  width: 100%;
+  background: url('assets/lake.jpg') center / 155% auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 20px;
+  padding-inline: 9px;
+  transition: background-position 0.3s;
+}
+.stage .more-ax .ax-photo button {
+  color: #fff;
+  background: #1116;
+  backdrop-filter: blur(8px);
+}
+.stage .more-ax .ax-photo button[aria-pressed='true'] .icon,
+.more-ax .ax-recoil[aria-pressed='true'] svg:last-child {
+  color: #ff647c;
+  fill: currentColor;
+}
+.stage .more-ax .ax-blur {
+  height: 90px;
+  overflow: hidden;
+  justify-content: center;
+  --ax-blur: 12px;
+}
+.more-ax .ax-blur b {
+  border-radius: 26px;
+  padding: 12px 20px;
+  background: var(--glass);
+}
+.more-ax .ax-blur[data-mode='0']::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  backdrop-filter: blur(var(--ax-blur));
+}
+.more-ax .ax-blur[data-mode='1'] b {
+  backdrop-filter: blur(var(--ax-blur));
+}
+.more-ax .ax-blur[data-mode='2'] b {
+  background: var(--paper);
+}
+.more-ax .ax-toolbar {
+  height: 56px;
+  padding-inline: 8px;
+  gap: 4px;
+  justify-content: flex-start;
+}
+.more-ax .ax-toolbar b {
+  flex: 1;
+  font-size: 16px;
+  margin-inline-start: 7px;
+}
+.more-ax .ax-toolbar button {
+  position: relative;
+  white-space: nowrap;
+}
+.more-ax .ax-toolbar :is(.ax-mark, [data-num])::after {
+  position: absolute;
+  content: '';
+  height: 6px;
+  min-width: 6px;
+  top: 6px;
+  right: 6px;
+  border-radius: 12px;
+  background: #eb581f;
+}
+.more-ax .ax-toolbar [data-num]::after {
+  content: attr(data-num);
+  height: 15px;
+  min-width: 15px;
+  padding-inline: 3px;
+  color: #fff;
+  font-size: 11px;
+  top: 0;
+  right: 0;
+}
+.more-ax .ax-drawer i,
+.more-ax .ax-drawer i::after,
+.more-ax .ax-drawer i::before {
+  display: block;
+  width: 18px;
+  height: 2px;
+  position: relative;
+  border-radius: 5px;
+  background: var(--text);
+}
+.more-ax .ax-drawer i::after,
+.more-ax .ax-drawer i::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  transform-origin: left;
+  transition:
+    transform 0.2s,
+    top 0.2s;
+}
+.more-ax .ax-drawer i::before {
+  top: -6px;
+}
+.more-ax .ax-drawer[aria-pressed='true'] i::before {
+  top: 0;
+  transform: rotate(-45deg) scaleX(0.55);
+}
+.more-ax .ax-drawer[aria-pressed='true'] i::after {
+  top: 0;
+  transform: rotate(45deg) scaleX(0.55);
+}
+.more-ax .ax-pics {
+  width: 100%;
+  display: flex;
+  gap: 6px;
+}
+.stage .more-ax .ax-pics button {
+  flex: 1;
+  aspect-ratio: 1.15;
+  background: url(assets/lake.jpg) center / auto 130%;
+  border-radius: 14px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 6px;
+}
+.stage .more-ax .ax-pics button:first-child {
+  background-position: left 0;
+}
+.stage .more-ax .ax-pics button:last-child {
+  background-position: right 100%;
+}
+.more-ax .ax-pics button .icon {
+  display: none;
+}
+.more-ax .ax-pics button[aria-pressed='true'] .icon {
+  display: block;
+  color: var(--button-ink);
+  background: var(--accent);
+  border-radius: 50%;
+  padding: 2px;
+}
+.more-ax .ax-tabs {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  display: flex;
+  position: relative;
+  scrollbar-width: thin;
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 4px;
+}
+.more-ax .ax-tabs button {
+  flex: none;
+  white-space: nowrap;
+  padding-inline: 16px;
+  color: var(--text);
+}
+.more-ax .ax-tabs button[aria-pressed='true'] {
+  background: var(--ax-light);
+  color: var(--active-ink);
+}
+.more-ax .ax-bubble {
+  border-radius: 25px;
+  min-height: 40px;
+  padding: 10px 20px;
+  background: #37383dea;
+  color: #fff;
+  min-width: 76px;
+  text-align: center;
+}
+.more-ax .ax-bubble:empty {
+  visibility: hidden;
+}
+.more-ax .ax-bubble:not(:empty) {
+  animation: ax-toast 0.2s var(--ease);
+}
+@keyframes ax-toast {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.stage .more-ax button.ax-recoil {
+  border-radius: 18px;
+  min-height: 75px;
+  background: var(--paper);
+  transition:
+    scale 0.35s var(--ease),
+    background-color 0.35s;
+}
+.stage .more-ax button.ax-recoil:active {
+  scale: 0.99;
+  background: var(--ax-light);
+  transition-duration: 0.1s;
+}
+.more-ax .ax-corners {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--paper);
+  width: 80%;
+  padding: 8px;
+  transition: border-radius 0.2s;
+}
+.more-ax .ax-corners button[aria-pressed='true'] {
+  background: var(--ax-light);
+}
+.more-ax .ax-bg[aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--active-ink);
+}
+.more-ax .ax-separate {
+  display: flex;
+  align-items: center;
+}
+.stage .more-ax .ax-separate [role='switch'] {
+  padding: 0;
+  flex: none;
+  width: 74px;
+  border-radius: 16px;
+  justify-content: center;
+  min-height: 60px;
+}
+.more-ax .ax-separate [role='switch'] span {
+  display: none;
+}
+.more-ax .ax-separate [role='switch']::before {
+  position: absolute;
+  content: '';
+  top: 25%;
+  bottom: 25%;
+  left: 0;
+  width: 1px;
+  background: var(--track);
+}
+@container (max-width:285px) {
+  .stage .more-ax .ax-row {
+    padding-inline: 12px;
+  }
+  .more-ax .ax-bar {
+    gap: 5px;
+  }
+  .stage .more-ax button {
+    font-size: 13px;
+  }
+  .more-ax .ax-dialog {
+    padding-inline: 11px;
+  }
+}

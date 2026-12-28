@@ -1,0 +1,762 @@
+/* One Design UI (Flutter) A–M previews. */
+.stage .more-flutter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  user-select: none;
+  --fl-low: color-mix(in srgb, var(--text) 66%, var(--paper));
+  --fl-soft: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  --fl-back: color-mix(in srgb, var(--paper) 84%, var(--track));
+  --fl-line: color-mix(in srgb, var(--text) 11%, var(--paper));
+}
+.more-flutter small,
+.more-flutter output {
+  display: block;
+  font-size: 12px;
+  color: var(--fl-low);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.more-flutter output {
+  padding: 1px 6px;
+}
+.more-flutter :is(.fl-b, .fl-flex, .fl-chip, .fl-count, .fl-buttons, .fl-tabs, .fl-crumb, .fl-kit, .fl-group) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.more-flutter .fl-b {
+  font-weight: 550;
+  font-size: 13px;
+  border-radius: 30px;
+  min-height: 35px;
+  padding: 6px 14px;
+  background: var(--ghost);
+  line-height: 1.3;
+}
+.more-flutter .fl-b .icon {
+  width: 18px;
+  height: 18px;
+}
+.more-flutter .fl-b:hover {
+  color: var(--active-ink);
+  background: var(--fl-soft);
+}
+.more-flutter .fl-b:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.more-flutter .fl-key {
+  width: 35px;
+  padding: 0;
+  flex: none;
+}
+.more-flutter .fl-soft,
+.more-flutter .fl-b[aria-pressed='true'] {
+  color: var(--active-ink);
+  background: var(--fl-soft);
+}
+.more-flutter .fl-b.fl-accent,
+.more-flutter .fl-fab {
+  background: var(--accent);
+  color: var(--button-ink);
+}
+.more-flutter .fl-tabs {
+  border-radius: 28px;
+  background: var(--paper);
+  padding: 3px;
+  gap: 2px;
+  width: min(100%, 275px);
+}
+.more-flutter .fl-tabs button {
+  padding: 4px 2px;
+  white-space: nowrap;
+  min-height: 30px;
+  flex: 1;
+  font-size: 12px;
+}
+.more-flutter :is(.fl-tabs button, .fl-text, .fl-crumb button, .fl-group button, .fl-row) {
+  background: transparent;
+}
+.more-flutter .fl-box {
+  padding: 8px 12px;
+  border-radius: 22px;
+  background: var(--paper);
+  width: 100%;
+}
+.more-flutter .fl-box > button:only-of-type:not(.fl-row) {
+  margin: 6px auto 0;
+}
+.more-flutter .fl-box > b {
+  display: block;
+  margin: 5px 0 7px;
+}
+.more-flutter .fl-row {
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  gap: 5px;
+  padding: 5px 6px;
+  min-height: 39px;
+  border-radius: 12px;
+}
+.more-flutter .fl-row + .fl-row {
+  border-top: 1px solid var(--fl-line);
+}
+.more-flutter .fl-row .icon {
+  color: var(--fl-low);
+  width: 17px;
+  height: 17px;
+  transition: rotate 0.25s;
+}
+.more-flutter .fl-row[aria-expanded='true'] .icon {
+  rotate: 90deg;
+}
+.more-flutter .fl-detail {
+  color: var(--fl-low);
+  font-size: 12px;
+  padding: 2px 6px 4px;
+}
+.more-flutter.fl-section .fl-box {
+  background: none;
+}
+.more-flutter .fl-sheet,
+.more-flutter .fl-wide,
+.more-flutter .fl-choice,
+.more-flutter .fl-days {
+  width: 100%;
+}
+.more-flutter .fl-wide {
+  margin-top: 7px;
+  background: var(--paper);
+}
+.more-flutter .fl-danger {
+  color: #db3a42;
+}
+.more-flutter .fl-head {
+  width: 100%;
+  height: 144px;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border-radius: 22px;
+}
+.more-flutter .fl-head > div {
+  height: 80px;
+  display: grid;
+  place-items: center;
+  background: var(--back);
+  font-size: 23px;
+  font-weight: 700;
+}
+.more-flutter .fl-head strong {
+  position: sticky;
+  top: 0;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+}
+.more-flutter .fl-head b {
+  flex: 1;
+}
+.more-flutter .fl-head > span {
+  display: block;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.more-flutter .fl-caption {
+  display: block;
+  min-height: 62px;
+  text-align: center;
+  font-size: clamp(17px, 5.8cqw, 21px);
+  line-height: 62px;
+}
+.more-flutter .fl-caption span:nth-child(even) {
+  color: var(--active-ink);
+}
+.more-flutter .fl-people {
+  display: flex;
+  padding-left: 8px;
+}
+.more-flutter .fl-people i,
+.more-flutter .fl-kit i {
+  font-style: normal;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  border-radius: 50%;
+  margin-left: -7px;
+  background: #6c68c6;
+  outline: 1px solid var(--paper);
+}
+.more-flutter .fl-people i:nth-child(2) {
+  background: #ce6b45;
+}
+.more-flutter .fl-people i:nth-child(3) {
+  background: #177f81;
+}
+.more-flutter .fl-people i:nth-child(4) {
+  background: var(--fl-low);
+}
+.more-flutter .fl-badge {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  background: var(--paper);
+}
+.more-flutter .fl-badge .icon {
+  width: 27px;
+  height: 27px;
+}
+.more-flutter .fl-badge i {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font: 600 11px/18px system-ui;
+  border-radius: 16px;
+  background: #d93842;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  color: white;
+}
+.more-flutter .fl-badge i:empty {
+  width: 6px;
+  min-width: 6px;
+  height: 6px;
+  right: 11px;
+  top: 8px;
+  padding: 0;
+}
+.more-flutter .fl-badge i.fl-new {
+  background: var(--accent);
+  color: var(--button-ink);
+}
+.more-flutter .fl-board {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.more-flutter .fl-board section {
+  background: var(--track);
+  border-radius: 23px;
+  min-height: 145px;
+  padding: 9px 6px;
+  font-size: 12px;
+  text-align: center;
+}
+.more-flutter .fl-board button {
+  border-radius: 17px;
+  margin-top: 6px;
+  width: 100%;
+  background: var(--paper);
+  cursor: grab;
+}
+.more-flutter .fl-crumb {
+  gap: 0;
+}
+.more-flutter .fl-crumb .fl-b {
+  padding: 5px 8px;
+}
+.more-flutter .fl-crumb .icon {
+  width: 15px;
+}
+.more-flutter .fl-buttons .fl-b {
+  height: var(--fl-button-h);
+  min-height: 0;
+  white-space: nowrap;
+}
+.more-flutter .fl-buttons .fl-b:last-child {
+  min-width: 84px;
+}
+.more-flutter .fl-buttons i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: fl-turn 1.06s linear infinite;
+}
+@keyframes fl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.more-flutter .fl-calendar {
+  background: var(--paper);
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 6px;
+  margin-bottom: 5px;
+}
+.more-flutter .fl-calendar button {
+  border-radius: 50%;
+  background: transparent;
+  min-height: 32px;
+  padding: 4px;
+  font-size: 12px;
+}
+.more-flutter .fl-calendar button[aria-pressed='true'] {
+  color: var(--button-ink);
+  background: var(--accent);
+}
+.more-flutter .fl-photo {
+  display: grid;
+  padding: 0 0 11px;
+  gap: 6px;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 22px;
+}
+.more-flutter .fl-photo strong {
+  padding-left: 16px;
+}
+.more-flutter .fl-photo .icon {
+  margin-right: 16px;
+}
+.more-flutter .fl-photo[aria-pressed='true'] .icon {
+  fill: currentColor;
+}
+.more-flutter .fl-lake {
+  background: url('assets/lake.jpg') center/cover;
+  width: 100%;
+  height: 118px;
+  grid-column: 1/-1;
+}
+.more-flutter .fl-carousel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+.more-flutter .fl-carousel .fl-lake {
+  background-size: 180%;
+  height: 118px;
+  border-radius: 21px;
+  touch-action: pan-y;
+  transition: background-position 0.32s;
+}
+.more-flutter .fl-chart {
+  position: relative;
+  width: 90%;
+  height: 103px;
+  display: flex;
+  background: repeating-linear-gradient(var(--fl-line) 0 1px, transparent 1px 25%);
+  color: var(--accent);
+}
+.more-flutter .fl-chart svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.more-flutter .fl-chart button {
+  flex: 1;
+  background: none;
+  position: relative;
+  padding: 0;
+}
+.more-flutter .fl-chart i {
+  position: absolute;
+  bottom: var(--fl-n);
+  left: 50%;
+  translate: -50% 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 10px;
+  transition:
+    height 0.2s,
+    width 0.2s;
+}
+.more-flutter .fl-chart button[aria-pressed='true'] i {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.more-flutter .fl-chart[data-graph='0'] polygon,
+.more-flutter .fl-chart:is([data-graph='2'], [data-graph='3']) svg {
+  display: none;
+}
+.more-flutter .fl-chart[data-graph='2'] i {
+  width: 55%;
+  bottom: 0;
+  height: var(--fl-n);
+  translate: -50% 0;
+}
+.more-flutter .fl-chat {
+  display: grid;
+  width: 100%;
+  gap: 9px;
+}
+.more-flutter .fl-chat span {
+  justify-self: start;
+  background: var(--paper);
+  padding: 10px 15px;
+  border-radius: 22px 22px 22px 6px;
+}
+.more-flutter .fl-chat button {
+  justify-self: end;
+  border-radius: 22px 22px 6px;
+}
+.more-flutter .fl-choice output {
+  min-height: 20px;
+}
+.more-flutter :is(.fl-check, .fl-radio) i {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--fl-low);
+  border-radius: 50%;
+  font-style: normal;
+}
+.more-flutter :is(.fl-check, .fl-radio):not([aria-checked='false']) i {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--button-ink);
+}
+.more-flutter .fl-check[aria-checked='true'] i::after {
+  content: '✓';
+}
+.more-flutter .fl-check[aria-checked='mixed'] i::after {
+  content: '−';
+}
+.more-flutter .fl-radio[aria-checked='true'] i::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--button-ink);
+  border-radius: 50%;
+}
+.more-flutter .fl-chip button {
+  border: 1px solid transparent;
+  background: var(--paper);
+}
+.more-flutter .fl-chip button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.more-flutter .fl-switch i {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  background: var(--fl-low);
+  border-radius: 12px;
+  transition: background 0.22s;
+  touch-action: none;
+}
+.more-flutter .fl-switch[aria-checked='true'] i {
+  background: var(--accent);
+}
+.more-flutter .fl-switch i b {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: left 0.24s var(--ease);
+}
+.more-flutter pre {
+  font-size: 12px;
+  overflow: auto;
+  margin: 5px;
+  padding: 8px;
+}
+.more-flutter pre s {
+  color: #d24343;
+}
+.more-flutter pre em {
+  color: #199a72;
+}
+.more-flutter .fl-sv {
+  position: relative;
+  touch-action: none;
+  width: 94%;
+  height: 74px;
+  background-image: linear-gradient(transparent, black), linear-gradient(to right, white, transparent);
+  border-radius: 12px;
+}
+.more-flutter .fl-sv i {
+  position: absolute;
+  translate: -50% -50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #0006;
+  border-radius: 50%;
+}
+.more-flutter .fl-box input:not([type='range']) {
+  padding: 8px 10px;
+  background: var(--ghost);
+  font-size: 14px;
+  border-radius: 16px;
+  max-width: 100%;
+  height: 36px;
+}
+.more-flutter .fl-box input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 1px #e74343;
+}
+.more-flutter .fl-box input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.more-flutter .fl-results,
+.more-flutter .fl-date {
+  display: grid;
+  gap: 2px;
+}
+.more-flutter .fl-results button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.more-flutter .fl-confirm {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: 56px;
+}
+.more-flutter .fl-confirm button {
+  width: 164px;
+  height: 56px;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+.more-flutter .fl-confirm button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff4;
+  transform: translateX(-100%);
+}
+.more-flutter .fl-confirm .fl-holding:before {
+  transition: transform 1.1s linear;
+  transform: translateX(0);
+}
+.more-flutter .fl-count b {
+  min-width: 68px;
+  text-align: center;
+  font-size: 32px;
+}
+.more-flutter .fl-desc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  padding: 7px;
+}
+.more-flutter.fl-stack .fl-desc {
+  flex-direction: column;
+  align-items: start;
+  gap: 1px;
+  padding-block: 4px;
+}
+.more-flutter .fl-ring {
+  width: 111px;
+  height: 111px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: conic-gradient(var(--accent) 50%, #1ab799 50% 80%, #eb963a 80%);
+  isolation: isolate;
+}
+.more-flutter .fl-ring:before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--back);
+  z-index: -1;
+}
+.more-flutter .fl-gauge {
+  background: conic-gradient(from 225deg, var(--accent) var(--fl-s), var(--ghost) 0 270deg, transparent 0);
+}
+.more-flutter .fl-box input[type='file'] {
+  font-size: 11px;
+}
+.more-flutter .fl-fab {
+  height: 56px;
+  min-width: 56px;
+  box-shadow: 0 3px 12px var(--shade);
+  padding-inline: 16px;
+  gap: 10px;
+}
+.more-flutter .fl-fab .icon {
+  width: 24px;
+  height: 24px;
+}
+.more-flutter .fl-log {
+  height: 117px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  width: 100%;
+  background: var(--paper);
+  border-radius: 20px;
+}
+.more-flutter .fl-log div {
+  font-size: 12px;
+  margin: 6px;
+  background: var(--fl-soft);
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+.more-flutter .fl-group {
+  border-radius: 28px;
+  padding: 4px;
+  gap: 3px;
+}
+.more-flutter .fl-group .fl-b {
+  flex: 1;
+}
+.more-flutter .fl-heat {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.more-flutter .fl-heat button {
+  position: relative;
+  min-height: 28px;
+  padding: 0;
+}
+.more-flutter .fl-heat i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  border-radius: 6px;
+}
+.more-flutter .fl-heat button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+}
+.more-flutter .fl-thumb {
+  width: 110px;
+  height: 100px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.more-flutter .fl-view {
+  position: relative;
+  width: 100%;
+  height: 166px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.more-flutter .fl-view .fl-lake {
+  height: 100%;
+}
+.more-flutter .fl-view button {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+.more-flutter .fl-view button:last-child {
+  left: auto;
+  right: 8px;
+}
+.more-flutter .fl-zoom .fl-lake {
+  background-size: 190%;
+}
+.more-flutter kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  min-height: 22px;
+  background: var(--ghost);
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+.more-flutter .fl-kit {
+  padding: 10px 6px;
+  justify-content: start;
+  gap: 15px;
+}
+.more-flutter .fl-kit i {
+  margin-left: 0;
+  width: 30px;
+  height: 30px;
+}
+.more-flutter .fl-kit .icon {
+  padding: 5px;
+  width: 27px;
+  height: 27px;
+  background: var(--fl-soft);
+  color: var(--active-ink);
+  border-radius: 8px;
+}
+.more-flutter .fl-kit + .fl-kit {
+  border-top: 1px solid var(--fl-low);
+}
+.more-flutter[data-kit='1'] .fl-kit + .fl-kit {
+  border-top-style: dotted;
+}
+.more-flutter[data-kit='2'] .fl-kit i {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.more-flutter .fl-box a {
+  color: var(--active-ink);
+  font-weight: 600;
+}
+.more-flutter.fl-inline .fl-box a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.more-flutter .fl-small-list {
+  max-height: 103px;
+  overflow: hidden;
+  padding-block: 2px;
+  overscroll-behavior: contain;
+}
+.more-flutter .fl-small-list button {
+  min-height: 33px;
+  padding: 2px 8px;
+}
+.more-flutter .fl-small-list[data-mode='1'] {
+  background: transparent;
+}
+.more-flutter .fl-small-list[data-mode='2'] {
+  overflow: auto;
+}
+.more-flutter .fl-media {
+  width: 100%;
+  background: var(--track);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.more-flutter .fl-media .fl-lake {
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.more-flutter .fl-media .icon {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 1px 4px #0005);
+}
+.more-flutter .fl-meter {
+  height: 14px;
+  width: 100%;
+  border-radius: 20px;
+}

@@ -6,7 +6,7 @@
 
 本次按公开仓库的依赖清单、源码、示例布局和发布页分类。源码链接固定到核对时的提交，仓库主页跟随上游更新。未编译第三方项目，也未在三星真机上逐个复测。[三星 One UI 设计系统][official]可查布局和交互原则，以下项目均为社区资料。标有 SESL9 代表对应开源分支或依赖版本，不能据此推定所有三星应用都使用相同参数。
 
-[各个库示例](https://boogiepop-13.github.io/OneUI9-Atlas/#/core)收录 56 项演示，可按 SESL9 AndroidX（15 项）、SESL9 Material（4 项）、OneCompose（21 项）、Design Updated 9.5（8 项）和 Design Skill 9（8 项）筛选。它们也都在组件总览中。点击组件名称可查看参数以及固定版本的参考文件。网页用示例数据重现交互，原生设备上的手势、触觉与系统集成需另行核对。
+[各个库示例](https://boogiepop-13.github.io/OneUI9-Atlas/#/core)支持按来源筛选、在组件框内换版本、搜索控件名称与参数。查看[收录清单](coverage.md)可按库查找每项演示、原生说明与对应的固定版文件。设备手势、系统触觉与跨窗口效果需另行核对。
 
 ## 1. 项目索引
 
@@ -28,7 +28,7 @@
 | [DaDevMikey / oneui-design-updated][ddu]（9.5） | Android View、Compose、桌面小组件 | [Compose 折叠框架][ddsrc]、[XML 演示页][ddx] | 此版本面向 One UI 9.5，[依赖采用 SESL9][dddep]。9.0 与 9.5 的具体尺寸分开核对 |
 | [Nessuno6 / oneui-design-skill][nsk] | 设计手册、Compose 示例和 Web 样式 | [设计变量 JSON][ntok]、[CSS][ncss]、图标和[分组件说明][ncomponents] | 可对照视觉样式。开关等控件的尺寸与核心库有所差异 |
 
-#### 两份补充参考的交互示例
+#### 两份补充参考的示例选读
 
 | Design Updated 9.5 | Design Skill 9 |
 | --- | --- |

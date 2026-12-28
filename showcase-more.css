@@ -1,0 +1,266 @@
+.stage:has(> .more-showcase),
+.stage .more-showcase[data-night='false'] {
+  --show-bg: #f2f2f7;
+  --show-card: #fff;
+  --show-line: #e5e5ea;
+  --show-mute: #67676e;
+  --show-text: #1c1c1e;
+  color: var(--show-text);
+  background: var(--show-bg);
+}
+[data-theme='dark'] .stage:has(> .more-showcase),
+.stage .more-showcase[data-night='true'] {
+  --show-bg: #000;
+  --show-card: #1c1c1e;
+  --show-line: #2c2c2e;
+  --show-mute: #b5b5ba;
+  --show-text: #f2f2f7;
+  color: var(--show-text);
+  background: var(--show-bg);
+}
+.stage .more-showcase {
+  cursor: default;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  display: grid;
+  place-items: center;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.more-showcase section {
+  padding: 16px;
+  border-radius: 26px;
+  border: 1px solid var(--show-line);
+  background: var(--show-card);
+  display: grid;
+  gap: 7px;
+  width: min(90%, 330px);
+  text-align: left;
+}
+.more-showcase small {
+  font-size: 12px;
+  color: var(--show-mute);
+  display: block;
+  font-weight: 400;
+}
+.more-showcase b {
+  font-size: 16px;
+}
+.more-showcase code {
+  font-size: 11px;
+  color: var(--show-mute);
+  overflow-wrap: anywhere;
+}
+.more-showcase :is(.shc-line, [role='switch'], .shc-snack, .shc-nav) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+.more-showcase .shc-line i {
+  color: var(--active-ink);
+  font-size: 12px;
+  background: var(--tint);
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-style: normal;
+}
+.more-showcase .shc-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  padding: 10px;
+}
+.more-showcase .shc-scroll section {
+  width: 100%;
+  margin: 0 0 12px;
+  min-height: 95px;
+}
+.more-showcase .shc-intro {
+  padding-top: 0;
+  padding-bottom: 80px;
+}
+.more-showcase .shc-intro > div {
+  height: 136px;
+}
+.stage .more-showcase .shc-header {
+  --shc: 0;
+  display: grid;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--show-bg);
+  width: 100%;
+  height: calc(136px - var(--shc) * 94px);
+  margin-bottom: calc(var(--shc) * 94px - 136px);
+  scale: 1;
+}
+.more-showcase .shc-header b {
+  font-size: calc(26px - var(--shc) * 8px);
+  position: absolute;
+  top: calc(64px - var(--shc) * 56px);
+  left: calc(50% - var(--shc) * 46%);
+  translate: calc(-50% + var(--shc) * 50%);
+}
+.more-showcase .shc-header small {
+  position: absolute;
+  top: 102px;
+  width: 100%;
+  opacity: calc(1 - var(--shc) * 2);
+  pointer-events: none;
+}
+.more-showcase section.shc-list {
+  padding: 4px 16px;
+  gap: 0;
+}
+.more-showcase button[role='switch'] {
+  min-height: 54px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+}
+.more-showcase button[role='switch'] + button {
+  border-top: 1px solid var(--show-line);
+}
+.more-showcase [role='switch'] i {
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 12px;
+  background: #909098;
+  padding: 2px;
+  transition: background-color 0.3s var(--ease);
+}
+.more-showcase [role='switch'] i::before {
+  display: block;
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s var(--ease);
+}
+.more-showcase [aria-checked='true'] i {
+  background: var(--accent);
+}
+.more-showcase [aria-checked='true'] i::before {
+  transform: translateX(14px);
+}
+.more-showcase .shc-line output {
+  font-weight: bold;
+  color: var(--active-ink);
+}
+.more-showcase .shc-tick {
+  height: 20px;
+  font-size: 12px;
+  color: var(--active-ink);
+}
+.more-showcase input[type='range'] {
+  --line: 6px;
+}
+.more-showcase button.shc-button {
+  height: 52px;
+  font-size: 15px;
+  font-weight: 650;
+  background: var(--accent);
+  border-radius: 20px;
+  color: var(--button-ink);
+}
+.more-showcase button.shc-tonal {
+  color: var(--active-ink);
+  background: var(--tint);
+}
+.more-showcase .shc-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0002;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.more-showcase .shc-cover section {
+  gap: 12px;
+  animation: shc-enter 0.26s var(--ease);
+}
+.more-showcase .shc-cover section > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.more-showcase .shc-cover button {
+  height: 36px;
+  min-width: 46px;
+  color: var(--active-ink);
+  font-weight: 600;
+}
+.more-showcase .shc-cover button:first-child {
+  margin-right: auto;
+}
+.more-showcase .shc-snack,
+.more-showcase .shc-note {
+  position: absolute;
+  bottom: 12px;
+  background: #33343c;
+  color: white;
+  width: min(90%, 310px);
+  border-radius: 18px;
+  padding: 4px 16px;
+  animation: shc-enter 0.23s var(--ease);
+}
+.more-showcase .shc-snack button {
+  height: 40px;
+  font-weight: 650;
+  color: #bcdbff;
+}
+.more-showcase .shc-note {
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 13px;
+  width: max-content;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.more-showcase .shc-sections {
+  padding-bottom: 85px;
+  bottom: 64px;
+}
+.more-showcase .shc-nav {
+  position: absolute;
+  bottom: 0;
+  height: 64px;
+  background: var(--show-card);
+  box-shadow: 0 -2px 12px #0001;
+}
+.more-showcase .shc-nav button {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  color: var(--show-mute);
+  font-size: 12px;
+}
+.more-showcase .shc-nav button[aria-pressed='true'] {
+  color: var(--active-ink);
+  font-weight: bold;
+}
+@keyframes shc-enter {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

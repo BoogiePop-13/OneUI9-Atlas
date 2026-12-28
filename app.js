@@ -120,21 +120,11 @@ function bookmark(entry) {
     aria-label="收藏${entry.name}">${icon('bookmark')}</button>`;
 }
 
-function galleryCard(entry) {
-  return `<article class="card">
-      ${preview(entry)}
-      <div class="card-info">
-        <a href="#/item/${entry.id}" data-open="${entry.id}">
-          <h2>${entry.name}</h2><span lang="en">${entry.en}${entry.origin ? ' · ' + entry.origin : ''}</span>
-        </a>
-        ${bookmark(entry)}
-      </div>
-    </article>`;
-}
-
 function matchEntry(entry, search) {
   const values = [
     entry.name,
+    familyById.get(entry.id),
+    entry.native ? '原生说明' : '交互演示',
     entry.en,
     entry.origin,
     entry.lib && coreRepos[entry.lib],
@@ -159,15 +149,20 @@ function matchesWords(values, search) {
 }
 
 function render() {
+  previewObserver?.disconnect();
+  visibleFamilies.clear();
   const words = query.value.trim();
   const library = section === 'libraries';
   const icons = section === 'icons';
-  const searching = Boolean(words) && !library && !icons;
+  const inCore = section === 'core';
+  const searching = Boolean(words) && !library && !icons && !inCore;
   query.placeholder = icons
     ? '搜索图标、中文别名或文件名'
     : library
       ? '搜索项目、组件或文件名'
-      : '搜索组件、参数或关键词';
+      : inCore && coreFilter
+        ? '在当前库中搜索组件或参数'
+        : '搜索组件、参数或关键词';
   query.setAttribute('aria-label', icons || library ? query.placeholder : '搜索组件和设计参数');
   document.querySelector('.erase').hidden = !query.value;
   document.querySelector('kbd').hidden = Boolean(query.value);
@@ -207,14 +202,30 @@ function render() {
   const entries = catalog.filter((entry) => {
     if (searching) return matchEntry(entry, words);
     if (section === 'favorites') return favorites.has(entry.id);
-    if (section === 'core') return Boolean(entry.lib) && (!coreFilter || entry.lib === coreFilter);
+    if (inCore)
+      return (
+        Boolean(entry.lib) &&
+        (!coreFilter || entry.lib === coreFilter) &&
+        (!coreKind || (coreKind === 'native') === !!entry.native) &&
+        (!words || matchEntry(entry, words))
+      );
     return section === 'home' || section === entry.category;
   });
-  document.querySelector('.total').textContent = reference ? '' : entries.length;
+  const total = document.querySelector('.total');
+  total.textContent = reference ? '' : entries.length;
+  total.title = '';
   if (reference) gallery.innerHTML = section === 'tokens' ? tokenPage() : sourcePage();
-  else if (entries.length) {
-    const filters = section === 'core' && !searching ? coreFilterBar() : '';
-    gallery.innerHTML = filters + entries.map(galleryCard).join('');
+  else if (entries.length || inCore) {
+    const cards = groupEntries(entries);
+    total.title = `${entries.length} 项，按 ${cards.length} 个组件框展示`;
+    const filters = inCore ? coreFilterBar(entries, cards) : '';
+    const empty = `<div class="empty">${icon('search-x')}<h2>没有匹配的组件</h2><button type="button" class="primary" data-clear-core>清除筛选</button></div>`;
+    gallery.innerHTML = filters + (cards.length ? cards.map(makeCard).join('') : empty);
+    if (inCore) {
+      const active = gallery.querySelector('[data-core][aria-pressed="true"]');
+      const strip = active.parentElement;
+      strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+    }
     setupPreviews(gallery);
   } else {
     gallery.innerHTML = `<div class="empty">${icon(searching ? 'search-x' : 'bookmark')}
@@ -225,12 +236,29 @@ function render() {
 }
 
 let coreFilter = '';
-function coreFilterBar() {
+let coreKind = '';
+function coreFilterBar(entries, cards) {
+  const native = entries.filter((entry) => entry.native).length;
+  const coverage = guideUrl.replace('guide.md', 'coverage.md') + (coreFilter ? '#' + coreFilter : '');
   return `<div class="core-filter"><div class="platforms" role="group" aria-label="按来源库筛选">
     ${Object.entries({ '': '全部', ...coreLabels })
       .map(([id, name]) => `<button data-core="${id}" aria-pressed="${id === coreFilter}">${name}</button>`)
       .join('')}
-  </div><p>点击组件名称，查看参数和参考源码。</p></div>`;
+  </div>
+    <div class="coverage-row">
+      <label class="coverage-type"><select aria-label="按收录类型筛选" id="core-kind">
+       ${[
+         ['', '全部类型'],
+         ['demo', '交互演示'],
+         ['native', '原生说明'],
+       ]
+         .map(([id, text]) => `<option value="${id}" ${coreKind === id ? 'selected' : ''}>${text}</option>`)
+         .join('')}
+      </select>${icon('chevron-right')}</label>
+      <span>${cards.length} 个组件框 · ${entries.length - native} 个演示${native ? ` · ${native} 项原生说明` : ''}</span>
+      ${external(coverage, '收录清单')}
+    </div>
+  </div>`;
 }
 
 function paramRows(entry) {
@@ -332,7 +360,7 @@ function libraryPage() {
     </div>
     <label class="topic-picker">${icon('sliders-horizontal')}
       <select aria-label="按组件查源码" id="library-topic"><option value="">按组件查源码</option>
-        ${catalog.map((entry) => `<option value="${entry.id}" ${entry === topic ? 'selected' : ''}>${entry.name}</option>`).join('')}
+        ${catalog.map((entry) => `<option value="${entry.id}" ${entry === topic ? 'selected' : ''}>${entry.name}${entry.origin ? ' · ' + entry.origin : ''}</option>`).join('')}
       </select>${icon('chevron-right')}
     </label>
   </div>
@@ -375,8 +403,13 @@ function updateLibraries() {
     <h2>没有匹配的项目</h2><button class="primary" data-reset-libraries>清除全部筛选</button></div>`;
 }
 
-gallery.addEventListener('change', (event) => {
-  if (event.target.id === 'library-topic') {
+document.addEventListener('change', (event) => {
+  if (event.target.matches('[data-variant]')) changeVariant(event.target);
+  else if (event.target.id === 'core-kind') {
+    coreKind = event.target.value;
+    render();
+    byId('core-kind').focus({ preventScroll: true });
+  } else if (event.target.id === 'library-topic') {
     location.hash = '#/libraries' + (event.target.value ? '/' + event.target.value : '');
   }
 });
@@ -401,16 +434,19 @@ function tokenPage() {
       .map(
         (entry) => `<section>
       <h2><a href="#/item/${entry.id}" data-open="${entry.id}">${entry.name}${icon('arrow-up-right')}</a></h2>
+      ${entry.origin ? `<p class="token-source">${entry.origin}${entry.native ? ' · 原生说明' : ''}</p>` : ''}
       ${paramRows(entry)}</section>`,
       )
       .join('')}</div>`;
 }
 
 function exportTokens() {
-  const exported = catalog.map(({ id, name, en, params, refs, lib }) => ({
+  const exported = catalog.map(({ id, name, en, params, refs, lib, native }) => ({
     id,
     name,
     en,
+    family: familyById.get(id) || name,
+    type: native ? 'native' : 'demo',
     ...(lib ? { repository: coreRepos[lib] } : {}),
     params,
     sources: refs.map((key) => sources[key]),
@@ -475,6 +511,7 @@ function showDetail(entry) {
   </div>
   <div class="modal-content">
     <section class="try">
+      ${variantPicker(entry, variantsForDetail(entry))}
       ${preview(entry)}
       <p>${entry.try}</p>
       ${
@@ -493,7 +530,7 @@ function showDetail(entry) {
       }
     </section>
     <section class="info">
-      ${entry.lib ? `<p class="core-origin">${coreLabels[entry.lib]} · ${coreRepos[entry.lib].split('/')[0]}<br>网页模拟，参数来自对应实现或标注的示例设置。</p>` : ''}
+      ${entry.lib ? `<p class="core-origin">${entry.origin} · ${coreRepos[entry.lib].split('/')[0]}<br>${entry.native ? '此项需在原生环境中体验。' : '网页模拟，参数来自对应实现或标注的示例设置。'}</p>` : ''}
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
       ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验 ${sliderVariants.length} 种滑动条${icon('arrow-right')}</a>` : ''}
@@ -523,12 +560,16 @@ function route() {
     showDetail(entry);
   } else {
     const returning = panel.open;
-    if (returning) panel.close();
+    if (returning) {
+      panel.close();
+      panel.replaceChildren();
+    }
     const previous = section;
     section = Object.hasOwn(pages, kind) ? kind : 'home';
     const topic = section === 'libraries' && catalog.some((item) => item.id === id) ? id : '';
     const filter = section === 'core' && Object.hasOwn(coreRepos, id) ? id : '';
     const changed = previous !== section || libraryTopic !== topic || coreFilter !== filter;
+    if (previous !== section || filter !== coreFilter) coreKind = '';
     coreFilter = filter;
     const closingGlyph = byId('glyph-sheet').open && section === 'icons' && !id;
     const keepFilters = previous === section && (section === 'libraries' || closingGlyph);
@@ -598,12 +639,20 @@ document.addEventListener('click', (event) => {
   }
   if (!btn) {
     const blank = target.matches('.card .stage, .card .card-info');
-    if (blank) target.closest('.card').querySelector('a').click();
+    if (blank || target.closest('.card .native-sample'))
+      target.closest('.card').querySelector('[data-open]').click();
     return;
   }
   const data = btn.dataset;
+  if ('clearCore' in data) {
+    coreKind = '';
+    query.value = '';
+    render();
+    return;
+  }
   if ('core' in data) {
     coreFilter = data.core;
+    coreKind = '';
     history.replaceState(null, '', coreFilter ? '#/core/' + coreFilter : '#/core');
     render();
     gallery.querySelector('[data-core="' + coreFilter + '"]').focus({ preventScroll: true });

@@ -1,0 +1,1062 @@
+.stage:has(.more-dart) {
+  --paper: #fcfcfe;
+  --back: #f3f3f5;
+  --text: #101012;
+  --ds: #d3d3d5;
+  --db: #f0f0f2;
+  --line-d: #e3e3e5;
+}
+[data-theme='dark'] .stage:has(.more-dart) {
+  --paper: #171719;
+  --back: #000;
+  --text: #fafafa;
+  --ds: #414146;
+  --db: #262628;
+  --line-d: #38383b;
+}
+.stage .more-dart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  cursor: default;
+  --dg: var(--accent);
+  --dd: #d3412c;
+  --good: #179459;
+}
+.more-dart :is(.du-box, .du-list, .du-callout, .du-nav, .du-outline, .du-swatches, .du-face, .du-route) {
+  background: var(--paper);
+  border-radius: 26px;
+  display: grid;
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  padding: 16px;
+}
+.more-dart .du-box {
+  grid-template-columns: minmax(0, 1fr);
+}
+.more-dart
+  :is(button, .du-row, .du-field, .du-tools, .du-tabs, .du-options, .du-bars, .du-table, .du-swipe, .du-tags) {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.more-dart button {
+  min-height: 34px;
+  border-radius: 20px;
+  padding: 5px 10px;
+  color: var(--active-ink);
+  transition: 0.2s var(--ease);
+}
+.more-dart :is(button:disabled, button[inert]) {
+  opacity: 0.45;
+}
+.more-dart button:enabled:active {
+  scale: 0.95;
+}
+.more-dart button[aria-pressed='true'],
+.more-dart .du-chip {
+  background: var(--tint);
+  color: var(--active-ink);
+}
+.more-dart .du-row,
+.more-dart .du-tabs {
+  width: 100%;
+}
+.more-dart .du-options {
+  background: var(--db);
+  gap: 2px;
+  padding: 4px;
+  border-radius: 28px;
+  max-width: 100%;
+}
+.more-dart .du-options button {
+  font-size: 12px;
+  min-height: 30px;
+  white-space: nowrap;
+  color: var(--secondary);
+  padding-inline: clamp(5px, 3cqw, 12px);
+}
+.more-dart .du-options button[aria-pressed='true'] {
+  background: var(--ds);
+  color: var(--text);
+  font-weight: 650;
+}
+.more-dart .du-options.du-full {
+  width: 100%;
+}
+.more-dart .du-full button {
+  flex: 1;
+}
+.more-dart button.du-glyph {
+  width: 36px;
+  flex: none;
+  padding: 4px;
+}
+.more-dart .du-action,
+.more-dart .du-box > .du-action {
+  background: var(--accent);
+  padding: 10px 20px;
+  color: var(--button-ink);
+  font-weight: 600;
+  min-height: 42px;
+  border-radius: 30px;
+}
+.more-dart :is(output, small) {
+  font-size: 13px;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.more-dart .du-danger {
+  color: var(--dd);
+}
+.more-dart .du-good {
+  color: var(--good);
+}
+.more-dart .du-box > strong {
+  font-size: 17px;
+}
+.stage .more-dart input:not([type='range']) {
+  height: 38px;
+  min-width: 0;
+  border-bottom: 1px solid var(--ds);
+  padding: 4px;
+}
+.stage .more-dart input:focus {
+  border-color: var(--accent);
+}
+.stage .more-dart input[aria-invalid='true'] {
+  border-color: var(--dd);
+}
+.stage .more-dart input[type='range'] {
+  height: 30px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  width: 100%;
+  min-width: 0;
+  touch-action: pan-y;
+}
+.stage .more-dart input[type='range']::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, var(--dg) var(--dv), var(--ds) var(--dv));
+}
+.stage .more-dart input[type='range']::-webkit-slider-thumb {
+  height: 20px;
+  width: 20px;
+  appearance: none;
+  margin-top: -3px;
+  background: white;
+  border: 3px solid var(--dg);
+  border-radius: 50%;
+}
+.stage .more-dart input[type='range']::-moz-range-track {
+  height: 14px;
+  background: var(--ds);
+  border-radius: 20px;
+}
+.stage .more-dart input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--dg);
+  background: white;
+  border-radius: 50%;
+}
+.more-dart .du-nav {
+  height: 146px;
+  grid-template-rows: 1fr auto;
+  padding: 8px;
+  background: linear-gradient(145deg, var(--tint), var(--paper));
+  overflow: hidden;
+}
+.more-dart .du-nav nav {
+  border-radius: 40px;
+  display: flex;
+  background: var(--paper);
+  box-shadow: 0 4px 16px var(--shade);
+  gap: 2px;
+  padding: 4px;
+  max-width: 100%;
+}
+.more-dart .du-nav nav button {
+  padding: 5px 16px;
+  flex-direction: column;
+  font-size: 10px;
+  gap: 1px;
+  border-radius: 32px;
+  color: var(--text);
+}
+.more-dart .du-nav nav button[aria-pressed='true'] {
+  color: var(--active-ink);
+}
+.more-dart .du-nav[data-layout='1'] nav {
+  border-radius: 0;
+  width: 100%;
+  justify-content: space-around;
+}
+.more-dart .du-nav:is([data-layout='2'], [data-layout='3']) {
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr;
+}
+.more-dart .du-nav:is([data-layout='2'], [data-layout='3']) nav {
+  order: -1;
+  flex-direction: column;
+  border-radius: 20px;
+}
+.more-dart .du-nav:is([data-layout='2'], [data-layout='3']) nav button {
+  flex-direction: row;
+  gap: 9px;
+}
+.more-dart .du-nav[data-layout='2'] span {
+  display: none;
+}
+.demo-dart-number-field .du-row input {
+  text-align: center;
+  font-size: 24px;
+  max-width: 70px;
+  appearance: textfield;
+}
+.more-dart .du-code {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  cursor: text;
+}
+.stage .more-dart .du-code input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  height: 100%;
+}
+.more-dart .du-code span {
+  flex: 1;
+  background: var(--db);
+  border-radius: 10px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.more-dart .du-code:focus-within .du-current {
+  outline: 2px solid var(--accent);
+}
+.more-dart .du-outline {
+  background: var(--tint);
+  border-radius: 18px;
+  min-width: 82px;
+}
+.more-dart .du-outline i {
+  width: 100%;
+  height: 12px;
+  border-radius: 8px;
+  background: var(--paper);
+}
+.demo-dart-pagination .du-row {
+  gap: 0;
+}
+.demo-dart-pagination .du-row button {
+  flex: 1;
+  padding: 3px;
+  width: auto;
+}
+.more-dart .du-pips {
+  display: flex;
+  gap: 4px;
+}
+.more-dart .du-pips i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ds);
+}
+.more-dart .du-pips .du-current {
+  background: var(--accent);
+}
+.more-dart .du-picker {
+  touch-action: none;
+  width: 100%;
+  height: 106px;
+  position: relative;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  cursor: grab;
+  border-radius: 16px;
+}
+.more-dart .du-picker:focus-visible,
+.more-dart .du-stars:focus-visible,
+.more-dart .du-split span:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.more-dart .du-picker[data-kind='0'] {
+  background:
+    repeating-linear-gradient(90deg, var(--secondary) 0 1px, transparent 1px 50px) calc(50% + var(--tick))
+      50%/50px 44px repeat-x,
+    repeating-linear-gradient(90deg, var(--ds) 0 1px, transparent 1px 5px) calc(50% + var(--tick)) 50%/50px 26px
+      repeat-x,
+    var(--paper);
+}
+.more-dart .du-picker[data-kind='0'] i {
+  margin: auto;
+  background: var(--accent);
+  width: 3px;
+  height: 70px;
+}
+.more-dart .du-picker[data-kind='1'] {
+  width: 106px;
+  background: var(--paper);
+  border-radius: 50%;
+  border: 6px solid var(--ds);
+}
+.more-dart .du-picker[data-kind='1'] i {
+  position: absolute;
+  background: var(--accent);
+  width: 4px;
+  bottom: 50%;
+  left: calc(50% - 2px);
+  height: 42%;
+  transform-origin: bottom;
+  transform: rotate(var(--dial));
+  border-radius: 4px;
+}
+.more-dart .du-picker span {
+  opacity: 0.45;
+}
+.more-dart .du-picker span:nth-child(3) {
+  opacity: 1;
+  background: var(--paper);
+  border-radius: 15px;
+  font-weight: 700;
+}
+.more-dart .du-callout,
+.more-dart .du-list {
+  box-shadow: 0 3px 17px var(--shade);
+  padding: 10px;
+  border-radius: 20px;
+}
+.more-dart .du-list {
+  gap: 0;
+  max-width: 190px;
+}
+.more-dart .du-list button {
+  width: 100%;
+}
+.more-dart .du-ring,
+.demo-dart-work-mark i {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 23px;
+  width: 23px;
+  background: conic-gradient(var(--accent) var(--pct), var(--ds) 0);
+  border-radius: 50%;
+  mask: radial-gradient(transparent 8px, #000 8.5px);
+}
+.more-dart .du-wait .du-ring,
+.more-dart.du-wait .du-ring,
+.more-dart .du-pull .du-ring,
+.demo-dart-work-mark i[data-state='1'] {
+  --pct: 32%;
+  animation: du-spin 1s linear infinite;
+}
+@keyframes du-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.more-dart .du-meter {
+  height: 4px;
+  overflow: hidden;
+  background: var(--ds);
+  border-radius: 9px;
+  width: 100%;
+}
+.more-dart .du-meter i {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  background: var(--accent);
+}
+.more-dart.du-wait .du-meter {
+  height: 2.2px;
+}
+.more-dart.du-wait .du-meter i {
+  width: 44%;
+  animation: du-line 1.98s ease-in-out infinite;
+}
+@keyframes du-line {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 240%;
+  }
+}
+.more-dart .du-range {
+  height: 34px;
+  position: relative;
+  width: 100%;
+}
+.more-dart .du-range i {
+  display: block;
+  height: 14px;
+  background: linear-gradient(
+    90deg,
+    var(--ds) var(--da),
+    var(--accent) var(--da) var(--d-end),
+    var(--ds) var(--d-end)
+  );
+  border-radius: 12px;
+  margin: 8px 0;
+}
+.stage .more-dart .du-range input {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage .more-dart .du-range input::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+.stage .more-dart .du-range input::-moz-range-thumb {
+  pointer-events: auto;
+}
+.stage .more-dart .du-range input::-moz-range-track {
+  background: none;
+}
+.more-dart .du-stars {
+  position: relative;
+  line-height: 1.2;
+  font-size: 24px;
+  letter-spacing: 4px;
+  touch-action: none;
+  cursor: pointer;
+  color: var(--ds);
+}
+.more-dart .du-stars i {
+  color: #efa524;
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
+}
+.more-dart .du-pull {
+  height: 114px;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.more-dart .du-pull div,
+.more-dart .du-pull i {
+  translate: 0 var(--pull, 0px);
+  transition: translate 0.2s;
+}
+.more-dart .du-pull div {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.more-dart .du-pull i {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  top: -40px;
+  mask: radial-gradient(transparent 13px, #000 13.5px);
+}
+.demo-dart-reorderable-list .du-row,
+.demo-dart-timeline .du-row {
+  justify-content: flex-start;
+}
+.demo-dart-reorderable-list button {
+  margin-left: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.more-dart .du-scroll {
+  background: var(--paper);
+  width: 100%;
+  height: 136px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  border-radius: 19px;
+}
+.more-dart .du-scroll b {
+  min-height: 44px;
+  padding: 12px 16px;
+}
+.more-dart .du-scroll.du-horizontal {
+  flex-direction: row;
+}
+.more-dart .du-scroll.du-horizontal b {
+  min-width: 100px;
+  display: grid;
+  place-items: center;
+  margin: 8px;
+  background: var(--tint);
+  border-radius: 15px;
+}
+.more-dart .du-field {
+  background: var(--paper);
+  border-radius: 25px;
+  padding-inline: 12px;
+  min-width: 0;
+}
+.stage .more-dart .du-field input {
+  border: 0;
+}
+.more-dart .du-field > :first-child {
+  width: 16px;
+  flex: none;
+}
+.more-dart .du-field input::-webkit-search-cancel-button {
+  display: none;
+}
+.more-dart .du-field + .no-recoil {
+  flex: none;
+}
+.more-dart .du-float {
+  box-shadow: 0 4px 12px var(--shade);
+}
+.demo-dart-section-header .du-row i {
+  flex: 1;
+}
+.more-dart .du-dots {
+  border-top: 2px dotted var(--secondary);
+}
+.demo-dart-sheet .more-dart {
+  height: 208px;
+  overflow: hidden;
+}
+.demo-dart-sheet .du-options {
+  position: absolute;
+  top: 0;
+}
+.demo-dart-sheet .du-box {
+  position: absolute;
+  bottom: 3px;
+  box-shadow: 0 4px 14px var(--shade);
+}
+.demo-dart-sheet .du-box[data-side='0'] {
+  animation: du-up 0.28s var(--ease);
+}
+.demo-dart-sheet .du-box:not([data-side='0']) {
+  width: 68%;
+  height: 154px;
+}
+.demo-dart-sheet .du-box[data-side='1'] {
+  left: 0;
+  animation: du-left 0.28s var(--ease);
+}
+.demo-dart-sheet .du-box[data-side='2'] {
+  right: 0;
+  animation: du-right 0.28s var(--ease);
+}
+@keyframes du-left {
+  from {
+    translate: -100%;
+  }
+}
+@keyframes du-right {
+  from {
+    translate: 100%;
+  }
+}
+@keyframes du-up {
+  from {
+    translate: 0 100%;
+  }
+}
+.more-dart .du-blank :is(i, strong, small) {
+  color: transparent;
+  background: linear-gradient(90deg, var(--ds), var(--db), var(--ds)) 0 50%/220% 100%;
+  border-radius: 8px;
+  animation: du-pulse 0.9s infinite linear;
+}
+@keyframes du-pulse {
+  to {
+    background-position: 220% 50%;
+  }
+}
+.demo-dart-skeleton i {
+  display: block;
+  width: 100%;
+  height: 61px;
+  border-radius: 14px;
+  background: url('assets/lake.jpg') center/cover;
+}
+.demo-dart-slider .more-dart input:active {
+  scale: 1 1.32;
+}
+.stage .more-dart input.du-red {
+  --dg: #dc4c35;
+}
+.more-dart .du-bars {
+  height: 64px;
+  gap: 3px;
+  width: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+.more-dart .du-bars i {
+  flex: 1;
+  border-radius: 1.5px;
+  background: var(--ds);
+}
+.more-dart .du-bars .du-current {
+  background: var(--accent);
+}
+.demo-dart-sound-bars output {
+  flex: none;
+}
+.demo-dart-split-button .du-row {
+  width: max-content;
+  background: var(--accent);
+  gap: 0;
+  border-radius: 24px;
+  padding: 5px;
+}
+.demo-dart-split-button .du-row button {
+  color: var(--button-ink);
+  padding: 4px 18px;
+}
+.demo-dart-split-button .du-row button + button {
+  border-left: 1px solid #fff6;
+  border-radius: 0;
+  padding: 4px;
+}
+.more-dart .du-split {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: stretch;
+}
+.more-dart .du-split b {
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+.more-dart .du-split b:first-child {
+  flex: 0 0 calc(var(--pct) - 10px);
+  background: var(--paper);
+}
+.more-dart .du-split span {
+  align-self: center;
+  cursor: ew-resize;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 70px;
+  touch-action: none;
+}
+.more-dart .du-split span:before {
+  content: '';
+  display: block;
+  width: 3px;
+  background: var(--ds);
+  height: 30px;
+  border-radius: 5px;
+}
+.more-dart .du-split.du-vertical {
+  flex-direction: column;
+}
+.more-dart .du-vertical span {
+  width: 70px;
+  height: 20px;
+  cursor: ns-resize;
+}
+.more-dart .du-vertical span:before {
+  width: 30px;
+  height: 3px;
+}
+.demo-dart-stretch .du-box {
+  cursor: grab;
+  touch-action: none;
+  transform-origin: top left;
+  transition: transform 0.33s cubic-bezier(0.3, 1.5, 0.3, 1);
+}
+.demo-dart-stat button.du-box {
+  min-height: 110px;
+}
+.demo-dart-stat b {
+  font-size: 24px;
+  color: var(--text);
+}
+.demo-dart-status-view .du-box > .icon {
+  width: 34px;
+  height: 34px;
+}
+.demo-dart-status-view .du-compact .icon {
+  width: 20px;
+  height: 20px;
+}
+.demo-dart-step-progress i,
+.demo-dart-timeline i {
+  width: 28px;
+  height: 28px;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--db);
+  font-size: 12px;
+}
+.demo-dart-step-progress i.du-current,
+.demo-dart-timeline i[data-state='done'] {
+  background: var(--accent);
+  color: var(--button-ink);
+}
+.demo-dart-swap span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: du-swap 0.25s var(--ease);
+}
+@keyframes du-swap {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+.more-dart .du-swipe {
+  width: 100%;
+  position: relative;
+  background: linear-gradient(90deg, var(--good) 50%, var(--dd) 50%);
+  border-radius: 18px;
+  overflow: hidden;
+  height: 66px;
+  justify-content: space-between;
+}
+.more-dart .du-swipe button {
+  height: 100%;
+  padding-inline: 22px;
+  color: #fff;
+}
+.more-dart .du-swipe button:last-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: var(--paper);
+  color: var(--text);
+  touch-action: pan-y;
+  transition: transform 0.22s var(--ease);
+  cursor: grab;
+}
+.demo-dart-table table {
+  width: 100%;
+  padding: 6px;
+  border-spacing: 0;
+  background: var(--paper);
+  border-radius: 20px;
+  text-align: right;
+  font-size: 13px;
+}
+.demo-dart-table :is(th, td) {
+  padding: 5px;
+}
+.demo-dart-table tr > :first-child {
+  text-align: left;
+}
+.demo-dart-table .du-striped tr:nth-child(even) {
+  background: var(--db);
+}
+.more-dart .du-tabs {
+  border-bottom: 1px solid var(--line-d);
+  gap: 0;
+}
+.more-dart .du-tabs button {
+  font-size: 12px;
+  padding-inline: 5px;
+  color: var(--secondary);
+  border-radius: 0;
+  white-space: nowrap;
+}
+.more-dart .du-tabs button[aria-pressed='true'] {
+  color: var(--active-ink);
+  background: none;
+  border-bottom: 2px solid var(--accent);
+}
+.demo-dart-tag span,
+.more-dart .du-tags button {
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 5px 8px;
+  background: var(--db);
+}
+.demo-dart-tag span {
+  white-space: nowrap;
+}
+.demo-dart-tag span:nth-child(2) {
+  color: var(--good);
+}
+.demo-dart-tag span:nth-child(3) {
+  color: #ae6f00;
+}
+.demo-dart-tag span:nth-child(4) {
+  color: var(--dd);
+}
+.demo-dart-tag .du-current span {
+  box-shadow: 0 0 0 1px currentColor;
+}
+.more-dart .du-tags {
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 100%;
+}
+.more-dart .du-tags button {
+  min-height: 26px;
+  overflow-wrap: anywhere;
+  max-width: 46%;
+  overflow: hidden;
+  white-space: nowrap;
+  justify-content: flex-start;
+}
+.demo-dart-timeline i[data-state='current'] {
+  border: 3px solid var(--accent);
+}
+.demo-dart-timeline i[data-state='error'] {
+  background: var(--dd);
+  color: white;
+}
+.demo-dart-timeline i {
+  position: relative;
+}
+.demo-dart-timeline .du-row:not(:last-child) i:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  height: 10px;
+  width: 2px;
+  background: var(--ds);
+}
+.demo-dart-toast output,
+.demo-dart-tooltip output {
+  background: #67676c;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 26px;
+  padding: 10px 16px;
+}
+.demo-dart-toast output button {
+  padding: 0;
+  color: white;
+  font-weight: 700;
+  min-height: 22px;
+}
+.demo-dart-toast .more-dart {
+  height: 150px;
+}
+.demo-dart-toast .du-options {
+  position: absolute;
+  bottom: 0;
+}
+.demo-dart-toast output {
+  position: absolute;
+  top: 12px;
+}
+.more-dart .du-tools,
+.demo-dart-tooltip .du-row {
+  background: var(--paper);
+  width: max-content;
+  border-radius: 18px;
+  padding: 6px;
+}
+.more-dart .du-tools i {
+  height: 18px;
+  width: 1px;
+  background: var(--ds);
+}
+.more-dart .du-tools[data-mode='1'] {
+  box-shadow: 0 5px 18px var(--shade);
+  border-radius: 24px;
+}
+.more-dart .du-tools[data-mode='2'] {
+  flex-direction: column;
+  gap: 2px;
+}
+.more-dart .du-tools[data-mode='2'] i {
+  height: 1px;
+  width: 18px;
+}
+.demo-dart-tooltip output {
+  position: absolute;
+  bottom: 110%;
+  translate: -50%;
+  white-space: nowrap;
+}
+.demo-dart-tour .du-row {
+  gap: 16px;
+}
+.demo-dart-tour i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.demo-dart-tour i.du-current {
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  color: var(--active-ink);
+}
+.demo-dart-tour .du-box {
+  border-radius: 18px;
+}
+.demo-dart-tree .du-box {
+  align-items: start;
+  justify-items: start;
+}
+.demo-dart-tree details {
+  width: 100%;
+}
+.demo-dart-tree summary {
+  cursor: pointer;
+}
+.demo-dart-tree .more-dart details button {
+  display: inline-flex;
+  margin-left: 10px;
+  margin-top: 4px;
+}
+.demo-dart-work-mark i {
+  width: 20px;
+  height: 20px;
+  mask: none;
+  background: var(--ds);
+  color: var(--text);
+  font-style: normal;
+}
+.demo-dart-work-mark i[data-state='0'] {
+  background: none;
+  border: 2px solid var(--ds);
+}
+.demo-dart-work-mark i[data-state='1'] {
+  background: conic-gradient(var(--accent) 33%, var(--ds) 0);
+  mask: radial-gradient(transparent 7px, #000 7.5px);
+}
+.demo-dart-work-mark i[data-state='3'] {
+  background: var(--accent);
+  color: var(--button-ink);
+}
+.demo-dart-work-mark i[data-state='4'] {
+  background: var(--dd);
+  color: white;
+}
+.demo-dart-work-mark i[data-state='5'] {
+  background: #ffc946;
+  color: #432800;
+}
+.more-dart .du-swatches {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ds);
+  gap: 5px;
+  padding: 10px;
+}
+.more-dart .du-swatches b {
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  padding: 10px 2px;
+  border-radius: 20px;
+  border: 1px solid #8884;
+  white-space: normal;
+  text-align: center;
+  line-height: 2;
+  font-size: 11px;
+}
+.demo-dart-theme-text-theme .du-box {
+  height: 104px;
+}
+.more-dart .du-face {
+  min-height: 84px;
+  width: 80%;
+  transition: 0.25s;
+}
+.more-dart .du-face.du-flat {
+  border-radius: 5px;
+}
+.more-dart .du-face[data-lift='1'] {
+  box-shadow: 0 2px 3px var(--shade);
+}
+.more-dart .du-face[data-lift='2'] {
+  box-shadow: 0 5px 10px var(--shade);
+}
+.more-dart .du-face[data-lift='3'] {
+  box-shadow: 0 10px 18px #18203037;
+}
+.demo-dart-face-glow .more-dart {
+  background: radial-gradient(
+    ellipse at top left,
+    color-mix(in srgb, var(--accent) var(--pct), transparent),
+    transparent 85%
+  );
+  padding: 14px;
+  border-radius: 20px;
+  gap: 6px;
+}
+.demo-dart-face-glow .du-box:not(.du-flat) {
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  backdrop-filter: blur(12px);
+}
+.demo-dart-face-glow b {
+  font-size: 21px;
+}
+.more-dart .du-route {
+  height: 122px;
+  overflow: hidden;
+  position: relative;
+  padding: 0;
+}
+.more-dart .du-route button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.34s var(--ease),
+    opacity 0.34s;
+}
+.more-dart .du-route button:last-child {
+  transform: translateX(100%);
+  background: var(--tint);
+}
+.more-dart .du-route.du-go button {
+  transition-duration: 0.37s;
+}
+.more-dart .du-route.du-go button:first-child {
+  transform: translateX(-30%);
+  opacity: 0.87;
+}
+.more-dart .du-route.du-go button:last-child {
+  transform: translateX(0);
+}
+.more-dart .du-route.du-fade button {
+  transform: none;
+  transition-duration: 0.15s;
+}
+.more-dart .du-route.du-fade button[inert] {
+  opacity: 0;
+}
+.demo-dart-icons-icons .du-solid .icon {
+  fill: currentColor;
+}
