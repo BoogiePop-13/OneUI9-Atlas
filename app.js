@@ -17,6 +17,7 @@ const pages = {
   favorites: ['我的收藏', 'bookmark'],
   ...categories,
   tokens: ['设计参数', 'boxes'],
+  libraries: ['组件库与样例', 'folder'],
   sources: ['参考资料', 'book-open'],
 };
 
@@ -94,6 +95,7 @@ function initialize() {
     Object.keys(categories).map(navLink).join('') +
     '<h2>设计资源</h2>' +
     navLink('tokens') +
+    navLink('libraries') +
     navLink('sources');
   document.querySelector('.accents').innerHTML = accentList
     .map(
@@ -132,6 +134,10 @@ function matchEntry(entry, search) {
     ...entry.refs.flatMap((key) => [sources[key].name, sources[key].type]),
     ...Object.entries(entry.params).flat(),
   ];
+  return matchesWords(values, search);
+}
+
+function matchesWords(values, search) {
   const text = values.join(' ').toLowerCase().replaceAll(' ', '');
   return search
     .trim()
@@ -142,7 +148,10 @@ function matchEntry(entry, search) {
 
 function render() {
   const words = query.value.trim();
-  const searching = Boolean(words);
+  const library = section === 'libraries';
+  const searching = Boolean(words) && !library;
+  query.placeholder = library ? '搜索项目、组件或文件名' : '搜索组件、参数或关键词';
+  query.setAttribute('aria-label', library ? query.placeholder : '搜索组件和设计参数');
   document.querySelector('.erase').hidden = !query.value;
   document.querySelector('kbd').hidden = Boolean(query.value);
   byId('saved-count').textContent = favorites.size || '';
@@ -153,15 +162,20 @@ function render() {
   const title = searching ? '搜索结果' : pages[section][0];
   document.querySelector('h1').textContent = title;
   document.title = title + ' · One UI 9 Atlas';
-  const reference = !searching && ['sources', 'tokens'].includes(section);
+  const reference = library || (!searching && ['sources', 'tokens'].includes(section));
   document.querySelector('.controls').hidden = reference;
+  gallery.classList.toggle('resources', reference);
+  if (library) {
+    gallery.innerHTML = libraryPage();
+    updateLibraries();
+    return;
+  }
   const entries = catalog.filter((entry) => {
     if (searching) return matchEntry(entry, words);
     if (section === 'favorites') return favorites.has(entry.id);
     return section === 'home' || section === entry.category;
   });
   document.querySelector('.total').textContent = reference ? '' : entries.length;
-  gallery.classList.toggle('resources', reference);
   if (reference) gallery.innerHTML = section === 'tokens' ? tokenPage() : sourcePage();
   else if (entries.length) {
     gallery.innerHTML = entries.map(galleryCard).join('');
@@ -202,16 +216,127 @@ function sourcePage() {
         ${keys.map((k) => external(sources[k].url, sources[k].name)).join('')}</div></section>`;
       })
       .join('')}
-    <section class="source-block"><h2>组件库与样例</h2><div>
-      ${external('https://github.com/fun7772ei/OneCompose', 'OneCompose')}
-      ${external('https://github.com/Nessuno6/oneui-design-skill', 'One UI 9 设计手册')}
-      ${external('https://github.com/jonrazta89/one-ui-9-showcase', 'One UI 9 示例工程')}
-      ${external('https://github.com/tribalfs/sesl-material-components-android', 'SESL Material')}
-      ${external('https://github.com/tribalfs/sesl-androidx', 'SESL AndroidX')}
-      ${external('https://github.com/rustamsafarovrs/oneui-nav-transitions', 'Compose 页面转场')}
-    </div></section>
+    <section class="source-block"><h2>组件库与样例</h2>
+      <a class="external" href="#/libraries">浏览 ${libraries.length} 个项目${icon('arrow-right')}</a>
+    </section>
     <p class="credit">演示照片 ${external('https://unsplash.com/photos/zAjdgNXsMeg', 'Luca Bravo / Unsplash')} · 图标 ${external('https://lucide.dev/', 'Lucide')}</p>`;
 }
+
+const librariesUrl = 'https://github.com/BoogiePop-13/OneUI9-Atlas/blob/main/docs/libraries.md';
+const platforms = ['Android View', 'Compose', 'Flutter', 'Web'];
+let libraryPlatform = '';
+let libraryTopic = '';
+
+function libraryURL(library, file) {
+  if (Object.hasOwn(sources, file)) return sources[file].url;
+  if (file.startsWith('https://')) return file;
+  return `https://github.com/${library.repo}/blob/${library.revision}/${file}`;
+}
+
+function libraryMatches(library, topic) {
+  const terms = [library.name, library.repo, library.description, library.group, ...library.platforms];
+  return Object.entries(library.files).filter(([id, [label, file]]) => {
+    if (topic && id !== topic.id) return false;
+    if (!query.value.trim()) return true;
+    const entry = catalog.find((item) => item.id === id);
+    const filename = libraryURL(library, file).split('/').pop();
+    return matchesWords(
+      [...terms, entry.name, entry.en, label, filename, library.notes?.[id] || ''],
+      query.value,
+    );
+  });
+}
+
+function libraryCard({ library, matches }, topic) {
+  const { name, repo, symbol, description, featured } = library;
+  const note = topic && library.notes?.[topic.id];
+  const extras = (topic && library.related?.[topic.id]) || featured;
+  const links = [...matches.slice(0, 2).map(([, file]) => file), ...extras];
+  return `<article class="project">
+    <div class="project-heading">
+      <span class="project-icon">${icon(symbol)}</span>
+      <div><h3>${external('https://github.com/' + repo, name)}</h3>
+        <span>${repo.split('/')[0]} · ${library.platforms.join(' / ')}</span></div>
+    </div>
+    <p>${note || description}</p>
+    <div class="project-links">${links.map(([label, file]) => external(libraryURL(library, file), label)).join('')}</div>
+  </article>`;
+}
+
+function libraryPage() {
+  const topic = catalog.find((entry) => entry.id === libraryTopic);
+  const notes = {
+    switch: '对照开关时，分别看轨道宽度、滑块形变和整行是否缩放。图鉴示例保留滑块位移和轨道变色，整行固定。',
+    header:
+      '先对齐标题中心、工具栏中心和首张卡片的顶边，再看松手吸附。注意各实现计算高度时是否包含系统栏和工具栏。',
+  };
+  return `<div class="project-bar">
+    <div role="group" aria-label="按平台筛选" class="platforms">
+      ${['', ...platforms].map((p) => `<button data-platform="${p}" aria-pressed="${p === libraryPlatform}">${p || '全部'}</button>`).join('')}
+    </div>
+    <label class="topic-picker">${icon('sliders-horizontal')}
+      <select aria-label="按组件查源码" id="library-topic"><option value="">按组件查源码</option>
+        ${catalog.map((entry) => `<option value="${entry.id}" ${entry === topic ? 'selected' : ''}>${entry.name}</option>`).join('')}
+      </select>${icon('chevron-right')}
+    </label>
+  </div>
+  <div class="project-intro">
+    ${
+      topic
+        ? `<a href="#/item/${topic.id}" data-open="${topic.id}">${icon('circle-play')}体验${topic.name}</a>
+      <a class="reset-topic" href="#/libraries">清除组件筛选${icon('x')}</a>`
+        : '<span>收录社区组件库、示例工程和设计资料，源码链接固定到核对时的版本。</span>'
+    }
+    ${external(librariesUrl, '完整索引')}
+  </div>
+  ${topic && notes[topic.id] ? `<p class="project-note">${notes[topic.id]}</p>` : ''}
+  <div id="project-results"></div>`;
+}
+
+function updateLibraries() {
+  const topic = catalog.find((entry) => entry.id === libraryTopic);
+  const matches = libraries
+    .filter((library) => !libraryPlatform || library.platforms.includes(libraryPlatform))
+    .map((library) => ({ library, matches: libraryMatches(library, topic) }))
+    .filter((row) => row.matches.length);
+  document.querySelector('.total').textContent = matches.length;
+  for (const button of gallery.querySelectorAll('[data-platform]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.platform === libraryPlatform));
+  }
+  const groups = [...new Set(matches.map((row) => row.library.group))];
+  byId('project-results').innerHTML =
+    groups
+      .map(
+        (group) => `<section class="project-group">
+    <h2>${group}</h2><div class="project-grid">${matches
+      .filter((row) => row.library.group === group)
+      .map((row) => libraryCard(row, topic))
+      .join('')}</div>
+    </section>`,
+      )
+      .join('') ||
+    `<div class="empty">${icon('search-x')}
+    <h2>没有匹配的项目</h2><button class="primary" data-reset-libraries>清除全部筛选</button></div>`;
+}
+
+gallery.addEventListener('change', (event) => {
+  if (event.target.id === 'library-topic') {
+    location.hash = '#/libraries' + (event.target.value ? '/' + event.target.value : '');
+  }
+});
+
+gallery.addEventListener('click', (event) => {
+  const filter = event.target.closest('[data-platform]');
+  if (filter) {
+    libraryPlatform = filter.dataset.platform;
+    updateLibraries();
+  } else if (event.target.closest('[data-reset-libraries]')) {
+    libraryPlatform = '';
+    query.value = '';
+    if (libraryTopic) location.hash = '#/libraries';
+    else render();
+  }
+});
 
 function tokenPage() {
   return `<div class="resource-intro"><p>点击数值即可复制。dp 表示密度无关像素，sp 跟随字体缩放，ms 表示毫秒。</p>
@@ -313,6 +438,7 @@ function showDetail(entry) {
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
       <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
+      <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}的不同实现${icon('arrow-right')}</a>
     </section>
   </div><div class="modal-notice" role="status"></div>`;
   setupPreviews(panel);
@@ -338,14 +464,20 @@ function route() {
   } else {
     const returning = panel.open;
     if (returning) panel.close();
+    const previous = section;
     section = Object.hasOwn(pages, kind) ? kind : 'home';
-    if (!returning || section === 'favorites' || !lastCard) {
-      if (!returning) query.value = '';
+    const topic = section === 'libraries' && catalog.some((item) => item.id === id) ? id : '';
+    const changed = previous !== section || libraryTopic !== topic;
+    const keepFilters = previous === 'libraries' && section === 'libraries';
+    libraryTopic = topic;
+    if (!keepFilters) libraryPlatform = '';
+    if (!returning || changed || section === 'favorites' || !lastCard) {
+      if (!keepFilters && (!returning || changed)) query.value = '';
       render();
     }
-    if (!returning) window.scrollTo(0, 0);
-    if (returning && lastOpener?.isConnected) lastOpener.focus({ preventScroll: true });
-    document.title = (query.value.trim() ? '搜索结果' : pages[section][0]) + ' · One UI 9 Atlas';
+    if (!returning || changed) window.scrollTo(0, 0);
+    if (returning && !changed && lastOpener?.isConnected) lastOpener.focus({ preventScroll: true });
+    document.title = document.querySelector('h1').textContent + ' · One UI 9 Atlas';
     lastCard = null;
   }
 }
@@ -391,6 +523,7 @@ document.addEventListener('click', (event) => {
       location.hash = '#/';
       render();
     } else if (target.closest('a').hash === location.hash) {
+      if (section === 'libraries') libraryPlatform = '';
       query.value = '';
       render();
       window.scrollTo(0, 0);

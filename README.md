@@ -9,6 +9,7 @@
 - 直接操作卡片中的示例，点击组件名查看详情。可以从详情页复制单个参数或分享当前组件链接。
 - 按 Ctrl K 或 ⌘ K 搜索组件、用途与参数。主题、强调色、显示方式和收藏保存在当前浏览器中。
 - [折叠标题](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/header) 支持输入窗口高度和系统栏尺寸。[页面转场](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/transition) 可以慢速播放。
+- 在[组件库与样例](https://boogiepop-13.github.io/OneUI9-Atlas/#/libraries)按平台和组件筛选项目。可直接对照[开关](https://boogiepop-13.github.io/OneUI9-Atlas/#/libraries/switch)或[折叠大标题](https://boogiepop-13.github.io/OneUI9-Atlas/#/libraries/header)，也可以阅读[完整源码索引](docs/libraries.md)。
 - 在设计参数页导出 JSON，保留每个组件的参考链接。示例在网页中按容器适配，标注的 dp、sp 对应 Android 的尺寸和文字单位。
 
 ## 资料依据
@@ -20,6 +21,7 @@
 在仓库根目录运行 `python -m http.server 8000`，打开 http://localhost:8000/ 。站点为静态文件，GitHub Pages 从 main 分支根目录发布。
 
 - `catalog.js` 保存组件、参数和资料来源。新增条目时使用稳定的英文 id，标明数据来源及适用场景。
+- `libraries.js` 记录项目、平台和组件对应的文件。引用已有来源时复用 `catalog.js` 的键，新增源码路径时固定到核对过的提交，并同步 `docs/libraries.md`。
 - `previews.js` 和 `previews.css` 定义交互示例。`app.js` 处理导航、查询、收藏及导出。
 - 更正参数时，请附上可核对的公开链接、版本和测量条件。请在明暗主题及手机宽度下检查新增示例。
 
