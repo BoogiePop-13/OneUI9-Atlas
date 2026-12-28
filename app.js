@@ -16,6 +16,7 @@ const pages = {
   home: ['组件总览', 'layout-grid'],
   favorites: ['我的收藏', 'bookmark'],
   core: ['核心库示例', 'app-window'],
+  icons: ['图标库', 'image'],
   sliders: ['滑动条对照', 'volume-2'],
   ...categories,
   tokens: ['设计参数', 'boxes'],
@@ -50,7 +51,7 @@ let visibleNotice;
 function notify(text) {
   clearTimeout(noticeTimer);
   visibleNotice?.classList.remove('visible');
-  const notice = panel.open ? panel.querySelector('.modal-notice') : byId('notice');
+  const notice = document.querySelector('dialog[open] .modal-notice') || byId('notice');
   visibleNotice = notice;
   notice.textContent = text;
   notice.classList.add('visible');
@@ -93,6 +94,7 @@ function initialize() {
   rail.querySelector('nav').innerHTML =
     navLink('home') +
     navLink('core') +
+    navLink('icons') +
     navLink('sliders') +
     navLink('favorites') +
     '<h2>组件分类</h2>' +
@@ -155,9 +157,14 @@ function matchesWords(values, search) {
 function render() {
   const words = query.value.trim();
   const library = section === 'libraries';
-  const searching = Boolean(words) && !library;
-  query.placeholder = library ? '搜索项目、组件或文件名' : '搜索组件、参数或关键词';
-  query.setAttribute('aria-label', library ? query.placeholder : '搜索组件和设计参数');
+  const icons = section === 'icons';
+  const searching = Boolean(words) && !library && !icons;
+  query.placeholder = icons
+    ? '搜索图标、中文别名或文件名'
+    : library
+      ? '搜索项目、组件或文件名'
+      : '搜索组件、参数或关键词';
+  query.setAttribute('aria-label', icons || library ? query.placeholder : '搜索组件和设计参数');
   document.querySelector('.erase').hidden = !query.value;
   document.querySelector('kbd').hidden = Boolean(query.value);
   byId('saved-count').textContent = favorites.size || '';
@@ -168,12 +175,19 @@ function render() {
   const title = searching ? '搜索结果' : pages[section][0];
   document.querySelector('h1').textContent = title;
   document.title = title + ' · One UI 9 Atlas';
-  const reference = library || (!searching && ['sources', 'tokens'].includes(section));
+  const reference = icons || library || (!searching && ['sources', 'tokens'].includes(section));
+  byId('icon-credit').hidden = !icons;
   document.querySelector('.controls').hidden = reference;
   const comparing = section === 'sliders' && !searching;
   document.querySelector('.views').hidden = comparing;
   document.querySelector('.controls .vertical').hidden = comparing;
   gallery.classList.toggle('resources', reference || comparing);
+  if (icons) {
+    if (!gallery.querySelector('.ib-shell')) document.querySelector('.total').textContent = '';
+    iconBrowser.renderPage(gallery, words, !words ? location.hash.split('/')[2] : '');
+    return;
+  }
+  iconBrowser.leave();
   if (comparing) {
     document.querySelector('.total').textContent = sliderVariants.length;
     gallery.innerHTML = sliderComparison();
@@ -243,6 +257,8 @@ function sourcePage() {
       })
       .join('')}
     <section class="source-block"><h2>按钮图标</h2><div>
+      <a class="external" href="#/icons">浏览图标库${icon('arrow-right')}</a>
+      ${external(iconBrowser.manual, '图标库来源与许可')}
       ${external(guideUrl.replace('guide.md', 'icons.md'), '常用按钮图标对照')}
       ${external('https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt', 'OneCompose · OneIcons')}
       ${external('https://github.com/thatjoshguy67/oneui-icons/tree/main/SVG', '社区 SVG 图标集')}
@@ -270,18 +286,22 @@ function libraryMatches(library, topic) {
     if (topic && id !== topic.id) return false;
     if (!query.value.trim()) return true;
     const entry = catalog.find((item) => item.id === id);
-    const filename = libraryURL(library, file).split('/').pop();
-    return matchesWords(
-      [...terms, entry.name, entry.en, label, filename, library.notes?.[id] || ''],
-      query.value,
-    );
+    const related = library.related?.[id] || [];
+    const paths = [[label, file], ...related, ...library.featured].flatMap(([name, target]) => [
+      name,
+      libraryURL(library, target).split('/').pop(),
+    ]);
+    return matchesWords([...terms, entry.name, entry.en, ...paths, library.notes?.[id] || ''], query.value);
   });
 }
 
 function libraryCard({ library, matches }, topic) {
   const { name, repo, symbol, description, featured } = library;
   const note = topic && library.notes?.[topic.id];
-  const extras = (topic && library.related?.[topic.id]) || featured;
+  const extras =
+    (topic && library.related?.[topic.id]) ||
+    (matches.length === 1 && library.related?.[matches[0][0]]) ||
+    featured;
   const links = [...matches.slice(0, 2).map(([, file]) => file), ...extras];
   return `<article class="project">
     <div class="project-heading">
@@ -471,7 +491,7 @@ function showDetail(entry) {
       ${entry.lib ? `<p class="core-origin">${entry.origin} · ${entry.lib === 'com' ? 'Jetpack Compose' : entry.lib === 'ax' ? 'AndroidX' : 'Material'}<br>网页模拟，参数来自对应实现或标注的示例设置。</p>` : ''}
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
-      ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验五种滑动条${icon('arrow-right')}</a>` : ''}
+      ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验 ${sliderVariants.length} 种滑动条${icon('arrow-right')}</a>` : ''}
       <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
       <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}${entry.lib ? '的来源项目' : '的不同实现'}${icon('arrow-right')}</a>
     </section>
@@ -503,14 +523,15 @@ function route() {
     section = Object.hasOwn(pages, kind) ? kind : 'home';
     const topic = section === 'libraries' && catalog.some((item) => item.id === id) ? id : '';
     const changed = previous !== section || libraryTopic !== topic;
-    const keepFilters = previous === 'libraries' && section === 'libraries';
+    const closingGlyph = byId('glyph-sheet').open && section === 'icons' && !id;
+    const keepFilters = previous === section && (section === 'libraries' || closingGlyph);
     libraryTopic = topic;
     if (!keepFilters) libraryPlatform = '';
     if (!returning || changed || section === 'favorites' || !lastCard) {
       if (!keepFilters && (!returning || changed)) query.value = '';
       render();
     }
-    if (!returning || changed) window.scrollTo(0, 0);
+    if ((!returning || changed) && !closingGlyph) window.scrollTo(0, 0);
     if (returning && !changed && lastOpener?.isConnected) lastOpener.focus({ preventScroll: true });
     document.title = document.querySelector('h1').textContent + ' · One UI 9 Atlas';
     lastCard = null;
@@ -524,7 +545,7 @@ async function copyValue(text) {
   } catch {
     const field = document.createElement('textarea');
     field.value = text;
-    (panel.open ? panel : document.body).append(field);
+    (document.querySelector('dialog[open]') || document.body).append(field);
     field.select();
     const copied = document.execCommand('copy');
     field.remove();
@@ -645,7 +666,7 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 840) setMenu(false);
 });
 document.addEventListener('keydown', (event) => {
-  if (panel.open) return;
+  if (panel.open || byId('glyph-sheet').open) return;
   if (event.key === 'Escape') {
     if (document.body.classList.contains('menu-open')) {
       setMenu(false);

@@ -9,6 +9,11 @@
     url: `https://github.com/${library.repo}/blob/${library.revision}/${file}`,
   });
   Object.assign(sources, {
+    粗胶囊滑动条: {
+      type: '社区',
+      name: 'OneUI9-Toolkit · OneUIThickSlider',
+      url: 'https://github.com/Revilo-Dev/OneUI9-Toolkit/blob/d4043aa19f4ebb014372ac96924df225fc747d09/lib/src/main/java/dev/oneuiproject/oneui/widget/OneUIThickSlider.java#L130-L261',
+    },
     滑杆尺寸: source(ax, 'appcompat/appcompat/src/main/res/values/dimens.xml#L391-L403', '滑杆与刻度尺寸'),
     滑杆扩展: source(ax, seek + '#L2180-L2237', '轨道按压动画'),
     滑块收放: source(ax, seek + '#L2413-L2465', '滑块收放动画'),
@@ -17,11 +22,37 @@
     中点吸附: source(compose, compose.files.slider[1] + '#L44-L60', '滑杆中点吸附'),
     平衡轨道: source(compose, compose.files.slider[1] + '#L266-L315', '双向轨道填充'),
   });
-  catalog.find((entry) => entry.id === 'slider').refs.push('滑杆尺寸', '滑杆扩展', '中点吸附');
+  catalog.find((entry) => entry.id === 'slider').refs.push('滑杆尺寸', '滑杆扩展', '中点吸附', '粗胶囊滑动条');
 }
 
-// The five controls have separate values and never access the system mixer.
+// Each control has an independent preview value.
 const sliderVariants = [
+  {
+    id: 'thick-brightness',
+    name: '横向胶囊 · 亮度',
+    description: '轨道高 52dp，点右端的三点可调整显示。',
+    value: 58,
+    source: '粗胶囊滑动条',
+    icon: 'sun',
+    thick: true,
+  },
+  {
+    id: 'thick-volume',
+    name: '竖向胶囊 · 音量',
+    description: '轨道宽 68dp，从底部向上填充。',
+    value: 64,
+    source: '粗胶囊滑动条',
+    icon: 'volume-2',
+    thick: true,
+    vertical: true,
+  },
+  {
+    id: 'capsule',
+    name: '图标内嵌胶囊',
+    description: '没有独立滑块，整条胶囊都能拖动。',
+    value: 66,
+    icon: 'volume-2',
+  },
   {
     id: 'expand',
     name: '按压扩展',
@@ -50,14 +81,8 @@ const sliderVariants = [
     icon: 'activity',
   },
   {
-    id: 'capsule',
-    name: '图标内嵌胶囊',
-    description: '没有独立滑块，整条胶囊都能拖动。',
-    value: 66,
-    icon: 'volume-2',
-  },
-  {
     id: 'vertical',
+    vertical: true,
     name: '竖向音量',
     description: '向上增大，向下减小。按住时轨道加粗，松手后恢复。',
     value: 62,
@@ -66,9 +91,36 @@ const sliderVariants = [
   },
 ];
 
+function thickSlider({ id, name, description, value, source, icon: glyph, vertical }) {
+  return `<section class="slide-sample thick-sample ${vertical ? 'thick-vertical' : 'thick-horizontal'}" data-slider="${id}">
+    <div class="sample-head"><h2>${name}</h2></div>
+    <div class="mix-controls">
+      <div class="mix-rail">
+        <div class="mix-track">
+          <div class="mix-fill"></div>
+          ${icon(glyph)}
+          <output for="mix-${id}"></output>
+        </div>
+        <input type="range" id="mix-${id}" aria-label="${name}" min="0" max="100" value="${value}"
+          aria-orientation="${vertical ? 'vertical' : 'horizontal'}">
+        <button type="button" class="thick-more" aria-label="${name}选项" popovertarget="options-${id}">
+          ${icon('ellipsis-vertical')}
+        </button>
+        <div id="options-${id}" class="thick-options" popover>
+          <label>显示图标<input type="checkbox" name="glyph" checked></label>
+          <label>显示数值<input type="checkbox" name="number" checked></label>
+          <label>80% 警示区<input type="checkbox" name="warning"></label>
+        </div>
+      </div>
+    </div>
+    <div class="sample-caption"><p>${description}</p>${external(sources[source].url, 'OneUIThickSlider')}</div>
+  </section>`;
+}
+
 function sliderComparison() {
-  const panel = ({ id, name, description, value, min = 0, max = 100, source, icon: glyph }) => {
-    const vertical = id === 'vertical';
+  const panel = (variant) => {
+    if (variant.thick) return thickSlider(variant);
+    const { id, name, description, value, min = 0, max = 100, source, icon: glyph, vertical } = variant;
     const reference = source
       ? external(sources[source].url, id === 'balance' ? 'OneCompose' : 'SESL9')
       : '<small>外观模拟</small>';
@@ -91,15 +143,31 @@ function sliderComparison() {
       <div class="sample-caption"><p>${description}</p>${reference}</div>
     </section>`;
   };
-  return `<div class="mix-intro"><span>各滑动条独立调节，不改变设备音量。</span>
+  return `<div class="mix-intro"><span>各滑动条独立调节，仅用于预览。</span>
   <button type="button" data-reset-mix>重置全部</button></div>
-  <div class="mix-layout"><div class="mix-column">${sliderVariants.slice(0, -1).map(panel).join('')}</div>
-    ${panel(sliderVariants.at(-1))}</div>
+  <div class="mix-layout">
+    <div class="mix-column">${sliderVariants.filter((v) => !v.vertical).map(panel).join('')}</div>
+    <div class="mix-upright">${sliderVariants.filter((v) => v.vertical).map(panel).join('')}</div>
+  </div>
     <div class="mix-notes">${external(sources.滑杆尺寸.url, 'SESL9 尺寸资源')}${external(sources.滑块收放.url, '滑块收放动画')}${external(sources.平衡轨道.url, '中点填充逻辑')}</div>`;
 }
 
 function setupComparison(root) {
-  const inputs = root.querySelectorAll('.mix-rail input');
+  const inputs = root.querySelectorAll('.mix-rail input[type="range"]');
+  // Compare the fill edge with the center of each inset control, including after a resize.
+  function updateContrast(rail) {
+    const input = rail.querySelector('input[type="range"]');
+    const track = rail.querySelector('.mix-track');
+    const vertical = input.getAttribute('aria-orientation') === 'vertical';
+    const length = vertical ? track.clientHeight : track.clientWidth;
+    const fill = length * input.valueAsNumber / 100;
+    track.querySelector('.icon').classList.toggle('on-fill', fill >= (vertical ? 34 : 26));
+    track.querySelector('output').classList.toggle('on-fill', fill >= length - (vertical ? 76 : 82));
+    rail.querySelector('.thick-more').classList.toggle('on-fill', fill >= length - 28);
+  }
+  const railSize = new ResizeObserver((entries) => {
+    for (const entry of entries) updateContrast(entry.target);
+  });
   function draw(input) {
     const sample = input.closest('[data-slider]');
     const type = sample.dataset.slider;
@@ -114,11 +182,28 @@ function setupComparison(root) {
           ? value + ' / ' + input.max
           : value + '%';
     sample.style.setProperty('--position', portion * 100 + '%');
-    sample.querySelector('output').value = label;
+    const options = sample.querySelector('.thick-options');
+    const output = sample.querySelector('output');
+    if (options) {
+      const warning = options.querySelector('[name=warning]').checked;
+      sample.classList.toggle('has-warning', warning);
+      sample.classList.toggle('at-warning', warning && value >= 80);
+      sample.querySelector('.mix-track > .icon').toggleAttribute('hidden', !options.querySelector('[name=glyph]').checked);
+      output.hidden = !options.querySelector('[name=number]').checked;
+      output.value = value;
+      updateContrast(input.parentElement);
+    } else {
+      output.value = label;
+    }
     input.setAttribute('aria-valuetext', type === 'levels' ? '第 ' + value + ' 档' : label);
   }
   for (const input of inputs) {
     const rail = input.parentElement;
+    const options = rail.querySelector('.thick-options');
+    if (options) {
+      railSize.observe(rail);
+      options.addEventListener('change', () => draw(input));
+    }
     input.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || !e.isPrimary) return;
       input.setPointerCapture(e.pointerId);
@@ -137,6 +222,7 @@ function setupComparison(root) {
     draw(input);
   }
   root.querySelector('[data-reset-mix]').onclick = () => {
+    for (const option of root.querySelectorAll('.thick-options input')) option.checked = option.defaultChecked;
     for (const input of inputs) {
       input.value = input.defaultValue;
       draw(input);

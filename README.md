@@ -4,6 +4,10 @@
 
 [打开图鉴](https://boogiepop-13.github.io/OneUI9-Atlas/) · [中文参考手册](docs/guide.md) · [设计参数](https://boogiepop-13.github.io/OneUI9-Atlas/#/tokens) · [参考资料](https://boogiepop-13.github.io/OneUI9-Atlas/#/sources)
 
+## 图标库
+
+[图标库](https://boogiepop-13.github.io/OneUI9-Atlas/#/icons)收录 1,735 个 SVG，支持中文别名、英文文件名和 15 个分类。选中图标后可调整颜色与尺寸，复制或下载 SVG 和 Android VectorDrawable。图标来自多个版本，实际来源、许可和生成方式见[图标库说明](docs/icon-library.md)。
+
 ## 核心库示例
 
 [40 个核心库示例](https://boogiepop-13.github.io/OneUI9-Atlas/#/core)按 SESL9 AndroidX、SESL9 Material 和 OneCompose 筛选。可以从[多选编辑药丸](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/editbar)、[可停靠浮动面板](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/dock)和[睡眠时段圆盘](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/sleep)开始。每项详情都链接到核对时的具体源码。
@@ -12,7 +16,7 @@
 
 ## 使用
 
-- 在[滑动条对照](https://boogiepop-13.github.io/OneUI9-Atlas/#/sliders)里试用五种滑动条，或在[分档模式选择器](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/stepped)详情中开启慢速播放。常用按钮的 SVG、Android 和 Compose 文件见[图标对照](docs/icons.md)。
+- 在[滑动条对照](https://boogiepop-13.github.io/OneUI9-Atlas/#/sliders)里试用七种滑动条，包括参考 [OneUIThickSlider](https://github.com/Revilo-Dev/OneUI9-Toolkit/blob/d4043aa19f4ebb014372ac96924df225fc747d09/lib/src/main/java/dev/oneuiproject/oneui/widget/OneUIThickSlider.java#L130-L261) 制作的横向亮度和竖向音量胶囊。点胶囊里的三点可切换图标、数值和 80% 警示区。在[分档模式选择器](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/stepped)详情中可开启慢速播放。常用按钮的 SVG、Android 和 Compose 文件见[图标对照](docs/icons.md)。
 
 - 直接操作卡片中的示例，点击组件名查看详情。可以从详情页复制单个参数或分享当前组件链接。
 - 按 Ctrl K 或 ⌘ K 搜索组件、用途与参数。主题、强调色、显示方式和收藏保存在当前浏览器中。

@@ -36,11 +36,21 @@
   gap: 20px;
 }
 .mix-column,
-.sample-vertical {
+.mix-upright {
   border: 1px solid var(--card-line);
   border-radius: 26px;
   padding-inline: clamp(18px, 2.1vw, 34px);
   min-width: 0;
+}
+.mix-upright {
+  display: flex;
+  flex-direction: column;
+  background: var(--soft);
+}
+.mix-upright .slide-sample {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .slide-sample {
   --rail-bg: color-mix(in srgb, var(--ink) 12%, var(--page));
@@ -51,7 +61,7 @@
   min-width: 0;
   padding-block: 20px;
 }
-.mix-column .slide-sample + .slide-sample {
+.slide-sample + .slide-sample {
   border-top: 1px solid var(--line);
 }
 .sample-head h2 {
@@ -109,7 +119,7 @@
   align-items: center;
   border-radius: 14px;
 }
-.mix-rail input {
+.mix-rail input[type='range'] {
   appearance: none;
   position: absolute;
   inset: 0;
@@ -261,11 +271,8 @@
   background: color-mix(in srgb, var(--accent) 54%, var(--page));
 }
 .sample-vertical {
-  display: flex;
-  flex-direction: column;
   --size: 3px;
   --knob: 13px;
-  background: var(--soft);
 }
 .sample-vertical .mix-controls {
   flex: 1;
@@ -276,9 +283,9 @@
   width: 86px;
   background: var(--page);
   box-shadow: var(--layer);
-  margin: 25px auto;
-  min-height: 275px;
-  max-height: 410px;
+  margin: 14px auto;
+  min-height: 240px;
+  max-height: 310px;
 }
 .sample-vertical .mix-rail {
   min-height: 0;
@@ -286,7 +293,8 @@
   flex-direction: column;
   justify-content: center;
 }
-.sample-vertical .mix-rail input {
+.sample-vertical .mix-rail input,
+.thick-vertical .mix-rail input[type='range'] {
   writing-mode: vertical-lr;
   direction: rtl;
   cursor: ns-resize;
@@ -323,6 +331,173 @@
 .sample-vertical .sample-caption {
   gap: 10px;
 }
+/* OneUIThickSlider uses a 6dp inset on every side of its 64dp / 80dp control. */
+.thick-sample {
+  --knob: 1px;
+  --rail-bg: color-mix(in srgb, var(--ink) 17%, var(--page));
+  --danger: #d43b42;
+  --warning-area: #f4c2c0;
+}
+.thick-sample .mix-rail {
+  height: 64px;
+  border-radius: 40px;
+}
+.thick-sample .mix-track,
+.thick-sample .mix-rail input[type='range'] {
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  border-radius: 100vmax;
+}
+.thick-sample .mix-track {
+  overflow: hidden;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+}
+.thick-sample .mix-fill {
+  left: 0;
+}
+.thick-sample .mix-track > .icon {
+  position: absolute;
+  left: 12px;
+  width: 28px;
+  height: 28px;
+}
+.thick-sample .mix-track > .icon.on-fill,
+.thick-sample output.on-fill,
+.thick-more.on-fill {
+  color: var(--button-ink);
+}
+.thick-sample output {
+  position: absolute;
+  right: 82px;
+  translate: 50% 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.thick-more {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  width: 52px;
+  right: 8px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.thick-more .icon {
+  width: 28px;
+  height: 28px;
+}
+.thick-more:is(:hover, :active) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.thick-vertical .mix-controls {
+  justify-content: center;
+  flex: 1;
+}
+.thick-vertical .mix-rail {
+  height: 260px;
+  flex: 0 0 80px;
+}
+.thick-vertical .mix-fill {
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  height: var(--position);
+}
+.thick-vertical .mix-track > .icon {
+  left: 20px;
+  bottom: 20px;
+}
+.thick-vertical output {
+  right: 50%;
+  top: 76px;
+  translate: 50% -50%;
+  font-size: 20px;
+}
+.thick-vertical .thick-more {
+  right: 50%;
+  translate: 50% 0;
+  top: 8px;
+}
+.thick-vertical .thick-more .icon {
+  rotate: 90deg;
+}
+.thick-horizontal.has-warning .mix-track {
+  background: linear-gradient(to right, var(--rail-bg) 80%, var(--warning-area) 80%);
+}
+.thick-vertical.has-warning .mix-track {
+  background: linear-gradient(to top, var(--rail-bg) 80%, var(--warning-area) 80%);
+}
+.thick-sample.at-warning .mix-fill {
+  background: var(--danger);
+}
+.thick-sample.at-warning {
+  --button-ink: white;
+}
+:root[data-theme='dark'] .thick-sample {
+  --rail-bg: #44464d;
+  --warning-area: #763639;
+}
+:root[data-theme='dark'] .thick-sample .mix-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px #ffffff40;
+}
+.thick-options {
+  width: 196px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 8px 32px #15192926;
+}
+@supports (top: anchor(bottom)) {
+  .thick-horizontal .thick-more {
+    anchor-name: --brightness-trigger;
+  }
+  .thick-vertical .thick-more {
+    anchor-name: --volume-trigger;
+  }
+  .thick-horizontal .thick-options {
+    position-anchor: --brightness-trigger;
+  }
+  .thick-vertical .thick-options {
+    position-anchor: --volume-trigger;
+    right: auto;
+    left: calc(anchor(center) - 98px);
+    position-try-fallbacks: flip-block;
+  }
+  .thick-options {
+    margin: 4px 0;
+    inset: anchor(bottom) anchor(right) auto auto;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+.thick-options label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+.thick-options label:hover {
+  background: var(--soft);
+}
+.thick-options input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
 .mix-notes {
   gap: 12px 24px;
   flex-wrap: wrap;
@@ -339,6 +514,25 @@
 @media (max-width: 720px) {
   .mix-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .mix-column,
+  .mix-upright {
+    display: contents;
+  }
+  .mix-layout .slide-sample {
+    border: 1px solid var(--card-line);
+    border-radius: var(--radius);
+    padding-inline: 16px;
+  }
+  .thick-horizontal {
+    order: -2;
+  }
+  .thick-vertical {
+    order: -1;
+  }
+  .thick-vertical,
+  .sample-vertical {
+    background: var(--soft);
   }
   .mix-intro {
     font-size: 13px;
