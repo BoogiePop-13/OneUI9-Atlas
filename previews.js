@@ -445,6 +445,11 @@ function setupHeader(box) {
 }
 
 function setupPreviews(root) {
+  for (const element of root.querySelectorAll('.stage > .spec')) {
+    const stage = element.parentElement;
+    stage.classList.add('core-demo');
+    coreDemos[stage.dataset.demo](element);
+  }
   root.querySelectorAll('.scroll-demo input').forEach(displayDates);
   root.querySelectorAll('.collapse-area').forEach(setupHeader);
   root.querySelectorAll('[data-act="handle"]').forEach((handle) => {

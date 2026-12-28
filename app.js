@@ -15,6 +15,7 @@ const guideUrl = 'https://github.com/BoogiePop-13/OneUI9-Atlas/blob/main/docs/gu
 const pages = {
   home: ['组件总览', 'layout-grid'],
   favorites: ['我的收藏', 'bookmark'],
+  core: ['核心库示例', 'app-window'],
   ...categories,
   tokens: ['设计参数', 'boxes'],
   libraries: ['组件库与样例', 'folder'],
@@ -90,6 +91,7 @@ function initialize() {
     ${pages[key][0]}${key === 'favorites' ? '<small id="saved-count"></small>' : ''}</a>`;
   rail.querySelector('nav').innerHTML =
     navLink('home') +
+    navLink('core') +
     navLink('favorites') +
     '<h2>组件分类</h2>' +
     Object.keys(categories).map(navLink).join('') +
@@ -117,7 +119,7 @@ function galleryCard(entry) {
       ${preview(entry)}
       <div class="card-info">
         <a href="#/item/${entry.id}" data-open="${entry.id}">
-          <h2>${entry.name}</h2><span lang="en">${entry.en}</span>
+          <h2>${entry.name}</h2><span lang="en">${entry.en}${entry.origin ? ' · ' + entry.origin : ''}</span>
         </a>
         ${bookmark(entry)}
       </div>
@@ -128,6 +130,8 @@ function matchEntry(entry, search) {
   const values = [
     entry.name,
     entry.en,
+    entry.origin,
+    entry.lib && coreRepos[entry.lib],
     entry.note,
     entry.try,
     categories[entry.category][0],
@@ -173,12 +177,14 @@ function render() {
   const entries = catalog.filter((entry) => {
     if (searching) return matchEntry(entry, words);
     if (section === 'favorites') return favorites.has(entry.id);
+    if (section === 'core') return Boolean(entry.lib) && (!coreFilter || entry.lib === coreFilter);
     return section === 'home' || section === entry.category;
   });
   document.querySelector('.total').textContent = reference ? '' : entries.length;
   if (reference) gallery.innerHTML = section === 'tokens' ? tokenPage() : sourcePage();
   else if (entries.length) {
-    gallery.innerHTML = entries.map(galleryCard).join('');
+    const filters = section === 'core' && !searching ? coreFilterBar() : '';
+    gallery.innerHTML = filters + entries.map(galleryCard).join('');
     setupPreviews(gallery);
   } else {
     gallery.innerHTML = `<div class="empty">${icon(searching ? 'search-x' : 'bookmark')}
@@ -186,6 +192,15 @@ function render() {
       <p>${searching ? '试试“导航”“颜色”或“26dp”。' : '点组件右下方的书签，方便下次查找。'}</p>
       <button data-home class="primary">查看全部组件</button></div>`;
   }
+}
+
+let coreFilter = '';
+function coreFilterBar() {
+  return `<div class="core-filter"><div class="platforms" role="group" aria-label="按核心库筛选">
+    ${Object.entries({ '': '全部', ax: 'SESL9 AndroidX', mat: 'SESL9 Material', com: 'OneCompose' })
+      .map(([id, name]) => `<button data-core="${id}" aria-pressed="${id === coreFilter}">${name}</button>`)
+      .join('')}
+  </div><p>按社区源码制作的网页演示。详情中可查看对应文件和参数。</p></div>`;
 }
 
 function paramRows(entry) {
@@ -351,10 +366,11 @@ function tokenPage() {
 }
 
 function exportTokens() {
-  const exported = catalog.map(({ id, name, en, params, refs }) => ({
+  const exported = catalog.map(({ id, name, en, params, refs, lib }) => ({
     id,
     name,
     en,
+    ...(lib ? { repository: coreRepos[lib] } : {}),
     params,
     sources: refs.map((key) => sources[key]),
   }));
@@ -429,16 +445,18 @@ function showDetail(entry) {
           : ''
       }
       ${
-        entry.category === 'motion' || ['menu', 'switch', 'button'].includes(entry.id)
+        (!entry.lib && entry.category === 'motion') ||
+        ['menu', 'switch', 'button', 'progress'].includes(entry.id)
           ? '<button class="speed" aria-pressed="false" data-slow>' + icon('timer') + '慢速播放</button>'
           : ''
       }
     </section>
     <section class="info">
+      ${entry.lib ? `<p class="core-origin">${entry.origin} · ${entry.lib === 'com' ? 'Jetpack Compose' : entry.lib === 'ax' ? 'AndroidX' : 'Material'}<br>网页模拟，参数来自对应实现或标注的示例设置。</p>` : ''}
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
       <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
-      <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}的不同实现${icon('arrow-right')}</a>
+      <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}${entry.lib ? '的来源项目' : '的不同实现'}${icon('arrow-right')}</a>
     </section>
   </div><div class="modal-notice" role="status"></div>`;
   setupPreviews(panel);
@@ -516,7 +534,7 @@ document.addEventListener('click', (event) => {
     route();
     return;
   }
-  if (target.closest('[data-page],.brand,[data-home]')) {
+  if (target.closest('a[data-page],.brand,[data-home]')) {
     setMenu(false);
     if (btn?.hasAttribute('data-home')) {
       query.value = '';
@@ -543,7 +561,11 @@ document.addEventListener('click', (event) => {
     return;
   }
   const data = btn.dataset;
-  if ('copy' in data) copyValue(data.copy);
+  if ('core' in data) {
+    coreFilter = data.core;
+    render();
+    gallery.querySelector('[data-core="' + coreFilter + '"]').focus({ preventScroll: true });
+  } else if ('copy' in data) copyValue(data.copy);
   else if ('link' in data) copyValue(location.href);
   else if ('close' in data) closeDetails();
   else if ('export' in data) exportTokens();

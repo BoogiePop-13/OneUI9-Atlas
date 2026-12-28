@@ -1,8 +1,14 @@
 # One UI 9 Atlas · 交互设计图鉴
 
-在浏览器中操作 18 个界面示例，查找尺寸、配色、动画时间和参考出处。社区独立整理，与三星官方无隶属关系。
+在浏览器中操作 58 个界面示例，查找尺寸、配色、动画时间和参考出处。社区独立整理，与三星官方无隶属关系。
 
 [打开图鉴](https://boogiepop-13.github.io/OneUI9-Atlas/) · [中文参考手册](docs/guide.md) · [设计参数](https://boogiepop-13.github.io/OneUI9-Atlas/#/tokens) · [参考资料](https://boogiepop-13.github.io/OneUI9-Atlas/#/sources)
+
+## 核心库示例
+
+[40 个核心库示例](https://boogiepop-13.github.io/OneUI9-Atlas/#/core)按 SESL9 AndroidX、SESL9 Material 和 OneCompose 筛选。可以从[多选编辑药丸](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/editbar)、[可停靠浮动面板](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/dock)和[睡眠时段圆盘](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/sleep)开始。每项详情都链接到核对时的具体源码。
+
+所有交互均在网页本地模拟。选择、移除、更新和优化仅作用于示例数据。取色范围限于示例画布，锁屏卡片只展示布局。Android 的触觉、系统权限和窗口行为需要另行在设备上验证。
 
 ## 使用
 
@@ -22,7 +28,7 @@
 
 - `catalog.js` 保存组件、参数和资料来源。新增条目时使用稳定的英文 id，标明数据来源及适用场景。
 - `libraries.js` 记录项目、平台和组件对应的文件。引用已有来源时复用 `catalog.js` 的键，新增源码路径时固定到核对过的提交，并同步 `docs/libraries.md`。
-- `previews.js` 和 `previews.css` 定义交互示例。`app.js` 处理导航、查询、收藏及导出。
+- `previews.js` 和 `previews.css` 定义原有示例。`core-index.js` 登记核心库组件与源码文件，`core-demos.js` 和 `core.css` 实现其交互与外观。`app.js` 处理导航、查询、收藏及导出。
 - 更正参数时，请附上可核对的公开链接、版本和测量条件。请在明暗主题及手机宽度下检查新增示例。
 
 ## 素材署名
