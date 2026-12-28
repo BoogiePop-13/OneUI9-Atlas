@@ -36,13 +36,16 @@
   font-size: 14px;
   cursor: pointer;
 }
-.stage button:not(.compact, .hero-title) {
+.stage [role='switch'] {
+  -webkit-tap-highlight-color: transparent;
+}
+.stage button:not(.compact, [role='switch']) {
   transition:
     scale calc(0.35s * var(--speed)) var(--ease),
     background-color 0.2s,
     color 0.2s;
 }
-.stage button:not(.compact, .hero-title):active {
+.stage button:not(.compact, [role='switch']):active {
   scale: 0.96;
   transition-duration: calc(0.1s * var(--speed));
 }
@@ -217,7 +220,7 @@
   border-radius: 22px;
   background: #aaaeb8;
   position: relative;
-  transition: background calc(0.22s * var(--speed));
+  transition: background-color calc(0.3s * var(--speed)) var(--ease);
 }
 .toggle::before {
   content: '';
@@ -482,22 +485,42 @@
 .mini-menu button:hover {
   background: var(--shade);
 }
-.collapse-area {
-  position: absolute;
-  inset: 0 6%;
-  overflow: auto;
-  scrollbar-width: none;
-  overscroll-behavior: contain;
-  cursor: ns-resize;
+.try .stage.demo-header {
+  aspect-ratio: 1;
+  min-height: 328px;
+  max-height: 460px;
 }
-.hero-title {
-  display: block;
-  height: 97px;
+.collapse-area {
+  /* Both views show the top of a phone screen. Scale the bar and its contents together. */
+  --dp: clamp(0.52px, 0.18cqw, 0.65px);
+  --compact-height: calc(56 * var(--dp));
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.try .collapse-area {
+  --dp: clamp(0.72px, 0.26cqw, 1px);
+}
+.collapse-area:active {
+  cursor: grabbing;
+}
+.collapse-area .hero-title {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  height: calc((var(--bar-dp) - 56) * var(--dp));
   width: 100%;
-  opacity: calc(1 - var(--fold, 0));
+  opacity: var(--large-alpha, 1);
   font-weight: 700;
-  font-size: 26px !important;
-  letter-spacing: -1px;
+  font-size: calc(34 * var(--dp));
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow: hidden;
 }
 .compact {
   position: sticky;
@@ -505,36 +528,74 @@
   top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   width: 100%;
-  height: 42px;
-  padding-inline: 12px;
-  background: color-mix(in srgb, var(--back) calc(var(--fold, 0) * 100%), transparent);
+  height: var(--compact-height);
+  padding-inline: calc(12 * var(--dp));
+  background: linear-gradient(var(--back), transparent) 0 0 / 100% calc(14 * var(--dp)) no-repeat;
 }
 .compact b {
   flex: 1;
   text-align: left;
-  padding-left: 10px;
-  opacity: var(--fold, 0);
-  font-size: 17px;
+  padding-left: calc(8 * var(--dp));
+  opacity: var(--small-alpha, 0);
+  font-size: calc(20 * var(--dp));
+}
+.compact b span {
+  transition: opacity 150ms var(--ease);
+}
+.compact.floating b span {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+.header-tool {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: calc(48 * var(--dp));
+  aspect-ratio: 1;
+}
+.header-tool::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  box-shadow: 0 3px 12px var(--shade);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  transition: opacity 100ms var(--ease);
+}
+.compact.floating .header-tool::before {
+  opacity: 1;
+  transition-duration: 150ms;
+}
+.header-tool .icon {
+  width: calc(24 * var(--dp));
+  height: calc(24 * var(--dp));
+  stroke-width: 2.2;
 }
 .header-list {
-  border-radius: 21px;
+  margin: 0 calc(10 * var(--dp)) calc(24 * var(--dp));
+  border-radius: calc(26 * var(--dp));
   background: var(--paper);
-  padding-inline: 18px;
+  padding-inline: calc(18 * var(--dp));
 }
 .header-list > div {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 54px;
-  font-size: 15px;
-  font-weight: 550;
+  gap: calc(14 * var(--dp));
+  min-height: max(38px, calc(58 * var(--dp)));
+  font-size: max(12px, calc(17 * var(--dp)));
+  font-weight: 500;
 }
 .header-list > div + div {
   border-top: 1px solid var(--line);
 }
 .header-list .icon {
+  width: max(16px, calc(24 * var(--dp)));
+  height: max(16px, calc(24 * var(--dp)));
   color: var(--active-ink);
 }
 .demo-settings,

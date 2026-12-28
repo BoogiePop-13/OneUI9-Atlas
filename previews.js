@@ -44,9 +44,13 @@ const panels = {
         <button data-act="command">${icon('share-2')}分享</button>
         <button data-act="command">${icon('trash-2')}删除</button>
       </div></div>`,
-  header: () => `<div class="collapse-area" tabindex="0" aria-label="滚动或点击设置标题">
-    <button class="hero-title" data-act="collapse">设置</button>
-    <button class="compact" data-act="collapse">${icon('chevron-left')}<b>设置</b>${icon('search')}</button>
+  header: () => `<div class="collapse-area" tabindex="0" aria-label="上下滚动或拖动设置列表">
+    <div class="hero-title" aria-hidden="true">设置</div>
+    <button class="compact" aria-expanded="true" aria-label="切换设置标题">
+      <span class="header-tool">${icon('chevron-left')}</span>
+      <b><span>设置</span></b>
+      <span class="header-tool">${icon('search')}</span>
+    </button>
     <div class="header-list">${[
       '连接',
       '声音与振动',
@@ -197,14 +201,6 @@ function operatePreview(stage, button) {
       if (act === 'command') notify('已选择“' + button.textContent.trim() + '”');
       break;
     }
-    case 'collapse': {
-      const box = button.parentElement;
-      box.scrollTo({
-        top: box.scrollTop > 40 ? 0 : 100,
-        behavior: reducedMotion.matches ? 'instant' : 'smooth',
-      });
-      break;
-    }
     case 'play-mode': {
       const mode = button.querySelector('small');
       mode.textContent = mode.textContent === '顺序播放' ? '随机播放' : '顺序播放';
@@ -281,17 +277,176 @@ document.addEventListener('input', (event) => {
   }
 });
 
-function setupPreviews(root) {
-  root.querySelectorAll('.scroll-demo input').forEach(displayDates);
-  root.querySelectorAll('.collapse-area').forEach((box) => {
+// The title block and toolbar occupy the same scroll flow as the settings rows.
+// Measure after layout so the card, expanded dialog and calculator use one motion model.
+function setupHeader(box) {
+  const hero = box.querySelector('.hero-title');
+  const toolbar = box.querySelector('.compact');
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  box.style.setProperty('--bar-dp', headerSize(headerExample.height, headerExample.insets).expanded);
+
+  let travel = 0;
+  let barHeight = 0;
+  let expanded = true;
+  let drag = null;
+  let touching = false;
+  let dragged = false;
+  let animation;
+  let settleTimer;
+
+  function draw() {
+    const top = Math.max(0, box.scrollTop);
+    if (!barHeight) return;
+    const x = top / barHeight;
+    // SESL9 CollapsingToolbarLayout uses two alpha ramps based on the entire bar.
+    const large = travel === 0 ? 0 : clamp(1 - (100 * x) / (255 * 0.143));
+    const small = top >= travel ? 1 : clamp((150 * (x - 0.35)) / (255 * 0.143));
+    box.style.setProperty('--large-alpha', large);
+    box.style.setProperty('--small-alpha', small);
+    // Allow for fractional CSS pixels when the preview is scaled.
+    toolbar.classList.toggle('floating', top > travel + 0.5);
+
+    if (top === 0 || top >= travel) {
+      expanded = travel > 0 && top === 0;
+      toolbar.setAttribute('aria-expanded', String(expanded));
+    }
+  }
+
+  function interrupt() {
+    clearTimeout(settleTimer);
+    animation?.cancel();
+    animation = undefined;
+  }
+
+  function moveTo(target, velocity = 0) {
+    interrupt();
+    const from = box.scrollTop;
+    const distance = target - from;
+    if (reducedMotion.matches || Math.abs(distance) < 10) {
+      box.scrollTop = target;
+      draw();
+      return;
+    }
+
+    // Drive the actual scroll position with a browser-evaluated easing curve.
+    const speed = Math.abs(velocity);
+    const duration = speed > 300 ? Math.min(450, Math.max(250, (3000 - speed) * 0.4)) : 250;
+    const clock = box.animate([{}, {}], {
+      duration,
+      easing: 'cubic-bezier(0.17, 0.17, 0.2, 1)',
+      fill: 'both',
+    });
+    animation = clock;
+    function frame() {
+      if (animation !== clock) return;
+      if (!box.isConnected || clock.playState === 'finished') {
+        interrupt();
+        box.scrollTop = target;
+        draw();
+        return;
+      }
+      box.scrollTop = from + distance * clock.effect.getComputedTiming().progress;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function settle(velocity = 0) {
+    if (touching || drag || animation || box.scrollTop <= 0 || box.scrollTop >= travel) return;
+    const threshold = expanded ? 0.43 : 0.52;
+    const collapse = Math.abs(velocity) > 300 ? velocity > 0 : box.scrollTop > travel * threshold;
+    moveTo(collapse ? travel : 0, velocity);
+  }
+
+  function scheduleSettle() {
+    clearTimeout(settleTimer);
+    if (!drag && !touching && !animation) settleTimer = setTimeout(settle, 95);
+  }
+
+  const observer = new ResizeObserver(() => {
+    if (!box.isConnected) {
+      observer.disconnect();
+      return;
+    }
+    if (!box.clientHeight) return;
+    interrupt();
+    const wasCompact = travel > 0 && box.scrollTop >= travel;
+    const offset = box.scrollTop - travel;
+    travel = hero.offsetHeight;
+    barHeight = travel + toolbar.offsetHeight;
+    toolbar.disabled = travel === 0;
+    if (wasCompact) box.scrollTop = travel + offset;
+    draw();
+  });
+  observer.observe(hero);
+  observer.observe(toolbar);
+
+  box.addEventListener(
+    'scroll',
+    () => {
+      draw();
+      scheduleSettle();
+    },
+    { passive: true },
+  );
+  box.addEventListener('wheel', interrupt, { passive: true });
+  box.addEventListener('keydown', interrupt);
+  box.addEventListener('click', (event) => {
+    if (dragged && event.detail > 0) return;
+    if (event.target.closest('.hero-title,.compact')) moveTo(box.scrollTop > travel / 2 ? 0 : travel);
+  });
+
+  // Native touch scrolling handles momentum. Settle only after the finger and momentum stop.
+  box.addEventListener(
+    'touchstart',
+    () => {
+      interrupt();
+      touching = true;
+    },
+    { passive: true },
+  );
+  for (const type of ['touchend', 'touchcancel']) {
     box.addEventListener(
-      'scroll',
-      () => {
-        box.style.setProperty('--fold', Math.min(1, box.scrollTop / 88));
+      type,
+      (event) => {
+        touching = event.touches.length > 0;
+        scheduleSettle();
       },
       { passive: true },
     );
+  }
+
+  // Capture on the original control so a stationary click still reaches that control.
+  box.addEventListener('pointerdown', (event) => {
+    dragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    interrupt();
+    drag = { id: event.pointerId, y: event.clientY, top: box.scrollTop, time: event.timeStamp, velocity: 0 };
+    const control = event.target.closest('.hero-title,.compact') || box;
+    control.setPointerCapture(event.pointerId);
   });
+  box.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = drag.y - event.clientY;
+    if (!dragged && Math.abs(delta) < 3) return;
+    dragged = true;
+    const next = drag.top + delta;
+    const elapsed = Math.max(1, event.timeStamp - drag.time);
+    drag.velocity = ((next - box.scrollTop) * 1000) / elapsed;
+    drag.time = event.timeStamp;
+    box.scrollTop = next;
+  });
+  box.addEventListener('lostpointercapture', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const { time, velocity } = drag;
+    drag = null;
+    if (dragged) settle(event.timeStamp - time < 90 ? velocity : 0);
+  });
+}
+
+function setupPreviews(root) {
+  root.querySelectorAll('.scroll-demo input').forEach(displayDates);
+  root.querySelectorAll('.collapse-area').forEach(setupHeader);
   root.querySelectorAll('[data-act="handle"]').forEach((handle) => {
     const panel = handle.parentElement;
     let start;

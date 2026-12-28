@@ -82,7 +82,7 @@ OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深�
 
 | 用户要做的事 | 控件和交互 | 依据 |
 | --- | --- | --- |
-| 切换单个功能 | 单开关行，点击行或开关只触发一次 | [OneCompose 组件][OneCompose 组件] |
+| 切换单个功能 | 单开关行，点击行或开关只触发一次。文字、轨道和整行保持原位 | [OneCompose 组件][OneCompose 组件] |
 | 开关一组功能，并配置子项 | 左侧文字进入子页，竖线隔开右侧独立开关。左、右各有可访问的点击目标 | [OneCompose 组件][OneCompose 组件] · [设置间距][设置间距] |
 | 从几种互斥选项中选择 | 展示当前值，点击后打开底部选择对话框。多项联动时可使用取消和完成 | [弹窗指南][弹窗指南] |
 | 对当前内容执行命令 | 更多菜单从触发位置附近展开。需要确认的删除等动作再进入底部确认框 | [顶栏指南][顶栏指南] · [弹窗指南][弹窗指南] |
@@ -93,6 +93,7 @@ OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深�
 | 动作 | 可核对的实现 |
 | --- | --- |
 | 按压与释放 | 默认按下 100ms、释放 350ms。按钮缩至 96%，卡片 98%，列表项 99%。[时间][按压时间] · [按钮][按钮] · [卡片][分组卡片] · [列表][列表项] |
+| 开关 | 滑块沿轨道水平滑动，轨道颜色同步过渡。网页示例使用 300ms 和 `cubic-bezier(0.22, 0.25, 0, 1)`，整行和轨道不做按压缩放。快速连点时从当前位置反向。[滑块动画][切换] · [缓动曲线][开关曲线] |
 | 更多菜单 | 进入时从约 80% 放大至 100%，缩放 350ms，透明度 200ms。退出时缩回约 80% 并淡出，两者均为 200ms。[进入][菜单进入] · [退出][菜单离开] |
 | 进入与返回子页 | 两份社区资料均给出进入 450ms、返回 400ms。进入曲线为 `(0.22, 0.5, 0, 1)`，返回为 `(0.22, 0.25, 0, 1)`。旧页位移有固定 120dp 和窗口宽度三分之一两种实现，在 360dp 窗口下恰好相同。换宽屏再比较。[导航转场][导航转场] · [动效观察][动效观察] |
 
@@ -135,6 +136,7 @@ OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深�
 [层次模糊]: https://github.com/tribalfs/sesl-material-components-android/blob/c147277e13fc56575118224ba4fff960157068f4/lib/java/com/google/android/material/oneui/common/internal/policy/SeslFloatingBlurElevationPolicy.kt#L36-L121
 [对话框模糊]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/java/androidx/appcompat/app/AlertController.java#L627-L651
 [设置间距]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/preference/preference/res/values/dimens.xml#L22-L31
+[开关曲线]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/java/androidx/appcompat/widget/SwitchCompat.java#L356-L364
 [切换]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/java/androidx/appcompat/widget/SwitchCompat.java#L1165-L1183
 [快速滚动]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/recyclerview/recyclerview/src/main/java/androidx/recyclerview/widget/SeslRecyclerViewFastScroller.java
 [滑块尺寸]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/recyclerview/recyclerview/res/values/dimens.xml#L30-L50

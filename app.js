@@ -241,9 +241,9 @@ function exportTokens() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-function calculateHeight() {
-  const height = panel.querySelector('#win').valueAsNumber;
-  const insets = panel.querySelector('#insets').valueAsNumber;
+const headerExample = { height: 832, insets: 64 };
+
+function headerSize(height, insets) {
   const bands = [
     [441, 0],
     [545, 59],
@@ -260,13 +260,25 @@ function calculateHeight() {
     [1690, 22],
     [Infinity, 20],
   ];
-  const ratio = bands.find(([limit]) => height < limit)?.[1];
+  const ratio = bands.find(([limit]) => height < limit)[1];
+  return { ratio, expanded: Math.max(56, ((height - insets) * ratio) / 100) };
+}
+
+function calculateHeight() {
+  const height = panel.querySelector('#win').valueAsNumber;
+  const insets = panel.querySelector('#insets').valueAsNumber;
   const out = panel.querySelector('.calculator output');
   if (!Number.isFinite(height + insets) || height <= 0 || insets < 0 || insets >= height) {
     out.textContent = '请输入有效窗口高度，系统栏应小于窗口。';
-  } else
-    out.textContent = ratio
-      ? `(${height} − ${insets}) × ${ratio}% ≈ ${Number((((height - insets) * ratio) / 100).toFixed(1))} dp`
+    return;
+  }
+  const { ratio, expanded } = headerSize(height, insets);
+  const box = panel.querySelector('.collapse-area');
+  box.style.setProperty('--bar-dp', expanded);
+  box.scrollTop = 0;
+  out.textContent =
+    expanded > 56
+      ? `(${height} − ${insets}) × ${ratio}% ≈ ${Number(expanded.toFixed(1))} dp`
       : '此高度默认使用折叠栏';
 }
 
@@ -286,8 +298,8 @@ function showDetail(entry) {
       ${
         entry.id === 'header'
           ? `<div class="calculator">
-        <label>窗口高度 dp<input id="win" type="number" value="832" min="1"></label>
-        <label>上下系统栏合计 dp<input id="insets" type="number" value="64" min="0"></label>
+        <label>窗口高度 dp<input id="win" type="number" value="${headerExample.height}" min="1"></label>
+        <label>上下系统栏合计 dp<input id="insets" type="number" value="${headerExample.insets}" min="0"></label>
         <output aria-live="polite"></output></div>`
           : ''
       }
