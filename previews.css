@@ -603,19 +603,91 @@
 .demo-transition {
   background: linear-gradient(125deg, #e4f6f3, #def2f0);
 }
+.demo-settings {
+  align-content: center;
+  row-gap: 12px;
+}
+.settings-pages {
+  display: grid;
+  width: min(86%, 310px);
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 26px;
+}
+.settings-pages .preview-card {
+  grid-area: 1 / 1;
+  width: 100%;
+  background: none;
+  box-shadow: none;
+  transition: opacity calc(150ms * var(--speed)) ease;
+}
+.settings-pages .preview-card[inert] {
+  opacity: 0;
+}
+.setting-feedback {
+  display: flex;
+  border-radius: 99px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.stage .setting-feedback button {
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  color: var(--secondary);
+  font-weight: 550;
+}
+.setting-feedback button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--active-ink);
+}
+.settings-pages button:not([role='switch']),
+:is(.demo-ax-pref-screen, .demo-ax-pref-group) button.ax-row:not([role='switch']) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.demo-ax-pref-screen, .demo-ax-pref-group) .more-ax button.ax-row:active {
+  scale: 1;
+}
+.stage .setting-ink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: #0000001a;
+}
+[data-theme='dark'] .setting-ink {
+  background: #ffffff33;
+}
+[data-theme='dark'] .setting-ink.radial {
+  background: #ffffff29;
+}
 .setting-line small {
   color: var(--active-ink);
   font-size: 12px;
 }
+.setting-line.split {
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+}
 .split button:first-child {
   flex: 1;
+  padding-inline: 18px 10px;
   text-align: left;
-  height: 51px;
   font-weight: 550;
 }
 .split button + button {
-  padding-left: 14px;
-  border-left: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 18px;
+}
+.split button + button::before {
+  content: '';
+  width: 1px;
+  height: 20px;
+  background: var(--line);
 }
 .subpage button:first-child {
   justify-content: flex-start;
@@ -993,8 +1065,15 @@
   .setting-line {
     padding-inline: 13px;
   }
+  .split button:first-child {
+    padding-left: 13px;
+  }
+  .split button + button {
+    padding-right: 13px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
+  .settings-pages .preview-card,
   .stage .slide-stack button {
     transition: none !important;
   }

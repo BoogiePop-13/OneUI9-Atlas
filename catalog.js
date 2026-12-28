@@ -112,6 +112,21 @@ const sources = {
     name: '菜单退场',
     url: 'https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/anim/sesl_menu_popup_exit.xml',
   },
+  列表波纹: {
+    type: 'SESL9',
+    name: '列表触点波纹',
+    url: 'https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_list_selector_light.xml',
+  },
+  列表灰阶: {
+    type: 'SESL9',
+    name: 'Android 10 起的列表背景',
+    url: 'https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/values-v29/themes_base.xml#L25-L44',
+  },
+  灰阶蒙层: {
+    type: 'SESL9',
+    name: '整行按压蒙层',
+    url: 'https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable-v29/sesl_list_item_recoil_background_light.xml',
+  },
   按压时间: {
     type: 'SESL9',
     name: '按压时长',
@@ -325,16 +340,18 @@ const catalog = [
     name: '设置列表',
     en: 'Settings list',
     category: 'input',
-    try: '点播放方式更改选项，分别点击后台播放的文字和右侧开关。',
-    note: '把相关项目放进同一张卡片。单选项显示当前值，点击后选择。带子页和总开关的设置用竖线划分两个点击区域，让导航和切换互相独立。',
+    try: '在「播放方式」靠左和靠右的位置分别按住再松开，观察灰色波纹的起点。切到「整行灰阶」对比。',
+    note: '灰色波纹从触点向外扩散，松手后淡出。SESL 的 Android 10 及以上默认主题使用整行灰阶。点「后台播放」左侧进入子页，右侧开关独立切换，波纹止于竖线。',
     params: {
       组卡片圆角: '26dp',
       水平边距: '10dp',
       条目垂直内边距: '12dp',
+      '波纹扩散 · 网页示例': '260ms',
+      '整行按下 / 释放': '100ms / 350ms',
       列表主文字: '17sp',
       列表次文字: '12sp',
     },
-    refs: ['设置间距', '尺寸', 'OneCompose 组件'],
+    refs: ['列表波纹', '列表灰阶', '灰阶蒙层', '色板', '按压时间', '设置间距', '尺寸', 'OneCompose 组件'],
   },
   {
     id: 'dialog',

@@ -67,12 +67,18 @@ const panels = {
       )
       .join('')}</div>
   </div>`,
-  settings: () => `<div class="preview-card">
-      <button data-act="play-mode" class="setting-line">播放方式<small>顺序播放</small></button>
-      <div class="setting-line split"><button data-act="subpage">后台播放</button>
-      <button data-act="toggle" role="switch" aria-label="开启后台播放" aria-checked="true"><span class="toggle"></span></button></div>
+  settings: () => `<div class="settings-pages">
+      <div class="preview-card">
+        <button data-act="play-mode" class="setting-line no-recoil">播放方式<small>顺序播放</small></button>
+        <div class="setting-line split"><button data-act="subpage" class="no-recoil">后台播放</button>
+        <button data-act="toggle" role="switch" aria-label="开启后台播放" aria-checked="true"><span class="toggle"></span></button></div>
+      </div>
+      <div class="preview-card subpage" inert><button class="setting-line no-recoil" data-act="return">${icon('chevron-left')}后台播放</button>${toggleRow('熄屏后继续播放', true)}</div>
     </div>
-    <div class="preview-card subpage" hidden><button class="setting-line" data-act="return">${icon('chevron-left')}后台播放</button>${toggleRow('熄屏后继续播放', true)}</div>`,
+    <div class="setting-feedback" role="group" aria-label="设置行按压效果">
+      <button class="no-recoil" data-act="feedback" value="ripple" aria-pressed="true">灰色波纹</button>
+      <button class="no-recoil" data-act="feedback" value="row" aria-pressed="false">整行灰阶</button>
+    </div>`,
   dialog: () => `<button class="secondary" data-act="restore" hidden>打开对话框</button>
     <div class="ask preview-card"><b>移至回收站？</b><p>可在 30 天内恢复此项目。</p>
       <div><button data-act="answer">取消</button><button data-act="answer">移入</button></div>
@@ -202,6 +208,9 @@ function operatePreview(stage, button) {
       if (act === 'command') notify('已选择“' + button.textContent.trim() + '”');
       break;
     }
+    case 'feedback':
+      chooseInGroup(button);
+      break;
     case 'play-mode': {
       const mode = button.querySelector('small');
       mode.textContent = mode.textContent === '顺序播放' ? '随机播放' : '顺序播放';
@@ -209,8 +218,9 @@ function operatePreview(stage, button) {
     }
     case 'return':
     case 'subpage':
-      stage.querySelector('.preview-card').hidden = act === 'subpage';
-      stage.querySelector('.subpage').hidden = act !== 'subpage';
+      stage.querySelector('.preview-card').inert = act === 'subpage';
+      stage.querySelector('.subpage').inert = act !== 'subpage';
+      stage.querySelector('.preview-card:not([inert]) button').focus({ preventScroll: true });
       break;
     case 'answer':
     case 'share':
@@ -445,6 +455,77 @@ function setupHeader(box) {
   });
 }
 
+// Keep the feedback inside the action that was pressed, never across a split switch.
+function setupSettingFeedback(stage) {
+  const selector = '.settings-pages button, .ax-list > button.ax-row, .ax-separate > button.ax-row';
+  let release;
+  function press(event) {
+    const key = event.key;
+    if (key ? event.repeat || !['Enter', ' '].includes(key) : event.button !== 0 || !event.isPrimary) return;
+    const row = event.target.closest(selector);
+    if (!row || row.matches(':disabled, [role="switch"], [aria-disabled="true"]')) return;
+
+    release?.();
+    row.querySelector('.setting-ink')?.remove();
+    const ink = document.createElement('span');
+    ink.className = 'setting-ink';
+    ink.setAttribute('aria-hidden', 'true');
+    const slow = stage.classList.contains('slow') ? 3 : 1;
+    const reduced = reducedMotion.matches;
+    const ripple = stage.querySelector('.setting-feedback [value="ripple"][aria-pressed="true"]');
+    if (ripple) ink.classList.add('radial');
+    row.append(ink);
+    if (!reduced && ripple) {
+      const rect = row.getBoundingClientRect();
+      const x = key ? rect.width / 2 : event.clientX - rect.left;
+      const y = key ? rect.height / 2 : event.clientY - rect.top;
+      const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+      const circle = (r) => `circle(${r}px at ${x}px ${y}px)`;
+      ink.animate(
+        { clipPath: [circle(0), circle(radius)] },
+        {
+          duration: 260 * slow,
+          easing: 'cubic-bezier(.2, 0, .2, 1)',
+        },
+      );
+    } else if (!reduced) {
+      ink.animate({ opacity: [0, 1] }, 100 * slow);
+    }
+
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const started = performance.now();
+    release = (end) => {
+      if (end?.type === 'keyup' && end.key !== key) return;
+      if (end?.pointerId != null && end.pointerId !== event.pointerId) return;
+      controller.abort();
+      release = null;
+      const cancelled = end?.type !== 'pointerup' && end?.type !== 'keyup';
+      const delay = cancelled || reduced ? 0 : Math.max(0, 100 * slow - (performance.now() - started));
+      // Let taps reach full strength, but don't flash when a press turns into a scroll.
+      const opacity = cancelled ? Number(getComputedStyle(ink).opacity) : 1;
+      const fade = ink.animate(
+        { opacity: [opacity, 0] },
+        {
+          delay,
+          duration: reduced ? 0 : (cancelled ? 100 : 350) * slow,
+          easing: 'cubic-bezier(.17,.17,.67,1)',
+        },
+      );
+      fade.onfinish = () => ink.remove();
+    };
+    window.addEventListener(key ? 'keyup' : 'pointerup', release, options);
+    window.addEventListener('blur', release, options);
+    row.addEventListener('blur', release, options);
+    if (!key) {
+      row.addEventListener('pointerleave', release, options);
+      row.addEventListener('pointercancel', release, options);
+    }
+  }
+  stage.addEventListener('pointerdown', press);
+  stage.addEventListener('keydown', press);
+}
+
 function mountPreview(element) {
   if (!element.isConnected || element.dataset.mounted) return;
   const stage = element.parentElement;
@@ -467,6 +548,9 @@ const previewObserver =
     : null;
 
 function setupPreviews(root) {
+  root
+    .querySelectorAll('.demo-settings, .demo-ax-pref-group, .demo-ax-pref-screen')
+    .forEach(setupSettingFeedback);
   for (const element of root.querySelectorAll('.stage > :is(.spec, .supp-demo)')) {
     element.parentElement.classList.add('core-demo');
     if (root === gallery && previewObserver) previewObserver.observe(element);

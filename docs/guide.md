@@ -80,6 +80,11 @@ OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深�
 
 ## 5. 设置、弹窗与微交互
 
+在[设置列表示例](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/settings)中，按住同一行的不同位置，可以对照两种按压反馈。分区行的灰色止于竖线，右侧开关单独响应。用键盘操作时，波纹从行中心展开。
+
+- **灰色波纹**沿用 [SESL 的列表波纹资源][列表波纹]。网页示例用 260ms 从触点扩散到最远的角，按住保持，松手后用 350ms 淡出。浅色模式叠黑约 10%，深色模式叠白约 16%。
+- **整行灰阶**对应 [Android 10 起的 SESL 默认主题][列表灰阶]。按下时[整行蒙层][灰阶蒙层]在 100ms 内显现，松手后用 350ms 淡出。浅色模式叠黑约 10%，深色模式叠白 20%。[色板][色板] · [按压时间][按压时间]
+
 | 用户要做的事 | 控件和交互 | 依据 |
 | --- | --- | --- |
 | 切换单个功能 | 单开关行，点击行或开关只触发一次。文字、轨道和整行保持原位 | [OneCompose 组件][OneCompose 组件] |
@@ -146,6 +151,9 @@ OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深�
 [按钮]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/animator/sesl_recoil_button_selector.xml
 [分组卡片]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/animator/sesl_recoil_card_selector.xml
 [列表项]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/animator/sesl_recoil_list_selector.xml
+[列表波纹]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_list_selector_light.xml
+[列表灰阶]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/values-v29/themes_base.xml#L25-L44
+[灰阶蒙层]: https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable-v29/sesl_list_item_recoil_background_light.xml
 [OneCompose 参数]: https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/docs/design-tokens.md
 [OneCompose 组件]: https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/docs/public-api.md
 [导航观察]: https://github.com/Nessuno6/oneui-design-skill/blob/7684bdd00278e8f54e5b064f5433241b6032a746/references/06-navigation.md

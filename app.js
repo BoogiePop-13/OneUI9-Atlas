@@ -524,7 +524,7 @@ function showDetail(entry) {
       }
       ${
         (!entry.lib && entry.category === 'motion') ||
-        ['menu', 'switch', 'button', 'progress', 'stepped', 'updated-reveal'].includes(entry.id)
+        ['menu', 'switch', 'settings', 'button', 'progress', 'stepped', 'updated-reveal'].includes(entry.id)
           ? '<button class="speed" aria-pressed="false" data-slow>' + icon('timer') + '慢速播放</button>'
           : ''
       }
@@ -534,6 +534,7 @@ function showDetail(entry) {
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
       ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验 ${sliderVariants.length} 种滑动条${icon('arrow-right')}</a>` : ''}
+      ${entry.id === 'press' ? `<a class="related-libraries" href="#/item/settings">${icon('settings')}对比设置行的灰色波纹和整行灰阶${icon('arrow-right')}</a>` : ''}
       <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
       <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}${entry.lib ? '的来源项目' : '的不同实现'}${icon('arrow-right')}</a>
     </section>
