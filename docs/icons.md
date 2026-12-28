@@ -1,0 +1,28 @@
+# 按钮图标对照
+
+[图鉴](https://boogiepop-13.github.io/OneUI9-Atlas/)中的按钮示例沿用 [Lucide 图标集](../assets/icons.svg)。下表列出相同用途的候选资源，点击名称可查看原文件。页面演示不会从外部图标仓库加载图片。
+
+- **Android View** 可从 [SESL9 的 drawable 目录](https://github.com/tribalfs/sesl-androidx/tree/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable)查找主题资源。下表优先列出浅色版本。
+- **Jetpack Compose** 的 [OneIcons.kt](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt) 提供 11 个常用矢量图标，包括方向箭头、搜索、更多、勾选和回到顶部。
+- **网页 SVG** 来自 [thatjoshguy67/oneui-icons](https://github.com/thatjoshguy67/oneui-icons/tree/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG)。这个社区集合包含多个时期的图标，不能据此认定某个文件就是 One UI 9 系统原图。
+
+| 按钮用途 | 网页 SVG | SESL9 AndroidX | OneCompose |
+| --- | --- | --- | --- |
+| 响铃 | [ic_notifications_sound](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/ic_notifications_sound.svg) | — | — |
+| 振动 | [ic_notifications_vibrate](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/ic_notifications_vibrate.svg) | — | — |
+| 静音 | [ic_notifications_mute](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/ic_notifications_mute.svg) | — | — |
+| 返回 | [back](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/back.svg) | [ab_back_light](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_ab_back_light.xml) | [Back](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L18) |
+| 搜索 | [search](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/search.svg) | [search_api](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_search_api.xml) | [Search](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L110) |
+| 更多 | [more](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/more.svg) | [menu_overflow_light](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_menu_overflow_light.xml) | [MoreVert](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L178) |
+| 关闭 | [close](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/close.svg) | [close](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_close.xml) | [Close](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L134) |
+| 添加 | [add](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/add.svg) | [ab_add_mtrl](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_ab_add_mtrl.xml) | [Add](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L156) |
+| 信息 | [info_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/info_outline.svg) | — | [Info](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L202) |
+| 回到顶部 | [go_to_top](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/go_to_top.svg) | — | [GoToTop](https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt#L263) |
+| 分享 | [share_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/share_outline.svg) | [menu_share_light](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_menu_share_light.xml) | — |
+| 复制 | [copy_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/copy_outline.svg) | [menu_copy_light](https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/appcompat/appcompat/src/main/res/drawable/sesl_ic_menu_copy_light.xml) | — |
+| 移动 | [move_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/move_outline.svg) | — | — |
+| 删除 | [delete_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/delete_outline.svg) | — | — |
+| 编辑 | [edit_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/edit_outline.svg) | — | — |
+| 文件夹 | [folder_outline](https://github.com/thatjoshguy67/oneui-icons/blob/35dc3c38cd724ac657f47e18d938c8760f2d0bf0/SVG/folder_outline.svg) | — | — |
+
+表中空白表示此次未列出对应资源。还可查阅 [OneUIProject 的 Android 图标集](https://github.com/OneUIProject/oneui-icons/tree/3808bd6965251e7616b1a0a286c75f5d533715e7/lib/src/main/res/drawable)。实际使用前可在各仓库核对资源来源和许可说明。

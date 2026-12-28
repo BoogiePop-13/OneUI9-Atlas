@@ -16,6 +16,7 @@ const pages = {
   home: ['组件总览', 'layout-grid'],
   favorites: ['我的收藏', 'bookmark'],
   core: ['核心库示例', 'app-window'],
+  sliders: ['滑动条对照', 'volume-2'],
   ...categories,
   tokens: ['设计参数', 'boxes'],
   libraries: ['组件库与样例', 'folder'],
@@ -92,6 +93,7 @@ function initialize() {
   rail.querySelector('nav').innerHTML =
     navLink('home') +
     navLink('core') +
+    navLink('sliders') +
     navLink('favorites') +
     '<h2>组件分类</h2>' +
     Object.keys(categories).map(navLink).join('') +
@@ -168,7 +170,16 @@ function render() {
   document.title = title + ' · One UI 9 Atlas';
   const reference = library || (!searching && ['sources', 'tokens'].includes(section));
   document.querySelector('.controls').hidden = reference;
-  gallery.classList.toggle('resources', reference);
+  const comparing = section === 'sliders' && !searching;
+  document.querySelector('.views').hidden = comparing;
+  document.querySelector('.controls .vertical').hidden = comparing;
+  gallery.classList.toggle('resources', reference || comparing);
+  if (comparing) {
+    document.querySelector('.total').textContent = sliderVariants.length;
+    gallery.innerHTML = sliderComparison();
+    setupComparison(gallery);
+    return;
+  }
   if (library) {
     gallery.innerHTML = libraryPage();
     updateLibraries();
@@ -231,6 +242,11 @@ function sourcePage() {
         ${keys.map((k) => external(sources[k].url, sources[k].name)).join('')}</div></section>`;
       })
       .join('')}
+    <section class="source-block"><h2>按钮图标</h2><div>
+      ${external(guideUrl.replace('guide.md', 'icons.md'), '常用按钮图标对照')}
+      ${external('https://github.com/fun7772ei/OneCompose/blob/ff3e7002c3f27b0a2b6aea8a33c07e6d6b4996e9/onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/theme/OneIcons.kt', 'OneCompose · OneIcons')}
+      ${external('https://github.com/thatjoshguy67/oneui-icons/tree/main/SVG', '社区 SVG 图标集')}
+    </div></section>
     <section class="source-block"><h2>组件库与样例</h2>
       <a class="external" href="#/libraries">浏览 ${libraries.length} 个项目${icon('arrow-right')}</a>
     </section>
@@ -446,7 +462,7 @@ function showDetail(entry) {
       }
       ${
         (!entry.lib && entry.category === 'motion') ||
-        ['menu', 'switch', 'button', 'progress'].includes(entry.id)
+        ['menu', 'switch', 'button', 'progress', 'stepped'].includes(entry.id)
           ? '<button class="speed" aria-pressed="false" data-slow>' + icon('timer') + '慢速播放</button>'
           : ''
       }
@@ -455,6 +471,7 @@ function showDetail(entry) {
       ${entry.lib ? `<p class="core-origin">${entry.origin} · ${entry.lib === 'com' ? 'Jetpack Compose' : entry.lib === 'ax' ? 'AndroidX' : 'Material'}<br>网页模拟，参数来自对应实现或标注的示例设置。</p>` : ''}
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
+      ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验五种滑动条${icon('arrow-right')}</a>` : ''}
       <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
       <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}${entry.lib ? '的来源项目' : '的不同实现'}${icon('arrow-right')}</a>
     </section>

@@ -178,14 +178,21 @@ const coreEntries = [
     name: '分档模式选择器',
     en: 'Stepped selector',
     category: 'controls',
-    try: '点选图标，在不同的声音模式间切换。',
-    note: '多个图标节点沿轨道排布，选择离散的模式。',
+    try: '按住一档再松开，观察新旧圆点的大小和颜色。点慢速播放可放慢下一次切换。',
+    note: '按下时整项轻轻缩小。选中后圆点弹回并略微放大，原选项恢复常态。圆底、图标和文字各自变色，连接线留在原位。网页按 OneCompose 的弹簧参数近似模拟。',
     params: {
       节点直径: '44dp',
       连接轨道: '6dp',
+      按下缩放: '92%',
+      按下时长: '100ms',
+      选中圆点: '104%',
+      颜色过渡: '150ms',
+      弹簧阻尼比: '0.78',
+      弹簧刚度: '550',
     },
+    refs: ['OneMotion'],
     lib: 'com',
-    file: 'onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/control/OneSteppedModeSelector.kt',
+    file: 'onecompose/src/main/kotlin/io/github/fun7772ei/onecompose/control/OneSteppedModeSelector.kt#L97-L223',
     symbol: 'OneSteppedModeSelector',
   },
   {
@@ -618,7 +625,13 @@ const coreEntries = [
   },
 ];
 
-for (const { lib, file, symbol, ...entry } of coreEntries) {
+const motionLibrary = libraries.find((project) => project.repo === coreRepos.com);
+sources.OneMotion = {
+  type: '社区',
+  name: 'OneMotion · 缓动与弹簧',
+  url: `https://github.com/${motionLibrary.repo}/blob/${motionLibrary.revision}/${motionLibrary.files.press[1]}#L20-L86`,
+};
+for (const { lib, file, symbol, refs = [], ...entry } of coreEntries) {
   const project = libraries.find((item) => item.repo === coreRepos[lib]);
   const key = 'core-' + entry.id;
   const name = lib === 'com' ? 'OneCompose' : 'SESL9';
@@ -628,6 +641,6 @@ for (const { lib, file, symbol, ...entry } of coreEntries) {
     url: `https://github.com/${project.repo}/blob/${project.revision}/${file}`,
   };
   project.files[entry.id] = [entry.name, key];
-  catalog.push({ ...entry, lib, origin: name, refs: [key] });
+  catalog.push({ ...entry, lib, origin: name, refs: [key, ...refs] });
   panels[entry.id] = () => '<div class="spec"></div>';
 }

@@ -12,6 +12,8 @@
 
 ## 使用
 
+- 在[滑动条对照](https://boogiepop-13.github.io/OneUI9-Atlas/#/sliders)里试用五种滑动条，或在[分档模式选择器](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/stepped)详情中开启慢速播放。常用按钮的 SVG、Android 和 Compose 文件见[图标对照](docs/icons.md)。
+
 - 直接操作卡片中的示例，点击组件名查看详情。可以从详情页复制单个参数或分享当前组件链接。
 - 按 Ctrl K 或 ⌘ K 搜索组件、用途与参数。主题、强调色、显示方式和收藏保存在当前浏览器中。
 - [折叠标题](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/header) 支持输入窗口高度和系统栏尺寸。[页面转场](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/transition) 可以慢速播放。
