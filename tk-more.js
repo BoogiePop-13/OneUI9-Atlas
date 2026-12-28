@@ -687,29 +687,42 @@ const tkMore = (() => {
     'Image tile',
     'ImageTileView',
     {
-      默认圆角: '18dp',
-      文字底距: '10dp',
+      'Toolkit · 默认圆角': '18dp',
+      'Toolkit · 文字底距': '10dp',
       'Toolkit · 渐暗高度': '82dp',
       'Toolkit · 黑色遮罩': '0% → 73%',
-      '视频库 · 模糊范围': '下半幅',
-      '视频库 · 模糊半径上限': '20dp',
-      '视频库 · 黑色遮罩': '0% → 20%',
+      '视频库 · 模糊范围': '50% → 100%',
+      '视频库 · 模糊半径': '0 → 8dp',
+      '视频库 · 控制点': '64',
+      '视频库 · 缓入曲线': 'cubic-bezier(0.563, 0, 1, 1)',
+      '视频库 · 采样比例': '50%',
+      '视频库 · 底部黑色遮罩': '0% → 20%',
+      '内页顶部 22% · 黑色遮罩': '68% → 0%',
     },
-    '在同一张封面上切换两种效果，留意标题后面的湖面。点封面可切换渐变占位。',
-    '「黑色渐变」来自 Toolkit 的 ImageTileView，保留照片细节。「相册式模糊」参考视频库的文件夹封面。网页用多层渐进模糊模拟图库效果，从画面中线向下逐渐柔化背景，最后叠加浅黑渐变。标题和数量始终清晰。',
+    '切换小封面和内页大封面，留意湖岸的细节与底部白字。点封面可切换渐变占位。',
+    '黑色渐变来自 Toolkit 的 ImageTileView。相册式渐进模糊参考视频库 0.226。两种封面都从中线开始模糊，到画面高度 75% 时半径约为 2dp，底边达到 8dp。内页顶部另有一层渐变衬托状态栏。网页用 Canvas 模拟 Haze，源码链接指向已公开相同曲线的 0.217。',
     (el) => {
-      const layers = '<span class="tk-fog" aria-hidden="true"></span>'.repeat(4);
       el.innerHTML =
         B(
-          layers + '<strong>湖边散步</strong><small>12 张照片</small>',
+          '<img src="assets/lake.jpg" alt=""><canvas aria-hidden="true" width="0" height="0"></canvas>' +
+            `<span class="tk-status" aria-hidden="true">12:05${icon('wifi')}<b>100</b></span>` +
+            '<strong>湖边散步</strong><small>12 张照片</small>',
           'tk-photo',
           'aria-pressed="false" aria-label="湖边散步，12 张照片，切换渐变占位"',
-        ) + tabs(['黑色渐变', '相册式模糊']);
+        ) + tabs(['黑色渐变', '相册小封面', '内页大封面']);
       const cover = Q(el, '.tk-photo');
       cover.onclick = () => cover.setAttribute('aria-pressed', cover.classList.toggle('tk-blank'));
-      choose(el, (i) => cover.classList.toggle('tk-progressive', i === 1), 1);
+      choose(
+        el,
+        (i) => {
+          cover.classList.toggle('tk-progressive', i !== 0);
+          cover.classList.toggle('tk-expanded', i === 2);
+        },
+        1,
+      );
+      setupCoverBlur(cover);
     },
-    ['视频库封面', '视频库模糊'],
+    ['视频库封面', '视频库大封面'],
   );
   add(
     'related',

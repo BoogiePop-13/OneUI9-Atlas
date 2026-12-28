@@ -14,13 +14,13 @@ const sources = {
   },
   视频库封面: {
     type: '社区',
-    name: 'VideoLib · 封面渐进模糊',
-    url: 'https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/FolderCoverImage.kt#L27-L62',
+    name: 'VideoLib · 64 点封面渐进模糊',
+    url: 'https://github.com/BoogiePop-13/VideoLib/blob/3129ba2433d229f44f2d314c31b1b178c83c7b4f/app/src/main/java/com/local/videolib/ui/FolderCoverImage.kt#L29-L76',
   },
-  视频库模糊: {
+  视频库大封面: {
     type: '社区',
-    name: 'VideoLib · 模糊半径与叠色',
-    url: 'https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/components/LibraryPillSurface.kt#L29-L34',
+    name: 'VideoLib · 大封面状态栏渐变',
+    url: 'https://github.com/BoogiePop-13/VideoLib/blob/3129ba2433d229f44f2d314c31b1b178c83c7b4f/app/src/main/java/com/local/videolib/ui/FolderExpandedCover.kt#L42-L72',
   },
   视觉层级: {
     type: '三星',

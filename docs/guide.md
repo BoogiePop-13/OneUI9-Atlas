@@ -72,12 +72,24 @@ SESL9 通用色值适合用作主题默认值。颜色按用途命名，取色�
 
 OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深色叠色 82%，弹窗 32dp 模糊、浅色叠色 84%、深色叠色 86%。这些是社区实现参数。对图像封面单独校验白字可读性，边缘渐隐、整窗变暗和药丸内部叠色分别测量。[OneCompose 参数][OneCompose 参数]
 
-### 图片磁贴的两种处理
+### 图片磁贴、文件夹小封面和内页大封面
 
-[图片磁贴](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/tk-tile)在同一张照片上保留相同的裁切、标题和数量。切换下方选项，观察白字背后的纹理。
+在[图片磁贴](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/tk-tile)中切换「黑色渐变」「相册小封面」「内页大封面」。前两种保持同一裁切和字号，适合比较文字背后的纹理。内页示例用宽幅裁切展示顶部状态栏。
 
 - **黑色渐变**沿用 [ImageTileView](https://github.com/Revilo-Dev/OneUI9-Toolkit/blob/d4043aa19f4ebb014372ac96924df225fc747d09/lib/src/main/java/dev/oneuiproject/oneui/widget/ImageTileView.java#L44-L73) 的做法。底部 82dp 从透明渐变到约 73% 黑色，照片细节保持清晰。
-- **相册式模糊**参考 [VideoLib 的文件夹封面](https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/FolderCoverImage.kt#L27-L62)。照片上半部保持清晰，下半部的模糊强度从 0% 增至 100%，[模糊半径上限为 20dp](https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/components/LibraryPillSurface.kt#L29-L34)。黑色遮罩向底边渐增至 20%，不加白色蒙层。标题和数量绘制在模糊层上方。网页使用四层带渐变遮罩的模糊近似这一过程。
+- **相册小封面和内页大封面**参考 VideoLib 0.226。两者共用下半幅的渐进模糊和线性黑色遮罩。文字绘制在它们上方。内页另外在顶部叠加独立的黑色渐变，从顶边的 68% 降到封面高度 22% 处的 0%，确保白色状态栏清晰。
+
+| 距封面顶部的高度 | 模糊半径（约） | 底部黑色遮罩 |
+| --- | --- | --- |
+| 0% 至 50% | 0dp | 0% |
+| 62.5% | 0.51dp | 5% |
+| 75% | 2dp | 10% |
+| 87.5% | 4.45dp | 15% |
+| 100% | 8dp | 20% |
+
+VideoLib 使用 Haze，封面和导航药丸分别设定半径。0.226 的导航药丸使用 26dp，封面上限为 8dp。封面按宽高各 50% 采样，不加白纱、噪点或额外色调。以封面高度比例 `y` 为输入，取 `p = clamp(2y − 1, 0, 1)`。在 `[0, 1]` 上等距取 64 个点，计算 `cubic-bezier(0.563, 0, 1, 1)`，对相邻控制点的值做线性插值，再乘 8dp 得到模糊半径。底部遮罩的透明度独立按 `0.20 × p` 计算。
+
+这套参数可对照公开版 0.217 的[封面绘制](https://github.com/BoogiePop-13/VideoLib/blob/3129ba2433d229f44f2d314c31b1b178c83c7b4f/app/src/main/java/com/local/videolib/ui/FolderCoverImage.kt#L29-L76)与[顶部遮罩](https://github.com/BoogiePop-13/VideoLib/blob/3129ba2433d229f44f2d314c31b1b178c83c7b4f/app/src/main/java/com/local/videolib/ui/FolderExpandedCover.kt#L42-L72)。网页通过 Canvas 按行近似 Haze 的效果，预览中用 1 个 CSS 像素对应 1dp。
 
 ## 4. 导航药丸和快速滚动条
 

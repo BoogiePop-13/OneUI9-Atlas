@@ -702,7 +702,6 @@
   padding-left: 52px;
 }
 .stage .tk-photo {
-  --cover: url('assets/lake.jpg');
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -715,18 +714,31 @@
   align-items: center;
   justify-content: end;
   gap: 2px;
-  background: #37465a var(--cover) center / cover;
+  background: linear-gradient(#62698b, #272c45);
   color: white;
   padding-bottom: 10px;
 }
 .try .tk-photo {
   width: min(100%, clamp(126px, 43cqw, 200px));
 }
-.demo-tk-tile .tk-tabs {
-  max-width: 224px;
+.tk-photo img,
+.tk-photo canvas {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
 }
-.tk-photo.tk-blank {
-  --cover: linear-gradient(#62698b, #272c45);
+.tk-photo canvas {
+  height: 50%;
+}
+.tk-blank :is(img, canvas),
+.tk-photo:not(.tk-progressive) canvas,
+.tk-photo:not(.tk-expanded) .tk-status {
+  display: none;
 }
 .tk-photo strong {
   font-size: 15px;
@@ -746,46 +758,42 @@
   height: 50%;
   background: linear-gradient(transparent, #0003);
 }
-/* Blend progressively stronger samples under the captions, starting at mid-height. */
-.tk-fog {
-  display: none;
+/* The expanded cover has a separate scrim for the status icons only. */
+.tk-photo.tk-expanded {
+  width: min(100%, 222px);
+  aspect-ratio: 1.5;
+  padding-bottom: clamp(12px, 4cqw, 22px);
 }
-.tk-progressive .tk-fog {
-  display: block;
+.try .tk-photo.tk-expanded {
+  width: min(100%, max(222px, 110cqw - 103px));
+}
+.tk-expanded strong {
+  font-size: clamp(18px, 5.5cqw, 26px);
+}
+.tk-expanded .tk-status {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  -webkit-backdrop-filter: blur(var(--radius));
-  backdrop-filter: blur(var(--radius));
-  -webkit-mask-image: linear-gradient(transparent var(--start), black var(--end));
-  mask-image: linear-gradient(transparent var(--start), black var(--end));
+  inset: 0 0 auto;
+  height: 22%;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 6px 13px 0;
+  background: linear-gradient(rgb(0 0 0 / 68%), transparent);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 650;
 }
-.tk-fog:nth-child(1) {
-  --radius: 2px;
-  --start: 50%;
-  --end: 56%;
+.tk-status .icon {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
 }
-.tk-fog:nth-child(2) {
-  --radius: 5px;
-  --start: 55%;
-  --end: 65%;
-}
-.tk-fog:nth-child(3) {
-  --radius: 10px;
-  --start: 63%;
-  --end: 80%;
-}
-.tk-fog:nth-child(4) {
-  --radius: 16px;
-  --start: 79%;
-  --end: 100%;
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .tk-progressive .tk-fog {
-    background: var(--cover) center / cover;
-    filter: blur(var(--radius));
-  }
+.tk-status b {
+  padding: 0 4px;
+  border-radius: 7px;
+  color: #25262a;
+  background: white;
+  font-size: 9px;
 }
 :is(.demo-tk-related, .demo-tk-round) .tk-panel {
   box-shadow: var(--tk-depth);
