@@ -72,6 +72,13 @@ SESL9 通用色值适合用作主题默认值。颜色按用途命名，取色�
 
 OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深色叠色 82%，弹窗 32dp 模糊、浅色叠色 84%、深色叠色 86%。这些是社区实现参数。对图像封面单独校验白字可读性，边缘渐隐、整窗变暗和药丸内部叠色分别测量。[OneCompose 参数][OneCompose 参数]
 
+### 图片磁贴的两种处理
+
+[图片磁贴](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/tk-tile)在同一张照片上保留相同的裁切、标题和数量。切换下方选项，观察白字背后的纹理。
+
+- **黑色渐变**沿用 [ImageTileView](https://github.com/Revilo-Dev/OneUI9-Toolkit/blob/d4043aa19f4ebb014372ac96924df225fc747d09/lib/src/main/java/dev/oneuiproject/oneui/widget/ImageTileView.java#L44-L73) 的做法。底部 82dp 从透明渐变到约 73% 黑色，照片细节保持清晰。
+- **相册式模糊**参考 [VideoLib 的文件夹封面](https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/FolderCoverImage.kt#L27-L62)。照片上半部保持清晰，下半部的模糊强度从 0% 增至 100%，[模糊半径上限为 20dp](https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/components/LibraryPillSurface.kt#L29-L34)。黑色遮罩向底边渐增至 20%，不加白色蒙层。标题和数量绘制在模糊层上方。网页使用四层带渐变遮罩的模糊近似这一过程。
+
 ## 4. 导航药丸和快速滚动条
 
 - **底部导航。** 两份社区资料均给出可见高度 56dp、距底部安全区 8dp、选中层上下各缩进 4dp，内层高 48dp。SESL9 图文模式的图标为 24dp、标签 10sp，单项宽度资源为 56–96dp，悬浮导航最大宽度 430dp。纯文字模式有独立的 18sp 文本资源。[导航尺寸][导航尺寸] · [导航观察][导航观察] · [OneCompose 参数][OneCompose 参数]
@@ -101,6 +108,12 @@ OneCompose 的参考起点是悬浮表面 26dp 模糊、浅色叠色 85%、深�
 | 开关 | 滑块沿轨道水平滑动，轨道颜色同步过渡。网页示例使用 300ms 和 `cubic-bezier(0.22, 0.25, 0, 1)`，整行和轨道不做按压缩放。快速连点时从当前位置反向。[滑块动画][切换] · [缓动曲线][开关曲线] |
 | 更多菜单 | 进入时从约 80% 放大至 100%，缩放 350ms，透明度 200ms。退出时缩回约 80% 并淡出，两者均为 200ms。[进入][菜单进入] · [退出][菜单离开] |
 | 进入与返回子页 | 两份社区资料均给出进入 450ms、返回 400ms。进入曲线为 `(0.22, 0.5, 0, 1)`，返回为 `(0.22, 0.25, 0, 1)`。旧页位移有固定 120dp 和窗口宽度三分之一两种实现，在 360dp 窗口下恰好相同。换宽屏再比较。[导航转场][导航转场] · [动效观察][动效观察] |
+
+### 胶囊滑动条的按压反馈
+
+[胶囊滑动条](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/tk-thick)和[滑动条对照](https://boogiepop-13.github.io/OneUI9-Atlas/#/sliders)共用两种预览。横向亮度的可见轨道高 52dp，竖向音量的可见轨道宽 68dp。点三点可切换图标、数值和 80% 警示区。每种预览单独保存本次操作的数值。
+
+图鉴补充了按住放大的效果。按下后用 150ms 放大至 105%，轨道、图标、数值和三点一起缩放。松手或取消触摸后用 250ms 回弹，周围内容保持原位。系统开启减少动态效果时仍可拖动调值，胶囊保持原尺寸。
 
 ## 6. 资料入口和选用方法
 

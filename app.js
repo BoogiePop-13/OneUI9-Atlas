@@ -533,7 +533,7 @@ function showDetail(entry) {
       ${entry.lib ? `<p class="core-origin">${entry.origin} · ${coreRepos[entry.lib].split('/')[0]}<br>${entry.native ? '此项需在原生环境中体验。' : '网页模拟，参数来自对应实现或标注的示例设置。'}</p>` : ''}
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
-      ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验 ${sliderVariants.length} 种滑动条${icon('arrow-right')}</a>` : ''}
+      ${['slider', 'tk-thick'].includes(entry.id) ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验 ${sliderVariants.length} 种滑动条${icon('arrow-right')}</a>` : ''}
       ${entry.id === 'press' ? `<a class="related-libraries" href="#/item/settings">${icon('settings')}对比设置行的灰色波纹和整行灰阶${icon('arrow-right')}</a>` : ''}
       <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
       <a class="related-libraries" href="#/libraries/${entry.id}">${icon('folder')}查看${entry.name}${entry.lib ? '的来源项目' : '的不同实现'}${icon('arrow-right')}</a>

@@ -322,6 +322,7 @@
   --warning-area: #f4c2c0;
 }
 .thick-sample .mix-rail {
+  anchor-scope: --brightness-trigger, --volume-trigger;
   height: 64px;
   border-radius: 40px;
 }

@@ -30,6 +30,7 @@ const sliderVariants = [
   {
     id: 'thick-brightness',
     name: '横向胶囊 · 亮度',
+    tab: '横向亮度',
     description: '轨道高 52dp，点右端的三点可调整显示。',
     value: 58,
     source: '粗胶囊滑动条',
@@ -39,6 +40,7 @@ const sliderVariants = [
   {
     id: 'thick-volume',
     name: '竖向胶囊 · 音量',
+    tab: '竖向音量',
     description: '轨道宽 68dp，从底部向上填充。',
     value: 64,
     source: '粗胶囊滑动条',
@@ -84,29 +86,32 @@ const sliderVariants = [
   },
 ];
 
-function thickSlider({ id, name, description, value, source, icon: glyph, vertical }) {
-  return `<section class="slide-sample thick-sample ${vertical ? 'thick-vertical' : 'thick-horizontal'}" data-slider="${id}">
-    <div class="sample-head"><h2>${name}</h2></div>
+// The comparison, a gallery card and its open detail can coexist in the same document.
+let capsuleSerial = 0;
+function thickSlider({ id, name, description, value, source, icon: glyph, vertical }, embedded = false) {
+  const key = embedded ? `${id}-${++capsuleSerial}` : id;
+  return `<section class="slide-sample thick-sample ${vertical ? 'thick-vertical' : 'thick-horizontal'}" data-slider="${id}" aria-label="${name}">
+    ${embedded ? '' : `<div class="sample-head"><h2>${name}</h2></div>`}
     <div class="mix-controls">
       <div class="mix-rail">
         <div class="mix-track">
           <div class="mix-fill"></div>
           ${icon(glyph)}
-          <output for="mix-${id}"></output>
+          <output for="mix-${key}"></output>
         </div>
-        <input type="range" id="mix-${id}" aria-label="${name}" min="0" max="100" value="${value}"
+        <input type="range" id="mix-${key}" aria-label="${name}" min="0" max="100" value="${value}"
           aria-orientation="${vertical ? 'vertical' : 'horizontal'}">
-        <button type="button" class="thick-more" aria-label="${name}选项" popovertarget="options-${id}">
+        <button type="button" class="thick-more no-recoil" aria-label="${name}选项" popovertarget="options-${key}">
           ${icon('ellipsis-vertical')}
         </button>
-        <div id="options-${id}" class="thick-options" popover>
+        <div id="options-${key}" class="thick-options" popover>
           <label>显示图标<input type="checkbox" name="glyph" checked></label>
           <label>显示数值<input type="checkbox" name="number" checked></label>
           <label>80% 警示区<input type="checkbox" name="warning"></label>
         </div>
       </div>
     </div>
-    <div class="sample-caption"><p>${description}</p>${external(sources[source].url, 'OneUIThickSlider')}</div>
+    ${embedded ? '' : `<div class="sample-caption"><p>${description}</p>${external(sources[source].url, 'OneUIThickSlider')}</div>`}
   </section>`;
 }
 
@@ -211,7 +216,9 @@ function setupComparison(root) {
     });
     draw(input);
   }
-  root.querySelector('[data-reset-mix]').onclick = () => {
+  const reset = root.querySelector('[data-reset-mix]');
+  if (!reset) return;
+  reset.onclick = () => {
     for (const option of root.querySelectorAll('.thick-options input')) option.checked = option.defaultChecked;
     for (const input of inputs) {
       input.value = input.defaultValue;

@@ -1,7 +1,7 @@
 // Interactive browser approximations of the public components in the pinned community toolkit.
 const tkMore = (() => {
   const items = [];
-  function add(id, group, name, en, classes, params, hint, note, mount) {
+  function add(id, group, name, en, classes, params, hint, note, mount, refs = []) {
     const [origin, ...extra] = classes.split(' ');
     const [dir, first] = origin.includes('/') ? origin.split('/') : ['widget', origin];
     const file = `lib/src/main/java/dev/oneuiproject/oneui/${dir}/${first}.java`;
@@ -15,6 +15,7 @@ const tkMore = (() => {
       try: hint,
       note,
       file,
+      refs,
       mount,
     });
   }
@@ -591,15 +592,30 @@ const tkMore = (() => {
   add(
     'thick',
     input,
-    '宽轨音量胶囊',
+    '胶囊滑动条',
     'Thick slider',
     'OneUIThickSlider',
-    { 默认值: '30', 范围: '0 – 100', 图标: '28dp' },
-    '切换横竖方向和警示区，点更多切换数值。完整样例见滑动条对照。',
-    '本卡是紧凑交互版，图标和菜单移到滑杆上方。详细版保留轨道内的图标和三点按钮。',
+    {
+      横向亮度轨道高度: '52dp',
+      竖向音量轨道宽度: '68dp',
+      范围: '0 – 100',
+      图标: '28dp',
+      '按住放大 · 图鉴补充': '105%',
+      '放大 / 回弹 · 图鉴补充': '150ms / 250ms',
+    },
+    '切换横向亮度和竖向音量。按住胶囊拖动，松手看回弹。点三点可以控制图标、数值和警示区。',
+    '两个胶囊与「滑动条对照」共用同一实现，各自记住本次预览的数值和选项。整体放大是图鉴补充的交互示例。紧凑版把图标和数值移到轨道外。',
     (el) => {
-      meter(el, 'thick');
-      el.insertAdjacentHTML('beforeend', '<a href="#/sliders">对照完整滑动条</a>');
+      el.classList.replace('more-tk', 'tk-capsules');
+      const controls = sliderVariants.filter((item) => item.thick);
+      el.innerHTML =
+        controls.map((item) => thickSlider(item, true)).join('') +
+        '<div class="more-tk"></div>' +
+        tabs([...controls.map((item) => item.tab), '紧凑版']);
+      meter(Q(el, '.more-tk'), 'thick');
+      const samples = all(el, '.slide-sample, .more-tk');
+      choose(el, (index) => samples.forEach((sample, i) => (sample.hidden = index !== i)));
+      setupComparison(el);
     },
   );
   add(
@@ -670,14 +686,30 @@ const tkMore = (() => {
     '渐变图片磁贴',
     'Image tile',
     'ImageTileView',
-    { 默认圆角: '18dp', 底部渐暗: '82dp', 文字底距: '10dp' },
-    '点击封面切换图片和渐变占位。',
-    '封面居中裁剪，文字下方保留黑色渐变，图片来自本站。',
-    (el) => {
-      el.innerHTML = B('<strong>湖边散步</strong><small>12 张照片</small>', 'tk-photo', 'aria-pressed="false"');
-      const key = Q(el, 'button');
-      key.onclick = () => key.setAttribute('aria-pressed', key.classList.toggle('tk-blank'));
+    {
+      默认圆角: '18dp',
+      文字底距: '10dp',
+      'Toolkit · 渐暗高度': '82dp',
+      'Toolkit · 黑色遮罩': '0% → 73%',
+      '视频库 · 模糊范围': '下半幅',
+      '视频库 · 模糊半径上限': '20dp',
+      '视频库 · 黑色遮罩': '0% → 20%',
     },
+    '在同一张封面上切换两种效果，留意标题后面的湖面。点封面可切换渐变占位。',
+    '「黑色渐变」来自 Toolkit 的 ImageTileView，保留照片细节。「相册式模糊」参考视频库的文件夹封面。网页用多层渐进模糊模拟图库效果，从画面中线向下逐渐柔化背景，最后叠加浅黑渐变。标题和数量始终清晰。',
+    (el) => {
+      const layers = '<span class="tk-fog" aria-hidden="true"></span>'.repeat(4);
+      el.innerHTML =
+        B(
+          layers + '<strong>湖边散步</strong><small>12 张照片</small>',
+          'tk-photo',
+          'aria-pressed="false" aria-label="湖边散步，12 张照片，切换渐变占位"',
+        ) + tabs(['黑色渐变', '相册式模糊']);
+      const cover = Q(el, '.tk-photo');
+      cover.onclick = () => cover.setAttribute('aria-pressed', cover.classList.toggle('tk-blank'));
+      choose(el, (i) => cover.classList.toggle('tk-progressive', i === 1), 1);
+    },
+    ['视频库封面', '视频库模糊'],
   );
   add(
     'related',

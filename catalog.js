@@ -12,6 +12,16 @@ const sources = {
     name: '对话框的使用场景',
     url: 'https://developer.samsung.com/one-ui/comp/dialog.html',
   },
+  视频库封面: {
+    type: '社区',
+    name: 'VideoLib · 封面渐进模糊',
+    url: 'https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/FolderCoverImage.kt#L27-L62',
+  },
+  视频库模糊: {
+    type: '社区',
+    name: 'VideoLib · 模糊半径与叠色',
+    url: 'https://github.com/BoogiePop-13/VideoLib/blob/a0cb7da51bdb99688bccd106763a074702a9804a/app/src/main/java/com/local/videolib/ui/components/LibraryPillSurface.kt#L29-L34',
+  },
   视觉层级: {
     type: '三星',
     name: '模糊与层次',
