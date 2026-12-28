@@ -27,14 +27,40 @@
 .refs small {
   max-width: 105px;
 }
-@media (max-width: 690px) {
+.core-filter .platforms {
+  display: grid;
+  max-width: 100%;
+  grid-template-columns: repeat(6, auto);
+}
+.core-filter .platforms button {
+  white-space: nowrap;
+}
+@media (max-width: 1130px) {
   .core-filter .platforms {
-    flex-wrap: wrap;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .core-filter .platforms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .core-filter .platforms button {
-    font-size: 12px;
-    min-width: 45%;
+    font-size: clamp(12px, 3.4vw, 14px);
   }
+}
+.supp-demo {
+  width: min(88%, 338px);
+  position: relative;
+  font-size: 14px;
+  line-height: 1.4;
+  user-select: none;
+}
+.card .stage:has(.supp-demo) {
+  min-height: 220px;
+}
+.modal-content:has(.supp-demo) .info .refs a {
+  overflow-wrap: anywhere;
 }
 .spec {
   width: min(88%, 338px);

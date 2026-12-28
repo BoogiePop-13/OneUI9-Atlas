@@ -39,13 +39,13 @@
 .stage [role='switch'] {
   -webkit-tap-highlight-color: transparent;
 }
-.stage button:not(.compact, [role='switch']) {
+.stage button:not(.compact, .no-recoil, [role='switch']) {
   transition:
     scale calc(0.35s * var(--speed)) var(--ease),
     background-color 0.2s,
     color 0.2s;
 }
-.stage button:not(.compact, [role='switch']):active {
+.stage button:not(.compact, .no-recoil, [role='switch']):active {
   scale: 0.96;
   transition-duration: calc(0.1s * var(--speed));
 }

@@ -1,0 +1,697 @@
+/* Nessuno6 / oneui-design-skill. Keep all material and motion choices local. */
+.stage:has(> .supp-skill) {
+  background: #f3f3f5;
+  color: #010102;
+}
+[data-theme='dark'] .stage:has(> .supp-skill) {
+  background: #010102;
+  color: #fcfcff;
+}
+.stage .supp-skill {
+  --sk-surface: #fcfcff;
+  --sk-sub: #636368;
+  --sk-rule: #00000014;
+  --sk-container: #e4e4e7;
+  --sk-track: #a3a3a7;
+  --sk-selected: #00000021;
+  --sk-strong: #00000056;
+  --sk-fill: #fcfcffcc;
+  --sk-shadow: inset 0 0 0 1px #0000000d, 0 4px 28px #0000000f, 0 1px 4px #0000000a;
+  cursor: default;
+}
+[data-theme='dark'] .stage .supp-skill {
+  --sk-surface: #17171a;
+  --sk-sub: #b8b8bf;
+  --sk-rule: #ffffff1a;
+  --sk-container: #3a3a3d;
+  --sk-track: #4d4d52;
+  --sk-selected: #ffffff3d;
+  --sk-strong: #ffffff9f;
+  --sk-fill: linear-gradient(#ffffff1a, #ffffff1a), #3a3a3dcc;
+  --sk-shadow: inset 0 1px 0 #ffffff1f;
+}
+.supp-skill .sk-card {
+  background: var(--sk-surface);
+  border-radius: 26px;
+  overflow: hidden;
+}
+.supp-skill .sk-frost {
+  background: var(--sk-fill);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: var(--sk-shadow);
+}
+.supp-skill .sk-frost.sk-solid {
+  background: color-mix(in srgb, var(--sk-surface) 92%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .supp-skill .sk-frost {
+    background: color-mix(in srgb, var(--sk-surface) 92%, transparent);
+  }
+}
+.stage:is(.demo-skill-header, .demo-skill-navigation, .demo-skill-search, .demo-skill-dialog, .demo-skill-glass)
+  .supp-skill {
+  position: absolute;
+  inset: 0;
+  width: auto;
+}
+
+/* Upper crop of a virtual 720dp phone. */
+.demo-skill-header .supp-skill {
+  --sk-unit: clamp(0.53px, 0.18cqw, 0.72px);
+}
+.supp-skill .sk-scroll {
+  height: 100%;
+  padding: 0 10px 40px;
+  scrollbar-width: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  cursor: grab;
+}
+.supp-skill .sk-scroll:active {
+  cursor: grabbing;
+}
+.supp-skill .sk-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.supp-skill .sk-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(250.56 * var(--sk-unit));
+  --fold: 0;
+}
+.supp-skill .sk-title {
+  font-size: calc(32 * var(--sk-unit));
+  font-weight: 700;
+  opacity: calc(1 - 1.6 * var(--fold));
+  transform: scale(calc(1 - 0.4 * var(--fold)));
+}
+.supp-skill .sk-tools {
+  display: flex;
+  align-items: center;
+  position: absolute;
+}
+.supp-skill .sk-hero .sk-tools {
+  height: calc(64 * var(--sk-unit));
+  right: 2px;
+  bottom: 0;
+  opacity: calc(1 - var(--fold));
+}
+.supp-skill .sk-tools button,
+.supp-skill .sk-up {
+  display: grid;
+  place-items: center;
+  width: max(28px, calc(40 * var(--sk-unit)));
+  height: max(28px, calc(40 * var(--sk-unit)));
+  border-radius: 50%;
+}
+.supp-skill :is(.sk-tools, .sk-up) .icon {
+  width: 18px;
+  height: 18px;
+}
+.supp-skill .sk-pin {
+  top: 8px;
+  right: 10px;
+  padding: 0 4px;
+  height: max(34px, calc(48 * var(--sk-unit)));
+  opacity: 0;
+}
+.supp-skill .sk-up {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  translate: -50%;
+}
+.supp-skill .sk-up .icon {
+  transform: rotate(90deg);
+}
+.supp-skill .sk-list {
+  border-radius: calc(26 * var(--sk-unit));
+  background: var(--sk-surface);
+}
+.supp-skill .sk-list > div,
+.supp-skill .sk-files > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  min-height: max(36px, calc(56 * var(--sk-unit, 0.7px)));
+}
+.supp-skill .sk-list .icon,
+.supp-skill .sk-files .icon {
+  color: var(--active-ink);
+  width: 17px;
+  height: 17px;
+}
+
+/* No press scaling or ripple on switches, including the split settings control. */
+.supp-skill .sk-switches button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  height: 60px;
+  padding: 0 18px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.supp-skill .sk-switches button + button {
+  border-top: 1px solid var(--sk-rule);
+}
+.supp-skill .sk-switches .icon {
+  color: var(--active-ink);
+}
+.supp-skill .sk-track {
+  flex: none;
+  display: block;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 999px;
+  margin-left: auto;
+  background: var(--sk-track);
+  transition: background-color calc(250ms * var(--speed)) var(--ease);
+}
+.supp-skill .sk-track::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfcff;
+  transition: transform calc(250ms * var(--speed)) var(--ease);
+}
+.supp-skill [aria-checked='true'] .sk-track {
+  background: var(--accent);
+}
+.supp-skill [aria-checked='true'] .sk-track::before {
+  transform: translateX(20px);
+}
+
+/* Nav indicator is local to each tab. It never traverses the middle tab. */
+.supp-skill .sk-nav-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 14px 0 20px;
+}
+.supp-skill .sk-nav-heading b {
+  font-size: 17px;
+}
+.supp-skill .sk-nav-heading button {
+  color: var(--active-ink);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 24px;
+}
+.supp-skill .sk-nav-heading button[aria-pressed='true'] {
+  background: var(--sk-selected);
+}
+.supp-skill .sk-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 0 8px;
+}
+.supp-skill .sk-photos i {
+  aspect-ratio: 1.24;
+  border-radius: 9px;
+}
+.supp-skill .sk-photos.sk-albums {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.supp-skill .sk-albums i {
+  border-radius: 17px;
+}
+.supp-skill .sk-shot-0 {
+  background: url('assets/lake.jpg') center / cover;
+}
+.supp-skill .sk-shot-1 {
+  background:
+    linear-gradient(150deg, transparent 56%, #6f4762 57%),
+    linear-gradient(201deg, transparent 60%, #c87683 61%),
+    radial-gradient(circle at 68% 47%, #fff1c2 11%, transparent 12%), linear-gradient(#e78989, #ffe49a);
+}
+.supp-skill .sk-shot-2 {
+  background:
+    linear-gradient(29deg, #185f75 35%, transparent 36%),
+    linear-gradient(140deg, #c8eeee 33%, #56b4bd 34%, #205982);
+}
+.supp-skill .sk-shot-3 {
+  background:
+    linear-gradient(176deg, #20234636, #4b258baa),
+    url('assets/lake.jpg') left 60% / 200%;
+}
+.supp-skill .sk-shot-4 {
+  background:
+    linear-gradient(63deg, #db9541 40%, transparent 41%), linear-gradient(122deg, #ffcb64 61%, #e86242 62%);
+}
+.supp-skill .sk-shot-5 {
+  background: url('assets/lake.jpg') right 70% / 210%;
+}
+.supp-skill .sk-nav {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 8px;
+  height: 56px;
+  padding: 4px;
+}
+.supp-skill .sk-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(75px, 29cqw);
+  height: 48px;
+  font-size: 10px;
+  gap: 2px;
+  line-height: 13px;
+  border-radius: 999px;
+}
+.supp-skill .sk-nav .icon {
+  width: 24px;
+  height: 24px;
+}
+.supp-skill.sk-only .sk-nav button {
+  width: 58px;
+}
+.supp-skill.sk-only .sk-nav span {
+  display: none;
+}
+.supp-skill .sk-nav button[aria-pressed='true'] {
+  background: var(--sk-selected);
+  font-weight: 700;
+  animation: sk-nav-pulse calc(350ms * var(--speed)) var(--ease);
+}
+@keyframes sk-nav-pulse {
+  from {
+    background: var(--sk-strong);
+    transform: scale(0.96);
+  }
+  to {
+    background: var(--sk-selected);
+    transform: scale(1);
+  }
+}
+
+/* Independent destinations for the left and right side of one setting. */
+.supp-skill .sk-prefs > div,
+.supp-skill .sk-enter,
+.supp-skill .sk-detail button,
+.supp-skill .sk-detail > div:first-child {
+  display: flex;
+  align-items: center;
+}
+.supp-skill .sk-prefs > div {
+  position: relative;
+}
+.supp-skill .sk-prefs > div + div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 60px;
+  right: 16px;
+  height: 1px;
+  background: var(--sk-rule);
+}
+.supp-skill .sk-enter {
+  flex: 1;
+  text-align: left;
+  gap: 16px;
+  padding: 0 0 0 16px;
+  height: 68px;
+  font-size: clamp(14px, 5cqw, 17px);
+  transition: scale calc(350ms * var(--speed)) var(--ease);
+}
+.supp-skill .sk-enter:active {
+  scale: 0.99;
+  background: var(--sk-rule);
+  transition-duration: 100ms;
+}
+.supp-skill .sk-enter small {
+  display: block;
+  color: var(--active-ink);
+  font-size: 13px;
+}
+.supp-skill .sk-badge {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: none;
+  color: white;
+}
+.supp-skill .sk-badge .icon {
+  width: 18px;
+  height: 18px;
+}
+.supp-skill .sk-prefs [role='switch'] {
+  padding: 16px;
+  position: relative;
+}
+.supp-skill .sk-prefs [role='switch']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 10px);
+  background: var(--sk-rule);
+  width: 1px;
+  height: 20px;
+}
+.supp-skill .sk-detail > div:first-child {
+  gap: 4px;
+  height: 44px;
+}
+.supp-skill .sk-detail .sk-chevron-left {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+.supp-skill .sk-detail .sk-card button {
+  justify-content: space-between;
+  padding: 0 18px;
+  width: 100%;
+  height: 50px;
+}
+.supp-skill .sk-detail [aria-pressed='false'] .icon {
+  visibility: hidden;
+}
+.supp-skill .sk-detail [aria-pressed='true'] {
+  color: var(--active-ink);
+  font-weight: 600;
+}
+/* Search pill and keyboard-friendly file filtering. */
+.supp-skill .sk-files {
+  position: absolute;
+  inset: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px;
+  background: var(--sk-surface);
+  scrollbar-width: none;
+  padding-bottom: 55px;
+  transition: top calc(350ms * var(--speed)) var(--ease);
+}
+.supp-skill .sk-field {
+  position: absolute;
+  top: calc(100% - 54px);
+  left: 18%;
+  width: 64%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 16px;
+  color: var(--sk-sub);
+  cursor: text;
+  transition:
+    top calc(350ms * var(--speed)) var(--ease),
+    left calc(350ms * var(--speed)) var(--ease),
+    width calc(350ms * var(--speed)) var(--ease);
+}
+.stage .supp-skill .sk-field input[type='search'] {
+  padding: 0;
+  font-size: 16px;
+  color: var(--text);
+}
+.supp-skill .sk-field .icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.supp-skill .sk-field input::-webkit-search-cancel-button {
+  display: none;
+}
+.supp-skill .sk-field button {
+  display: none;
+}
+.supp-skill.sk-open .sk-field {
+  top: 10px;
+  left: 4%;
+  width: 92%;
+}
+.supp-skill.sk-open .sk-field:focus-within {
+  outline: 2px solid var(--accent);
+}
+.supp-skill.sk-open .sk-field button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+.supp-skill.sk-open .sk-files {
+  top: 66px;
+  padding-bottom: 0;
+}
+
+/* Dismissible suggestion with a replayable result. */
+.supp-skill .sk-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows calc(300ms * var(--speed)) var(--ease),
+    opacity calc(300ms * var(--speed)) var(--ease);
+}
+.supp-skill .sk-fold > div {
+  overflow: hidden;
+}
+.supp-skill .sk-fold[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.supp-skill .sk-tip,
+.supp-skill .sk-undo {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.supp-skill .sk-tip {
+  padding: 28px 20px 20px;
+  position: relative;
+}
+.supp-skill .sk-tip b {
+  font-size: 16px;
+}
+.supp-skill .sk-tip span {
+  font-size: 13px;
+  color: var(--sk-sub);
+}
+.supp-skill .sk-tip .sk-x {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  color: var(--sk-sub);
+}
+.supp-skill .sk-tip .sk-x .icon {
+  width: 18px;
+  height: 18px;
+}
+.supp-skill .sk-tip button:last-child,
+.supp-skill .sk-dialog-back button {
+  min-height: 44px;
+  background: var(--sk-container);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.supp-skill .sk-undo {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  translate: 0 -50%;
+  transition: opacity calc(150ms * var(--speed)) var(--ease) calc(150ms * var(--speed));
+}
+.supp-skill .sk-undo[inert] {
+  opacity: 0;
+  transition: none;
+  pointer-events: none;
+}
+.supp-skill .sk-undo button {
+  font-weight: 600;
+  color: var(--active-ink);
+  padding: 9px 12px;
+}
+
+/* Local preview only, the host Atlas detail dialog remains accessible. */
+.supp-skill .sk-dialog-back,
+.supp-skill .sk-dialog-dim {
+  position: absolute;
+  inset: 0;
+}
+.supp-skill .sk-dialog-back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background:
+    linear-gradient(#13132412, #090b2d66),
+    url('assets/lake.jpg') center / cover;
+}
+.supp-skill .sk-dialog-back b {
+  font-size: 21px;
+  color: white;
+  text-shadow: 0 1px 3px #0008;
+}
+.supp-skill .sk-dialog-back button {
+  background: var(--sk-surface);
+}
+.supp-skill .sk-dialog-dim {
+  pointer-events: none;
+  opacity: 0;
+  background: #0000000d;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  transition: opacity calc(100ms * var(--speed));
+}
+.supp-skill .sk-dialog-back[inert] + .sk-dialog-dim {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: calc(150ms * var(--speed));
+}
+.supp-skill .sk-dialog {
+  width: min(338px, calc(100% - 24px));
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 12px;
+  gap: 8px;
+  transition:
+    opacity calc(150ms * var(--speed)),
+    transform calc(300ms * var(--speed)) cubic-bezier(0.17, 0.17, 0.2, 1);
+}
+.supp-skill .sk-dialog[inert] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity calc(100ms * var(--speed)),
+    transform calc(300ms * var(--speed)) cubic-bezier(0.4, 0, 1, 1);
+}
+.supp-skill .sk-dialog b {
+  font-size: 19px;
+}
+.supp-skill .sk-dialog span {
+  font-size: 15px;
+  color: var(--sk-sub);
+}
+.supp-skill .sk-dialog > div {
+  display: flex;
+  margin-top: 6px;
+}
+.supp-skill .sk-dialog button {
+  flex: 1;
+  height: 44px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.supp-skill .sk-dialog button:last-child {
+  color: #d53136;
+}
+[data-theme='dark'] .supp-skill .sk-dialog button:last-child {
+  color: #ff8787;
+}
+
+/* The lens keeps a normalized position as the preview is resized. */
+.demo-skill-glass .supp-skill {
+  background: url('assets/lake.jpg') center / cover;
+}
+.supp-skill .sk-material {
+  display: flex;
+  width: max-content;
+  gap: 2px;
+  margin: 12px auto;
+  background: var(--sk-surface);
+  border-radius: 999px;
+  padding: 4px;
+}
+.supp-skill .sk-material button {
+  color: var(--sk-sub);
+  font-size: 13px;
+  border-radius: 999px;
+  font-weight: 500;
+  padding: 0 15px;
+  height: 32px;
+}
+.supp-skill .sk-material button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--sk-selected);
+  font-weight: 600;
+}
+.supp-skill .sk-area {
+  position: absolute;
+  inset: 60px 10px 12px;
+}
+.supp-skill .sk-lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 152px;
+  height: 52px;
+  gap: 10px;
+  touch-action: none;
+  cursor: grab;
+  font-size: 16px;
+  font-weight: 600;
+}
+.supp-skill .sk-lens:active {
+  cursor: grabbing;
+}
+.supp-skill .sk-lens .icon {
+  color: var(--active-ink);
+}
+@container (width < 280px) {
+  .supp-skill .sk-prefs [role='switch'] {
+    padding-inline: 10px;
+  }
+  .supp-skill .sk-enter {
+    gap: 10px;
+    padding-left: 12px;
+  }
+  .supp-skill .sk-enter small {
+    font-size: 12px;
+  }
+  .supp-skill .sk-switches button {
+    padding: 0 13px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .supp-skill .sk-tip b {
+    font-size: 14px;
+  }
+  .supp-skill .sk-dialog {
+    padding: 18px 18px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .supp-skill * {
+    transition-delay: 0s;
+  }
+}

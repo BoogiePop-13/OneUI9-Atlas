@@ -15,7 +15,7 @@ const guideUrl = 'https://github.com/BoogiePop-13/OneUI9-Atlas/blob/main/docs/gu
 const pages = {
   home: ['组件总览', 'layout-grid'],
   favorites: ['我的收藏', 'bookmark'],
-  core: ['核心库示例', 'app-window'],
+  core: ['各个库示例', 'app-window'],
   icons: ['图标库', 'image'],
   sliders: ['滑动条对照', 'volume-2'],
   ...categories,
@@ -136,6 +136,8 @@ function matchEntry(entry, search) {
     entry.en,
     entry.origin,
     entry.lib && coreRepos[entry.lib],
+    entry.lib && coreLabels[entry.lib],
+    entry.topic && catalog.find((item) => item.id === entry.topic)?.name,
     entry.note,
     entry.try,
     categories[entry.category][0],
@@ -221,11 +223,11 @@ function render() {
 
 let coreFilter = '';
 function coreFilterBar() {
-  return `<div class="core-filter"><div class="platforms" role="group" aria-label="按核心库筛选">
-    ${Object.entries({ '': '全部', ax: 'SESL9 AndroidX', mat: 'SESL9 Material', com: 'OneCompose' })
+  return `<div class="core-filter"><div class="platforms" role="group" aria-label="按来源库筛选">
+    ${Object.entries({ '': '全部', ...coreLabels })
       .map(([id, name]) => `<button data-core="${id}" aria-pressed="${id === coreFilter}">${name}</button>`)
       .join('')}
-  </div><p>按社区源码制作的网页演示。详情中可查看对应文件和参数。</p></div>`;
+  </div><p>点击组件名称，查看参数和参考源码。</p></div>`;
 }
 
 function paramRows(entry) {
@@ -482,13 +484,13 @@ function showDetail(entry) {
       }
       ${
         (!entry.lib && entry.category === 'motion') ||
-        ['menu', 'switch', 'button', 'progress', 'stepped'].includes(entry.id)
+        ['menu', 'switch', 'button', 'progress', 'stepped', 'updated-reveal'].includes(entry.id)
           ? '<button class="speed" aria-pressed="false" data-slow>' + icon('timer') + '慢速播放</button>'
           : ''
       }
     </section>
     <section class="info">
-      ${entry.lib ? `<p class="core-origin">${entry.origin} · ${entry.lib === 'com' ? 'Jetpack Compose' : entry.lib === 'ax' ? 'AndroidX' : 'Material'}<br>网页模拟，参数来自对应实现或标注的示例设置。</p>` : ''}
+      ${entry.lib ? `<p class="core-origin">${coreLabels[entry.lib]} · ${coreRepos[entry.lib].split('/')[0]}<br>网页模拟，参数来自对应实现或标注的示例设置。</p>` : ''}
       <h3>设计参数</h3>${paramRows(entry)}
       <h3>交互说明</h3><p>${entry.note}</p>
       ${entry.id === 'slider' ? `<a class="related-libraries" href="#/sliders">${icon('volume-2')}体验 ${sliderVariants.length} 种滑动条${icon('arrow-right')}</a>` : ''}
@@ -522,7 +524,9 @@ function route() {
     const previous = section;
     section = Object.hasOwn(pages, kind) ? kind : 'home';
     const topic = section === 'libraries' && catalog.some((item) => item.id === id) ? id : '';
-    const changed = previous !== section || libraryTopic !== topic;
+    const filter = section === 'core' && Object.hasOwn(coreRepos, id) ? id : '';
+    const changed = previous !== section || libraryTopic !== topic || coreFilter !== filter;
+    coreFilter = filter;
     const closingGlyph = byId('glyph-sheet').open && section === 'icons' && !id;
     const keepFilters = previous === section && (section === 'libraries' || closingGlyph);
     libraryTopic = topic;
@@ -601,6 +605,7 @@ document.addEventListener('click', (event) => {
   const data = btn.dataset;
   if ('core' in data) {
     coreFilter = data.core;
+    history.replaceState(null, '', coreFilter ? '#/core/' + coreFilter : '#/core');
     render();
     gallery.querySelector('[data-core="' + coreFilter + '"]').focus({ preventScroll: true });
   } else if ('copy' in data) copyValue(data.copy);

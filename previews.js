@@ -445,7 +445,7 @@ function setupHeader(box) {
 }
 
 function setupPreviews(root) {
-  for (const element of root.querySelectorAll('.stage > .spec')) {
+  for (const element of root.querySelectorAll('.stage > :is(.spec, .supp-demo)')) {
     const stage = element.parentElement;
     stage.classList.add('core-demo');
     coreDemos[stage.dataset.demo](element);

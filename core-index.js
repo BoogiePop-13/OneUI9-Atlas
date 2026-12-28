@@ -3,6 +3,15 @@ const coreRepos = {
   ax: 'tribalfs/sesl-androidx',
   mat: 'tribalfs/sesl-material-components-android',
   com: 'fun7772ei/OneCompose',
+  updated: 'DaDevMikey/oneui-design-updated',
+  skill: 'Nessuno6/oneui-design-skill',
+};
+const coreLabels = {
+  ax: 'SESL9 AndroidX',
+  mat: 'SESL9 Material',
+  com: 'OneCompose',
+  updated: 'Design Updated 9.5',
+  skill: 'Design Skill 9',
 };
 const coreEntries = [
   {
@@ -625,6 +634,13 @@ const coreEntries = [
   },
 ];
 
+for (const [lib, demos] of Object.entries({ updated: updatedDemos, skill: skillDemos })) {
+  for (const { mount, ...entry } of demos) {
+    coreEntries.push({ ...entry, lib });
+    coreDemos[entry.id] = mount;
+  }
+}
+
 const motionLibrary = libraries.find((project) => project.repo === coreRepos.com);
 sources.OneMotion = {
   type: '社区',
@@ -634,13 +650,15 @@ sources.OneMotion = {
 for (const { lib, file, symbol, refs = [], ...entry } of coreEntries) {
   const project = libraries.find((item) => item.repo === coreRepos[lib]);
   const key = 'core-' + entry.id;
-  const name = lib === 'com' ? 'OneCompose' : 'SESL9';
+  const sesl = lib === 'ax' || lib === 'mat';
   sources[key] = {
-    type: lib === 'com' ? '社区' : 'SESL9',
+    type: sesl ? 'SESL9' : '社区',
     name: symbol,
     url: `https://github.com/${project.repo}/blob/${project.revision}/${file}`,
   };
   project.files[entry.id] = [entry.name, key];
-  catalog.push({ ...entry, lib, origin: name, refs: [key, ...refs] });
-  panels[entry.id] = () => '<div class="spec"></div>';
+  if (entry.topic) project.files[entry.topic] ??= [entry.name, key];
+  catalog.push({ ...entry, lib, origin: sesl ? 'SESL9' : coreLabels[lib], refs: [key, ...refs] });
+  const classes = lib === 'updated' || lib === 'skill' ? 'supp-demo supp-' + lib : 'spec';
+  panels[entry.id] = () => `<div class="${classes}"></div>`;
 }
