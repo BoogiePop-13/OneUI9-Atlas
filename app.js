@@ -1,0 +1,483 @@
+const byId = (id) => document.getElementById(id);
+const gallery = byId('gallery');
+const rail = byId('rail');
+const panel = byId('detail');
+const query = byId('query');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const accentList = [
+  ['蓝色', '#3478fa', '#245ed5'],
+  ['紫色', '#905bf2', '#7542cc'],
+  ['粉色', '#ed638e', '#c43162'],
+  ['橙色', '#ff913a', '#b94b00'],
+  ['绿色', '#20b789', '#08785c'],
+];
+const guideUrl = 'https://github.com/BoogiePop-13/OneUI9-Atlas/blob/main/docs/guide.md';
+const pages = {
+  home: ['组件总览', 'layout-grid'],
+  favorites: ['我的收藏', 'bookmark'],
+  ...categories,
+  tokens: ['设计参数', 'boxes'],
+  sources: ['参考资料', 'book-open'],
+};
+
+function readPreference(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem('atlas9-' + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function savePreference(key, value) {
+  try {
+    localStorage.setItem('atlas9-' + key, JSON.stringify(value));
+  } catch {
+    notify('浏览器未允许保存偏好，本次操作仅在当前页面生效');
+  }
+}
+const favorites = new Set(readPreference('favorites', []));
+let theme = readPreference('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+let accent = readPreference('accent', 0);
+let layout = readPreference('view', 'grid');
+let section = 'home';
+let lastCard;
+let lastOpener;
+let noticeTimer;
+let visibleNotice;
+
+function notify(text) {
+  clearTimeout(noticeTimer);
+  visibleNotice?.classList.remove('visible');
+  const notice = panel.open ? panel.querySelector('.modal-notice') : byId('notice');
+  visibleNotice = notice;
+  notice.textContent = text;
+  notice.classList.add('visible');
+  noticeTimer = setTimeout(() => notice.classList.remove('visible'), 1900);
+}
+
+function applyAppearance() {
+  document.documentElement.dataset.theme = theme;
+  const active = accentList[accent] || accentList[0];
+  const root = document.documentElement.style;
+  root.setProperty('--accent', active[1]);
+  root.setProperty('--button-ink', accent > 1 ? '#1a1421' : '#fff');
+  root.setProperty(
+    '--active-ink',
+    theme === 'dark' ? `color-mix(in srgb, ${active[1]} 62%, white)` : active[2],
+  );
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111215' : '#ffffff';
+  const toggle = document.querySelector('.theme');
+  toggle.innerHTML = icon(theme === 'light' ? 'moon' : 'sun');
+  toggle.title = theme === 'light' ? '切换深色模式' : '切换浅色模式';
+  toggle.setAttribute('aria-label', toggle.title);
+  document.querySelectorAll('[data-color]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.color) === accent));
+  });
+  document.querySelectorAll('[data-view]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.view === layout));
+  });
+  gallery.classList.toggle('as-list', layout === 'list');
+}
+
+function initialize() {
+  document.querySelectorAll('[data-icon]').forEach((el) => {
+    const name = el.dataset.icon;
+    el.innerHTML =
+      name === 'github' ? '<img src="assets/github.svg" width="21" height="21" alt="">' : icon(name);
+  });
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('kbd').textContent = '⌘ K';
+  const navLink = (key) => `<a href="#/${key === 'home' ? '' : key}" data-page="${key}">${icon(pages[key][1])}
+    ${pages[key][0]}${key === 'favorites' ? '<small id="saved-count"></small>' : ''}</a>`;
+  rail.querySelector('nav').innerHTML =
+    navLink('home') +
+    navLink('favorites') +
+    '<h2>组件分类</h2>' +
+    Object.keys(categories).map(navLink).join('') +
+    '<h2>设计资源</h2>' +
+    navLink('tokens') +
+    navLink('sources');
+  document.querySelector('.accents').innerHTML = accentList
+    .map(
+      ([title, color], i) =>
+        `<button style="--dot:${color}" data-color="${i}" aria-label="${title}强调色" title="${title}">${icon('check')}</button>`,
+    )
+    .join('');
+  applyAppearance();
+  route();
+}
+
+function bookmark(entry) {
+  return `<button class="icon-button bookmark" data-bookmark="${entry.id}" aria-pressed="${favorites.has(entry.id)}"
+    aria-label="收藏${entry.name}">${icon('bookmark')}</button>`;
+}
+
+function galleryCard(entry) {
+  return `<article class="card">
+      ${preview(entry)}
+      <div class="card-info">
+        <a href="#/item/${entry.id}" data-open="${entry.id}">
+          <h2>${entry.name}</h2><span lang="en">${entry.en}</span>
+        </a>
+        ${bookmark(entry)}
+      </div>
+    </article>`;
+}
+
+function matchEntry(entry, search) {
+  const values = [
+    entry.name,
+    entry.en,
+    entry.note,
+    entry.try,
+    categories[entry.category][0],
+    ...entry.refs.flatMap((key) => [sources[key].name, sources[key].type]),
+    ...Object.entries(entry.params).flat(),
+  ];
+  const text = values.join(' ').toLowerCase().replaceAll(' ', '');
+  return search
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .every((key) => text.includes(key));
+}
+
+function render() {
+  const words = query.value.trim();
+  const searching = Boolean(words);
+  document.querySelector('.erase').hidden = !query.value;
+  document.querySelector('kbd').hidden = Boolean(query.value);
+  byId('saved-count').textContent = favorites.size || '';
+  for (const item of rail.querySelectorAll('a[data-page]')) {
+    if (!searching && section === item.dataset.page) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  }
+  const title = searching ? '搜索结果' : pages[section][0];
+  document.querySelector('h1').textContent = title;
+  document.title = title + ' · One UI 9 Atlas';
+  const reference = !searching && ['sources', 'tokens'].includes(section);
+  document.querySelector('.controls').hidden = reference;
+  const entries = catalog.filter((entry) => {
+    if (searching) return matchEntry(entry, words);
+    if (section === 'favorites') return favorites.has(entry.id);
+    return section === 'home' || section === entry.category;
+  });
+  document.querySelector('.total').textContent = reference ? '' : entries.length;
+  gallery.classList.toggle('resources', reference);
+  if (reference) gallery.innerHTML = section === 'tokens' ? tokenPage() : sourcePage();
+  else if (entries.length) {
+    gallery.innerHTML = entries.map(galleryCard).join('');
+    setupPreviews(gallery);
+  } else {
+    gallery.innerHTML = `<div class="empty">${icon(searching ? 'search-x' : 'bookmark')}
+      <h2>${searching ? '没有匹配的组件' : '还没有收藏'}</h2>
+      <p>${searching ? '试试“导航”“颜色”或“26dp”。' : '点组件右下方的书签，方便下次查找。'}</p>
+      <button data-home class="primary">查看全部组件</button></div>`;
+  }
+}
+
+function paramRows(entry) {
+  return Object.entries(entry.params)
+    .map(
+      ([key, value]) =>
+        `<div class="param"><span>${key}</span><button data-copy="${value}" aria-label="复制${key} ${value}">
+      <code>${value}</code>${icon('copy')}</button></div>`,
+    )
+    .join('');
+}
+
+function external(url, label) {
+  return `<a class="external" href="${url}" target="_blank" rel="noopener">${label}${icon('arrow-up-right')}</a>`;
+}
+function sourceLink(key) {
+  const { name, type, url } = sources[key];
+  return external(url, `<small>${type}</small>${name}`);
+}
+function sourcePage() {
+  return `<div class="resource-intro"><p>三星指南提供通用设计原则。精确尺寸与时长标注了所用的 SESL9 开源实现或社区实测。示例由本站独立绘制。</p>
+    ${external(guideUrl, '阅读中文参考手册')}</div>
+    ${['三星', 'SESL9', '社区']
+      .map((type, i) => {
+        const groups = ['三星开发者指南', 'SESL9 组件源码', '社区观察与实现'];
+        const keys = Object.keys(sources).filter((k) => sources[k].type === type);
+        return `<section class="source-block"><h2>${groups[i]}</h2><div>
+        ${keys.map((k) => external(sources[k].url, sources[k].name)).join('')}</div></section>`;
+      })
+      .join('')}
+    <section class="source-block"><h2>组件库与样例</h2><div>
+      ${external('https://github.com/fun7772ei/OneCompose', 'OneCompose')}
+      ${external('https://github.com/Nessuno6/oneui-design-skill', 'One UI 9 设计手册')}
+      ${external('https://github.com/jonrazta89/one-ui-9-showcase', 'One UI 9 示例工程')}
+      ${external('https://github.com/tribalfs/sesl-material-components-android', 'SESL Material')}
+      ${external('https://github.com/tribalfs/sesl-androidx', 'SESL AndroidX')}
+      ${external('https://github.com/rustamsafarovrs/oneui-nav-transitions', 'Compose 页面转场')}
+    </div></section>
+    <p class="credit">演示照片 ${external('https://unsplash.com/photos/zAjdgNXsMeg', 'Luca Bravo / Unsplash')} · 图标 ${external('https://lucide.dev/', 'Lucide')}</p>`;
+}
+
+function tokenPage() {
+  return `<div class="resource-intro"><p>点击数值即可复制。dp 表示密度无关像素，sp 跟随字体缩放，ms 表示毫秒。</p>
+    <button class="primary" data-export>${icon('download')}导出 JSON</button></div>
+    <div class="token-grid">${catalog
+      .map(
+        (entry) => `<section>
+      <h2><a href="#/item/${entry.id}" data-open="${entry.id}">${entry.name}${icon('arrow-up-right')}</a></h2>
+      ${paramRows(entry)}</section>`,
+      )
+      .join('')}</div>`;
+}
+
+function exportTokens() {
+  const exported = catalog.map(({ id, name, en, params, refs }) => ({
+    id,
+    name,
+    en,
+    params,
+    sources: refs.map((key) => sources[key]),
+  }));
+  const data = JSON.stringify({ project: 'One UI 9 Atlas', components: exported }, null, 2);
+  const a = document.createElement('a');
+  a.download = 'one-ui-9-atlas.json';
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function calculateHeight() {
+  const height = panel.querySelector('#win').valueAsNumber;
+  const insets = panel.querySelector('#insets').valueAsNumber;
+  const bands = [
+    [441, 0],
+    [545, 59],
+    [580, 51],
+    [616, 48],
+    [655, 44],
+    [700, 41],
+    [750, 38],
+    [780, 36],
+    [830, 34],
+    [960, 32],
+    [1200, 29],
+    [1400, 25],
+    [1690, 22],
+    [Infinity, 20],
+  ];
+  const ratio = bands.find(([limit]) => height < limit)?.[1];
+  const out = panel.querySelector('.calculator output');
+  if (!Number.isFinite(height + insets) || height <= 0 || insets < 0 || insets >= height) {
+    out.textContent = '请输入有效窗口高度，系统栏应小于窗口。';
+  } else
+    out.textContent = ratio
+      ? `(${height} − ${insets}) × ${ratio}% ≈ ${Number((((height - insets) * ratio) / 100).toFixed(1))} dp`
+      : '此高度默认使用折叠栏';
+}
+
+function showDetail(entry) {
+  document.title = entry.name + ' · One UI 9 Atlas';
+  lastCard = entry;
+  panel.innerHTML = `<div class="modal-title">
+    <div><h2 id="detail-title">${entry.name}</h2><span lang="en">${entry.en}</span></div>
+    ${bookmark(entry)}
+    <button class="icon-button" data-link aria-label="复制组件链接" title="复制组件链接">${icon('link')}</button>
+    <button class="icon-button" data-close aria-label="关闭详情" autofocus>${icon('x')}</button>
+  </div>
+  <div class="modal-content">
+    <section class="try">
+      ${preview(entry)}
+      <p>${entry.try}</p>
+      ${
+        entry.id === 'header'
+          ? `<div class="calculator">
+        <label>窗口高度 dp<input id="win" type="number" value="832" min="1"></label>
+        <label>上下系统栏合计 dp<input id="insets" type="number" value="64" min="0"></label>
+        <output aria-live="polite"></output></div>`
+          : ''
+      }
+      ${
+        entry.category === 'motion' || ['menu', 'switch', 'button'].includes(entry.id)
+          ? '<button class="speed" aria-pressed="false" data-slow>' + icon('timer') + '慢速播放</button>'
+          : ''
+      }
+    </section>
+    <section class="info">
+      <h3>设计参数</h3>${paramRows(entry)}
+      <h3>交互说明</h3><p>${entry.note}</p>
+      <h3>参考来源</h3><div class="refs">${entry.refs.map(sourceLink).join('')}</div>
+    </section>
+  </div><div class="modal-notice" role="status"></div>`;
+  setupPreviews(panel);
+  if (entry.id === 'header') calculateHeight();
+  if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+}
+
+function closeDetails() {
+  if (history.state?.atlasItem) history.back();
+  else {
+    history.replaceState(null, '', '#/');
+    route();
+  }
+}
+
+function route() {
+  const [, kind, id] = location.hash.split('/');
+  const entry = kind === 'item' && catalog.find((item) => item.id === id);
+  if (entry) {
+    if (!gallery.childElementCount) render();
+    showDetail(entry);
+  } else {
+    const returning = panel.open;
+    if (returning) panel.close();
+    section = Object.hasOwn(pages, kind) ? kind : 'home';
+    if (!returning || section === 'favorites' || !lastCard) {
+      if (!returning) query.value = '';
+      render();
+    }
+    if (!returning) window.scrollTo(0, 0);
+    if (returning && lastOpener?.isConnected) lastOpener.focus({ preventScroll: true });
+    document.title = (query.value.trim() ? '搜索结果' : pages[section][0]) + ' · One UI 9 Atlas';
+    lastCard = null;
+  }
+}
+
+async function copyValue(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    notify('已复制');
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    (panel.open ? panel : document.body).append(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    notify(copied ? '已复制' : '复制失败，请手动选择文本');
+  }
+}
+
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  document.querySelector('.scrim').hidden = !open;
+  document.querySelector('.menu-toggle').setAttribute('aria-expanded', String(open));
+  byId('main').inert = open;
+  if (open) rail.querySelector('a').focus();
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target;
+  const btn = target.closest('button');
+  const jump = target.closest('[data-open]');
+  if (jump && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    lastOpener = jump;
+    history.pushState({ atlasItem: true }, '', jump.hash);
+    route();
+    return;
+  }
+  if (target.closest('[data-page],.brand,[data-home]')) {
+    setMenu(false);
+    if (btn?.hasAttribute('data-home')) {
+      query.value = '';
+      location.hash = '#/';
+      render();
+    } else if (target.closest('a').hash === location.hash) {
+      query.value = '';
+      render();
+      window.scrollTo(0, 0);
+    }
+    document.body.classList.remove('search-open');
+    return;
+  }
+  if (target.closest('.scrim')) setMenu(false);
+  if (target === panel) {
+    const b = panel.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom)
+      closeDetails();
+  }
+  if (!btn) {
+    const blank = target.matches('.card .stage, .card .card-info');
+    if (blank) target.closest('.card').querySelector('a').click();
+    return;
+  }
+  const data = btn.dataset;
+  if ('copy' in data) copyValue(data.copy);
+  else if ('link' in data) copyValue(location.href);
+  else if ('close' in data) closeDetails();
+  else if ('export' in data) exportTokens();
+  else if ('slow' in data) {
+    const slow = panel.querySelector('.stage').classList.toggle('slow');
+    btn.setAttribute('aria-pressed', String(slow));
+  } else if (data.act) operatePreview(btn.closest('.stage'), btn);
+  else if (data.bookmark) {
+    const id = data.bookmark;
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    document
+      .querySelectorAll('[data-bookmark="' + id + '"]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(favorites.has(id))));
+    byId('saved-count').textContent = favorites.size || '';
+    notify(favorites.has(id) ? '已添加到我的收藏' : '已移出收藏');
+    savePreference('favorites', [...favorites]);
+    if (section === 'favorites' && !query.value.trim() && !panel.open) render();
+  } else if ('color' in data) {
+    accent = Number(data.color);
+    savePreference('accent', accent);
+    applyAppearance();
+  } else if (data.view) {
+    layout = data.view;
+    savePreference('view', layout);
+    applyAppearance();
+  } else if (btn.matches('.theme')) {
+    theme = theme === 'light' ? 'dark' : 'light';
+    savePreference('theme', theme);
+    applyAppearance();
+  } else if (btn.matches('.erase')) {
+    query.value = '';
+    render();
+    query.focus();
+  } else if (btn.matches('.menu-toggle')) {
+    setMenu(!document.body.classList.contains('menu-open'));
+  } else if (btn.matches('.mobile-search')) {
+    document.body.classList.toggle('search-open');
+    if (document.body.classList.contains('search-open')) query.focus();
+    else {
+      query.value = '';
+      render();
+    }
+  }
+});
+
+query.addEventListener('input', () => {
+  render();
+  window.scrollTo(0, 0);
+});
+panel.addEventListener('input', (e) => {
+  if (e.target.closest('.calculator')) calculateHeight();
+});
+panel.addEventListener('cancel', (e) => {
+  e.preventDefault();
+  closeDetails();
+});
+window.addEventListener('hashchange', route);
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 840) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (panel.open) return;
+  if (event.key === 'Escape') {
+    if (document.body.classList.contains('menu-open')) {
+      setMenu(false);
+      document.querySelector('.menu-toggle').focus();
+    } else if (query === document.activeElement || document.body.classList.contains('search-open')) {
+      query.value = '';
+      query.blur();
+      document.body.classList.remove('search-open');
+      render();
+    }
+  } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    setMenu(false);
+    document.body.classList.add('search-open');
+    query.focus();
+    query.select();
+  }
+});
+initialize();

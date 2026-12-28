@@ -1,0 +1,30 @@
+# One UI 9 Atlas · 交互设计图鉴
+
+在浏览器中操作 18 个界面示例，查找尺寸、配色、动画时间和参考出处。社区独立整理，与三星官方无隶属关系。
+
+[打开图鉴](https://boogiepop-13.github.io/OneUI9-Atlas/) · [中文参考手册](docs/guide.md) · [设计参数](https://boogiepop-13.github.io/OneUI9-Atlas/#/tokens) · [参考资料](https://boogiepop-13.github.io/OneUI9-Atlas/#/sources)
+
+## 使用
+
+- 直接操作卡片中的示例，点击组件名查看详情。可以从详情页复制单个参数或分享当前组件链接。
+- 按 Ctrl K 或 ⌘ K 搜索组件、用途与参数。主题、强调色、显示方式和收藏保存在当前浏览器中。
+- [折叠标题](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/header) 支持输入窗口高度和系统栏尺寸。[页面转场](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/transition) 可以慢速播放。
+- 在设计参数页导出 JSON，保留每个组件的参考链接。示例在网页中按容器适配，标注的 dp、sp 对应 Android 的尺寸和文字单位。
+
+## 资料依据
+
+三星公开指南用于解释布局与交互原则。精确参数主要参考 [SESL9 AndroidX](https://github.com/tribalfs/sesl-androidx)、[SESL9 Material](https://github.com/tribalfs/sesl-material-components-android) 的指定提交，以及 [OneCompose](https://github.com/fun7772ei/OneCompose)、[Nessuno6](https://github.com/Nessuno6/oneui-design-skill) 和 [Compose 页面转场](https://github.com/rustamsafarovrs/oneui-nav-transitions) 等社区资料。数值适用范围及各家测量差异见手册。交互预览用 HTML、CSS 和 JavaScript 独立实现，浏览器效果受字体、设备和渲染方式影响。
+
+## 本地预览与维护
+
+在仓库根目录运行 `python -m http.server 8000`，打开 http://localhost:8000/ 。站点为静态文件，GitHub Pages 从 main 分支根目录发布。
+
+- `catalog.js` 保存组件、参数和资料来源。新增条目时使用稳定的英文 id，标明数据来源及适用场景。
+- `previews.js` 和 `previews.css` 定义交互示例。`app.js` 处理导航、查询、收藏及导出。
+- 更正参数时，请附上可核对的公开链接、版本和测量条件。请在明暗主题及手机宽度下检查新增示例。
+
+## 素材署名
+
+- 湖景照片由 [Luca Bravo](https://unsplash.com/photos/zAjdgNXsMeg) 拍摄，适用 [Unsplash License](https://unsplash.com/license)。
+- 线性图标选自 [Lucide](https://lucide.dev/)，保留[许可及署名](assets/lucide-LICENSE.txt)。
+- GitHub 标记来自 [Simple Icons](https://github.com/simple-icons/simple-icons)，用于链接到本项目仓库。One UI 和 GitHub 的名称与标记归各自权利人所有。

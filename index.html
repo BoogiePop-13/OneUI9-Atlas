@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="One UI 9 中文交互图鉴。试用悬浮导航、折叠标题、开关与弹窗，查阅设计参数和出处。社区整理。"
+    />
+    <title>One UI 9 Atlas · 组件总览</title>
+    <link rel="icon" href="assets/atlas.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="previews.css" />
+    <script src="catalog.js" defer></script>
+    <script src="previews.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <button
+        type="button"
+        class="icon-button mobile menu-toggle"
+        aria-label="展开导航"
+        aria-controls="rail"
+        aria-expanded="false"
+        data-icon="menu"
+      ></button>
+      <a class="brand" href="#/" aria-label="One UI 9 Atlas 首页">
+        <img src="assets/atlas.svg" width="38" height="38" alt="" />
+        <span>One UI <strong>9</strong> <em>Atlas</em></span>
+      </a>
+      <div class="search">
+        <span data-icon="search"></span>
+        <input
+          id="query"
+          type="search"
+          aria-label="搜索组件和设计参数"
+          autocomplete="off"
+          placeholder="搜索组件、参数或关键词"
+        />
+        <kbd>Ctrl K</kbd>
+        <button class="icon-button erase" type="button" aria-label="清空搜索" data-icon="x" hidden></button>
+      </div>
+      <div class="tools">
+        <button
+          class="icon-button mobile mobile-search"
+          type="button"
+          aria-label="打开搜索"
+          data-icon="search"
+        ></button>
+        <button class="icon-button theme" type="button" aria-label="切换深色模式" data-icon="moon"></button>
+        <span class="vertical"></span>
+        <a
+          class="repo"
+          href="https://github.com/BoogiePop-13/OneUI9-Atlas"
+          target="_blank"
+          rel="noopener"
+          aria-label="在 GitHub 查看项目"
+        >
+          <span data-icon="github"></span><span>GitHub</span><span data-icon="arrow-up-right"></span>
+        </a>
+      </div>
+    </header>
+    <div class="shell">
+      <div class="scrim" hidden></div>
+      <aside id="rail">
+        <nav aria-label="图鉴目录"></nav>
+        <footer>One UI 9 Atlas<br />社区整理 · 非官方</footer>
+      </aside>
+      <main id="main">
+        <div class="view-header">
+          <div class="title-row">
+            <h1>组件总览</h1>
+            <span class="total" role="status"></span>
+          </div>
+          <div class="controls">
+            <div class="accents" role="group" aria-label="预览强调色"></div>
+            <span class="vertical"></span>
+            <div class="views" role="group" aria-label="排列方式">
+              <button
+                data-view="grid"
+                class="icon-button"
+                data-icon="layout-grid"
+                aria-label="网格视图"
+              ></button>
+              <button data-view="list" class="icon-button" data-icon="list" aria-label="列表视图"></button>
+            </div>
+          </div>
+        </div>
+        <div id="gallery" class="gallery"></div>
+        <noscript>请开启 JavaScript 体验组件，或阅读<a href="docs/guide.md">文字参考手册</a>。</noscript>
+      </main>
+    </div>
+    <dialog aria-labelledby="detail-title" id="detail"></dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>
