@@ -2,8 +2,8 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f3f5" />
     <meta
       name="description"
       content="One UI 9 中文交互图鉴。试用悬浮导航、折叠标题、开关与弹窗，查阅设计参数和出处。社区整理。"
@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="sliders.css?v=7" />
     <link rel="stylesheet" href="updated-demos.css?v=1" />
     <link rel="stylesheet" href="skill-demos.css?v=1" />
+    <link rel="stylesheet" href="oneui-shell.css?v=1" />
     <script src="catalog.js?v=2" defer></script>
     <script src="previews.js?v=5" defer></script>
     <script src="libraries.js?v=4" defer></script>
@@ -27,22 +28,16 @@
     <script src="sliders.js?v=7" defer></script>
     <script src="icon-vector.js?v=1" defer></script>
     <script src="icon-browser.js?v=1" defer></script>
-    <script src="app.js?v=8" defer></script>
+    <script src="oneui-shell.js?v=1" defer></script>
+    <script src="app.js?v=8-shell1" defer></script>
   </head>
   <body>
     <header class="top">
-      <button
-        type="button"
-        class="icon-button mobile menu-toggle"
-        aria-label="展开导航"
-        aria-controls="rail"
-        aria-expanded="false"
-        data-icon="menu"
-      ></button>
       <a class="brand" href="#/" aria-label="One UI 9 Atlas 首页">
         <img src="assets/atlas.svg" width="38" height="38" alt="" />
         <span>One UI <strong>9</strong> <em>Atlas</em></span>
       </a>
+      <button class="compact-title" type="button" aria-label="回到顶部"></button>
       <div class="search">
         <span data-icon="search"></span>
         <input
@@ -63,21 +58,33 @@
           data-icon="search"
         ></button>
         <button class="icon-button theme" type="button" aria-label="切换深色模式" data-icon="moon"></button>
-        <span class="vertical"></span>
         <a
-          class="repo"
+          class="repo star-project"
           href="https://github.com/BoogiePop-13/OneUI9-Atlas"
           target="_blank"
           rel="noopener"
-          aria-label="在 GitHub 查看项目"
+          aria-label="到 GitHub 为 One UI 9 Atlas 点 Star"
+          title="到 GitHub 为项目点 Star"
         >
-          <span data-icon="github"></span><span>GitHub</span><span data-icon="arrow-up-right"></span>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M11.1 3a1 1 0 0 1 1.8 0l2.52 5.14 5.67.82a1 1 0 0 1 .56 1.7l-4.1 4 .97 5.64a1 1 0 0 1-1.46 1.05L12 18.68l-5.06 2.67a1 1 0 0 1-1.46-1.05l.97-5.64-4.1-4a1 1 0 0 1 .56-1.7l5.67-.82Z" />
+          </svg>
+          <span>Star</span>
+        </a>
+        <a class="author-link" href="https://github.com/BoogiePop-13" target="_blank" rel="noopener"
+           aria-label="白毛不吃折耳根的 GitHub 主页">
+          <img src="assets/author.jpg" width="34" height="34" alt="" />
+          <span>白毛不吃折耳根</span>
         </a>
       </div>
     </header>
     <div class="shell">
       <div class="scrim" hidden></div>
       <aside id="rail">
+        <div class="sheet-top">
+          <h2 id="menu-heading">更多</h2>
+          <button type="button" class="icon-button" data-icon="x" data-menu-close aria-label="关闭导航"></button>
+        </div>
         <nav aria-label="图鉴目录"></nav>
         <footer>One UI 9 Atlas<br />社区整理 · 非官方</footer>
       </aside>
@@ -109,6 +116,15 @@
         <noscript>请开启 JavaScript 体验组件，或阅读<a href="docs/guide.md">文字参考手册</a>。</noscript>
       </main>
     </div>
+    <nav class="bottom-nav" aria-label="常用页面">
+      <a href="#/" data-page="home"><span data-icon="layout-grid"></span>总览</a>
+      <a href="#/core" data-page="core"><span data-icon="app-window"></span>示例库</a>
+      <a href="#/icons" data-page="icons"><span data-icon="image"></span>图标</a>
+      <a href="#/favorites" data-page="favorites"><span data-icon="bookmark"></span>收藏</a>
+      <button type="button" class="menu-toggle" aria-label="展开导航" aria-controls="rail" aria-expanded="false">
+        <span data-icon="menu"></span>更多
+      </button>
+    </nav>
     <dialog aria-labelledby="detail-title" id="detail"></dialog>
     <div id="notice" role="status" aria-live="polite"></div>
   </body>

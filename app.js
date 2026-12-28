@@ -68,7 +68,7 @@ function applyAppearance() {
     '--active-ink',
     theme === 'dark' ? `color-mix(in srgb, ${active[1]} 62%, white)` : active[2],
   );
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111215' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#010102' : '#f3f3f5';
   const toggle = document.querySelector('.theme');
   toggle.innerHTML = icon(theme === 'light' ? 'moon' : 'sun');
   toggle.title = theme === 'light' ? '切换深色模式' : '切换浅色模式';
@@ -92,17 +92,19 @@ function initialize() {
   const navLink = (key) => `<a href="#/${key === 'home' ? '' : key}" data-page="${key}">${icon(pages[key][1])}
     ${pages[key][0]}${key === 'favorites' ? '<small id="saved-count"></small>' : ''}</a>`;
   rail.querySelector('nav').innerHTML =
+    '<div class="rail-group">' +
     navLink('home') +
     navLink('core') +
     navLink('icons') +
-    navLink('sliders') +
     navLink('favorites') +
-    '<h2>组件分类</h2>' +
+    '</div><h2>组件分类</h2><div class="rail-group">' +
     Object.keys(categories).map(navLink).join('') +
-    '<h2>设计资源</h2>' +
+    '</div><h2>设计资源</h2><div class="rail-group">' +
+    navLink('sliders') +
     navLink('tokens') +
     navLink('libraries') +
-    navLink('sources');
+    navLink('sources') +
+    '</div>';
   document.querySelector('.accents').innerHTML = accentList
     .map(
       ([title, color], i) =>
@@ -176,6 +178,7 @@ function render() {
   }
   const title = searching ? '搜索结果' : pages[section][0];
   document.querySelector('h1').textContent = title;
+  atlasShell.setPage(title, section, searching);
   document.title = title + ' · One UI 9 Atlas';
   const reference = icons || library || (!searching && ['sources', 'tokens'].includes(section));
   byId('icon-credit').hidden = !icons;
@@ -558,11 +561,7 @@ async function copyValue(text) {
 }
 
 function setMenu(open) {
-  document.body.classList.toggle('menu-open', open);
-  document.querySelector('.scrim').hidden = !open;
-  document.querySelector('.menu-toggle').setAttribute('aria-expanded', String(open));
-  byId('main').inert = open;
-  if (open) rail.querySelector('a').focus();
+  atlasShell.setMenu(open);
 }
 
 document.addEventListener('click', (event) => {
@@ -591,7 +590,7 @@ document.addEventListener('click', (event) => {
     document.body.classList.remove('search-open');
     return;
   }
-  if (target.closest('.scrim')) setMenu(false);
+  if (target.closest('.scrim, [data-menu-close]')) setMenu(false);
   if (target === panel) {
     const b = panel.getBoundingClientRect();
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom)
