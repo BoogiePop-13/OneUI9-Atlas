@@ -47,13 +47,6 @@ const sliderVariants = [
     vertical: true,
   },
   {
-    id: 'capsule',
-    name: '图标内嵌胶囊',
-    description: '没有独立滑块，整条胶囊都能拖动。',
-    value: 66,
-    icon: 'volume-2',
-  },
-  {
     id: 'expand',
     name: '按压扩展',
     description: '按住时轨道从 14dp 加粗到 22dp，圆形滑块收起。',
@@ -121,20 +114,17 @@ function sliderComparison() {
   const panel = (variant) => {
     if (variant.thick) return thickSlider(variant);
     const { id, name, description, value, min = 0, max = 100, source, icon: glyph, vertical } = variant;
-    const reference = source
-      ? external(sources[source].url, id === 'balance' ? 'OneCompose' : 'SESL9')
-      : '<small>外观模拟</small>';
+    const reference = external(sources[source].url, id === 'balance' ? 'OneCompose' : 'SESL9');
     return `<section class="slide-sample sample-${id}" data-slider="${id}">
       <div class="sample-head"><h2>${name}</h2><output for="mix-${id}"></output></div>
       <div class="mix-controls">
-        ${id !== 'capsule' && id !== 'balance' ? icon(glyph) : ''}
-        ${id === 'balance' ? '<span>左</span>' : ''}
+        ${id === 'balance' ? '<span>左</span>' : icon(glyph)}
         <div class="mix-rail">
-          <div class="mix-track"><div class="mix-fill"></div>${id === 'capsule' ? icon(glyph) : ''}</div>
+          <div class="mix-track"><div class="mix-fill"></div></div>
           <div class="mix-path">
             ${id === 'levels' ? Array.from({ length: max }, (_, i) => `<i style="left:${(i / (max - 1)) * 100}%"></i>`).join('') : ''}
             ${id === 'balance' ? '<i style="left:50%"></i>' : ''}
-            ${id !== 'capsule' ? '<b class="mix-knob"></b>' : ''}
+            <b class="mix-knob"></b>
           </div>
           <input id="mix-${id}" type="range" aria-label="${name}" aria-orientation="${vertical ? 'vertical' : 'horizontal'}" min="${min}" max="${max}" step="1" value="${value}">
         </div>
