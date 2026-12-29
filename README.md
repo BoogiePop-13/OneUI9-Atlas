@@ -20,6 +20,7 @@
 
 ## 使用
 
+- [视频库 0.226 的「更多」菜单](docs/videolib-more.md)记录顶部药丸变形、编辑菜单独立弹出和播放器按内容定宽三种行为。
 - 在[图片磁贴](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/tk-tile)上切换 Toolkit 的黑色渐变和参考视频库实现的相册式渐进模糊。
 - 在[滑动条对照](https://boogiepop-13.github.io/OneUI9-Atlas/#/sliders)里试用六种滑动条。[横向亮度和竖向音量胶囊](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/tk-thick)参考 [OneUIThickSlider](https://github.com/Revilo-Dev/OneUI9-Toolkit/blob/d4043aa19f4ebb014372ac96924df225fc747d09/lib/src/main/java/dev/oneuiproject/oneui/widget/OneUIThickSlider.java#L130-L261)，点三点可切换图标、数值和 80% 警示区。图鉴根据真机观察补充了按压动画，试用参数为按住时用 150 ms 放大至 105%，松手时用 250 ms 回弹。在[分档模式选择器](https://boogiepop-13.github.io/OneUI9-Atlas/#/item/stepped)详情中可开启慢速播放。常用按钮的 SVG、Android 和 Compose 文件见[图标对照](docs/icons.md)。
 

@@ -112,6 +112,11 @@ const sources = {
     name: '滚动条尺寸',
     url: 'https://github.com/tribalfs/sesl-androidx/blob/3305971d6c54d91d35c686e766be2d7beade42d0/recyclerview/recyclerview/res/values/dimens.xml#L30-L50',
   },
+  视频库更多: {
+    type: '社区',
+    name: 'VideoLib 0.226 · 更多菜单参数与交互',
+    url: 'https://github.com/BoogiePop-13/OneUI9-Atlas/blob/main/docs/videolib-more.md',
+  },
   菜单进入: {
     type: 'SESL9',
     name: '菜单进场',
@@ -306,7 +311,7 @@ const catalog = [
     en: 'Overflow menu',
     category: 'overlay',
     try: '点击三个点展开或收起菜单，选择一项查看反馈。',
-    note: '菜单从操作入口附近展开。宽度随内容调整，常用命令排在前面。菜单背景与阴影共用圆角，避免动画开始时出现矩形边界。',
+    note: '上方演示通用缩放菜单。视频库 0.226 的右上角工具药丸整体变成纯文字菜单。编辑态保留底部药丸，在上方独立弹出菜单。播放器的菜单按内容定宽。参考来源中的视频库记录列出了各入口的动作、材质与逐帧变化。',
     params: {
       圆角: '26dp',
       '行高 · 实测': '44dp',
@@ -314,8 +319,11 @@ const catalog = [
       进入: '350ms',
       淡入: '200ms',
       退出: '200ms',
+      '视频库 · 顶部和编辑菜单宽': '170dp',
+      '视频库 · 编辑药丸上方净距': '12dp',
+      '视频库 · 文字左右留白': '18dp',
     },
-    refs: ['尺寸', '菜单进入', '菜单离开', 'OneCompose 参数'],
+    refs: ['视频库更多', '尺寸', '菜单进入', '菜单离开', 'OneCompose 参数'],
   },
   {
     id: 'header',
